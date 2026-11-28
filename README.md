@@ -1,6 +1,6 @@
 # CloudServe Support Ticket Automation
 
-Capstone project for the Forward Deployed AI Engineering programme, by Rajkumar Kaviti.
+Capstone project for the Forward Deployed AI Engineering programme, by Raj Kumar Thavti.
 
 CloudServe's support team gets 500+ tickets a week across email, chat, documentation comments and a forum.
 This project reads each ticket, works out what it is about, looks up the answer in CloudServe's own
