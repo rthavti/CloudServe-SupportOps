@@ -35,7 +35,7 @@ Answers are quoted from the documentation with `[DOC-ID]` citations. Details: `d
 | Answered automatically / escalated | 51 / 29 |
 | Intent classification | 100% (80 of 80) |
 | Retrieval hit rate | 98.1% |
-| Latency p95 | 22 ms |
+| Latency p95 (single request) | 23 ms; 8 concurrent clients: about 170 ms, 0 errors |
 | Private data in replies | 0 |
 | Decisions logged | 80 of 80 |
 

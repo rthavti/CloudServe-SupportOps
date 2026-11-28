@@ -13,7 +13,7 @@ run-scoped SQLite audit log. It fails closed: any error or doubt escalates and n
 python -m venv .venv
 # Windows:   .\.venv\Scripts\Activate.ps1        macOS/Linux:  source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest -q                                   # 68 tests
+python -m pytest -q                                   # 71 tests
 python -m evaluation.harness --input data/validation_tickets.json --output reports/evaluation
 ```
 
@@ -63,7 +63,7 @@ plain-language reason. Malformed input returns HTTP 400; a processing error esca
    always-auto/always-escalate baselines, fairness with a permutation test. The old "blocked responses" figure counted tickets with no draft;
    it now counts only guardrail blocks.
 8. **Two selectable operating points** (balanced default, conservative) via `CLOUDSERVE_POLICY`.
-9. **Packaging:** `.env.example`, `.github/workflows/ci.yml`, `evaluation/harness.py`, `prompts/`, caches and backup copies removed, 68 tests.
+9. **Packaging:** `.env.example`, `.github/workflows/ci.yml`, `evaluation/harness.py`, `prompts/`, caches and backup copies removed, 71 tests.
 
 ## 4. Results: single default-profile run on `validation_tickets.json` (80 tickets), 28 Nov 2026
 
@@ -84,7 +84,7 @@ diagnostic scripts (now quarantined), so it is not a fully untouched hold-out. T
 | Guardrail blocks of existing drafts | 0 (15 tickets had no draft and were escalated) |
 | Unsupported claims / citation accuracy | 0% / 100% (extractive, by construction) |
 | Private data in released responses | 0 |
-| Processing latency, median / p95 | about 20 ms / 22 ms (local; not customer response time) |
+| Processing latency, median / p95 | 15 ms / 23 ms (local; not customer response time). Concurrent smoke test, 8 clients x 240 requests (`scripts/load_test.py`, `reports/load_test.json`): 0 errors, 59 requests/s, median 131 ms, p95 about 170 ms. Not an availability or capacity test. |
 
 **Conservative profile** (`CLOUDSERVE_POLICY=models/routing_policy_conservative.json`, cost ratio 3, also derived from development data only),
 same file: 35 auto / 45 escalated (56.25% escalation), agreement 61.25%, wrong auto-responses 9 of 35 (25.7%), escalation recall 71.9% (23 of 32).
@@ -162,7 +162,7 @@ models/         intent_model.joblib, urgency_model.joblib, routing_policy.json (
 data/           supplied datasets, custom_test/ (demo, A11 failure and guardrail tickets)
 reports/        evaluation/, evaluation_conservative/, custom_test/, a11_failure_test/, guardrail_test/, routing_tuning_dev.json, cloudserve_audit.db
 submission/     evidence/ (copy of the final validation run)
-tests/          68 tests (conftest routes test runs to a temp audit DB)
+tests/          71 tests (conftest routes test runs to a temp audit DB)
 .github/        ci.yml
 ```
 

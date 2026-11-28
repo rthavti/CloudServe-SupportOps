@@ -1,0 +1,15 @@
+{
+  "clients": 8,
+  "requests": 240,
+  "completed": 240,
+  "errors": 0,
+  "wall_seconds": 4.07,
+  "requests_per_second": 59.0,
+  "latency_ms": {
+    "median": 131.2,
+    "p95": 159.4,
+    "max": 199.5,
+    "mean": 133.6
+  },
+  "note": "Local single-machine smoke test; requests are serialised by an engine lock, so throughput does not scale with clients. Not an availability or capacity test."
+}

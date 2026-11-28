@@ -14,7 +14,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; the traceabi
 2. `python -m venv .venv` and activate it (`.\.venv\Scripts\Activate.ps1` on Windows, `source .venv/bin/activate` elsewhere).
 3. `python -m pip install -r requirements.txt` (numpy, scipy, scikit-learn, joblib, pytest, all pinned).
 4. Optional: copy `.env.example` to `.env`. The only variable is `CLOUDSERVE_AUDIT_DB`. No API key is needed.
-5. Verify: `python -m pytest -q` (68 tests pass).
+5. Verify: `python -m pytest -q` (71 tests pass).
 
 ## 2. Data and discovery (Stage 1 and 2)
 
@@ -77,7 +77,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; the traceabi
 
 ## 10. Testing and CI
 
-* `python -m pytest tests/ -v` runs 68 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
+* `python -m pytest tests/ -v` runs 71 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
 * `.github/workflows/ci.yml` installs requirements and runs the suite on every push and pull request. No secrets are used.
 
 ## 11. End-to-end run
@@ -93,7 +93,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; the traceabi
 | Mean time to first reply | 8 to 12 h | under 5 min | 0.014 s median in-process | High for compute time, not for real-world queueing |
 | Intent precision and recall | n/a | 85% | 100% (80/80; 35/35 on text unseen in development) | Moderate: labels look templated; may not transfer |
 | Retrieval hit rate | n/a | n/a | 98.1% | Moderate |
-| Latency p95 | n/a | under 3 s | 22 ms | High |
+| Latency p95 | n/a | under 3 s | 23 ms (about 170 ms with 8 concurrent clients) | High |
 | Private data in outbound text | n/a | 0 | 0 | High on the patterns scanned |
 | Route agreement with reference | 60% (always auto) | n/a | 66.25% | Low to moderate; n = 80 |
 | Calibration (intent ECE) | n/a | within 5 points | 0.003 on out-of-fold; confidence saturated at 0.997 mean on validation | Calibrated but uninformative for routing |
@@ -113,7 +113,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; the traceabi
 | R-04 | Worse service for some groups | Medium | High | Permutation-tested fairness report; length, tier, fluency, region, channel | Fluency gap flagged | Lakshmi Prasanna (Support lead) |
 | R-05 | Documentation goes stale | High | Medium | No automated control; review cadence; every reply cites its document | Open | Harika Chowdary (Documentation owner) |
 | R-06 | Provider unavailable | n/a | n/a | No external provider; fail closed; /health and /metrics | Low | Srinivas Reddy (Engineering) |
-| R-07 | Latency under load | Low | Medium | p95 22 ms single-threaded; `response_seconds` histogram; no load test run | Not tested under load | Srinivas Reddy (Engineering) |
+| R-07 | Latency under load | Low | Medium | p95 23 ms single request, about 170 ms with 8 concurrent clients (0 errors in 240 requests); `response_seconds` histogram; no sustained or availability test | Not tested under load | Srinivas Reddy (Engineering) |
 | R-08 | Cost with volume | Low | Low | No per-ticket model charge | Low | Ramesh Babu Nalla (Engineering lead) |
 | R-09 | Reply makes a commitment | Low | High | Commitment guardrail blocks release | Low | Lakshmi Prasanna (Support lead) |
 | R-10 | Credential exposed publicly | Medium | Severe | Risk-signal patterns escalate | Low | Venkat Rao Gadde (Security lead) |

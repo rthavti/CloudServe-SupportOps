@@ -55,7 +55,7 @@ Historical record. Figures inside an entry are as of that entry (earlier snapsho
 |---|---|
 | Human-review sheets identical | They are blank templates for two raters, now explained in `evaluation/human_review/README.md`. `score_human_review.py` refuses sheets whose ratings are identical on every row and refuses the same person as both raters (`--allow-identical` overrides). Human scores remain NOT measured. |
 | PRD v2 missing | Added `docs/PRD_v2.md` (original vs implemented, changed requirements, acceptance status, reasons). |
-| Old results in docs | `docs/DETAILED_RESULTS.md` brought to the 28 Nov snapshot (51/29, 66.25%, conservative 35/45, 68 tests); this log marked historical. |
+| Old results in docs | `docs/DETAILED_RESULTS.md` brought to the 28 Nov snapshot (51/29, 66.25%, conservative 35/45, 71 tests); this log marked historical. |
 | API unauthenticated | Optional bearer token (`CLOUDSERVE_API_TOKEN`) on every endpoint except `/health`; server refuses a non-loopback host without a token; `/decisions` returns audit metadata only (no reply text, passages, input hash). No TLS: front it with a TLS proxy. |
 | Monitoring tests | `tests/test_monitoring.py`: counters, guardrail counter, latency, cumulative buckets and exposition format, reset-on-restart, end-to-end pipeline. Counters are in memory and reset on restart. Prometheus/Grafana still not deployed. |
 | Calibration not convincing | Added reliability table, Brier, log loss and confidence distribution (all and unseen-text) to the metrics; `scripts/analyze_calibration_dev.py` explains the 0.2048 temperature (fitted against one out-of-fold error). ECE 0 on validation is documented as uninformative. |

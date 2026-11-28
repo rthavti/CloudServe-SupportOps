@@ -3,7 +3,7 @@
 ## Product Requirements Document, Version 2.0
 
 Revised after implementation and evaluation. Evidence snapshot: 28 November 2026, run `20261128T164859Z-f9e60e`
-(`reports/evaluation/`, copy in `submission/evidence/`), 80 validation tickets, default policy profile, 68 automated tests.
+(`reports/evaluation/`, copy in `submission/evidence/`; run id `20261128T164859Z-f9e60e`), 80 validation tickets, default policy profile, 71 automated tests.
 `docs/PRD_v1.md` is kept unchanged as the original discovery-based version.
 
 ### 1. What changed and why (summary)
@@ -35,7 +35,7 @@ Revised after implementation and evaluation. Evidence snapshot: 28 November 2026
 | FR09 | Process arbitrary input files unattended | Met | `evaluation/harness.py`; malformed ticket is escalated and the batch continues. |
 | FR10 | Generate evaluation metrics automatically | Met | `evaluation_metrics.json`, now including reliability table, Brier, log loss. |
 | FR11 | Handle provider outages, timeouts, malformed input | Met for what exists | No provider, so outage cases do not apply; malformed input and audit failure fail closed. |
-| FR12 | Automated tests | Met | 68 tests; CI workflow runs pytest and the harness. |
+| FR12 | Automated tests | Met | 71 tests; CI workflow runs pytest and the harness. |
 | FR13 | (new) Runtime grounding and commitment guardrails | Met, limited | See change 6. |
 | FR14 | (new) Metrics endpoint and dashboard definition | Partly met | `/metrics` tested; Prometheus and Grafana configs written but never run together. Counters are in memory and reset on restart. |
 | FR15 | (new) HTTP API with access control | Partly met | Bearer token on every endpoint except `/health`; non-loopback host refused without a token; `/decisions` omits reply text. No TLS, no per-user authorisation, no rate limit. |
@@ -48,7 +48,7 @@ Revised after implementation and evaluation. Evidence snapshot: 28 November 2026
 | Intent classification precision >= 85% | 100% accuracy on 80; 100% on 35 unseen-text tickets | Met on this data. Text is templated, so expect lower on real traffic. |
 | Hallucination rate <= 5% | 0 of 642 sentences unsupported (automated, extractive) | **Human rate not measured.** Not verified. |
 | Citation accuracy >= 95% | 100% resolve to retrieved passages (automated) | Automated only; human check pending. |
-| P95 latency < 3 s | 22 ms in-process (median about 20 ms) | Met for processing time; not customer response time. |
+| P95 latency < 3 s | 23 ms in-process (median 15 ms); about 170 ms p95 with 8 concurrent clients, 0 errors in 240 requests | Met for processing time; not customer response time. |
 | Zero private data in outbound responses | 0 detected | Met by regex check; not proven. |
 | Complete decision-log coverage | 80 of 80 | Met. |
 | Cross-group variation < 5 points | Tier 21.7, fluency 31.7 (p=0.017, not significant after correction), region 26.5, channel 11.4, ticket length 2.7 | **Not demonstrated** for tier, fluency, region, channel; groups are small. |
