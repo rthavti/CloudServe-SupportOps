@@ -21,7 +21,7 @@ python -m src.api
 ```
 
 The harness takes any ticket file as `--input` and writes a metrics report to the `--output` folder.
-`python -m src.api` serves `POST /tickets/<channel>` and `GET /metrics` on http://127.0.0.1:8000.
+`python -m src.api` serves `POST /tickets/<channel>` and `GET /metrics` on http://127.0.0.1:8000. Set `CLOUDSERVE_API_TOKEN` to require a bearer token (mandatory for any non-loopback host); there is no TLS.
 
 ## How it works
 
@@ -41,7 +41,7 @@ Answers are quoted from the documentation with `[DOC-ID]` citations. Details: `d
 
 Known limits: 15 of the 51 automatic replies disagree with the reference route (the answerability labels are
 inconsistent), urgency is no better than the majority guess, and fairness across language groups is not
-demonstrated. Hallucination and satisfaction have not been scored by human raters yet.
+demonstrated. Intent confidence is saturated (every ticket above 0.99), so the 100% and ECE 0 say little about uncertainty handling. Hallucination and satisfaction have not been scored by human raters yet.
 Full numbers and caveats: `docs/DETAILED_RESULTS.md`.
 
 ## Documentation
@@ -49,6 +49,7 @@ Full numbers and caveats: `docs/DETAILED_RESULTS.md`.
 - `docs/CloudServe_Project_Report.docx`: full project report
 - `docs/IMPLEMENTATION_GUIDE.md`: step-by-step implementation
 - `monitoring/`: Prometheus config, Grafana dashboard, metrics notes
+- `docs/PRD_v1.md` / `docs/PRD_v2.md`: original and revised requirements, acceptance status
 - `docs/ARCHITECTURE.md`: design decisions
 - `docs/CHANGELOG.md`: changes made after review
 - `docs/RUN_INSTRUCTIONS_WINDOWS.txt`: Windows walkthrough

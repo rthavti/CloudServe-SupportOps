@@ -118,7 +118,7 @@ grounded responses and escalates cases requiring human intervention.
 
 Version 1.0 — Initial discovery-based requirements.
 
-Version 2.0 — To be completed after evaluation.
+Version 2.0 — Completed after evaluation: see `docs/PRD_v2.md`. This v1 document is kept unchanged as the original.
 
 
 

@@ -300,3 +300,11 @@ def test_audit_row_records_alternatives_threshold_and_versions():
     with sqlite3.connect(dm.DB_PATH) as c:
         row = c.execute("SELECT alternatives, threshold_applied, policy_version, system_version FROM decisions WHERE ticket_id='AUD-1'").fetchone()
     assert row[0] and row[1] == e.policy["intent_confidence_threshold"] and row[2] and row[3] == dm.SYSTEM_VERSION
+
+
+def test_calibration_detail_brier_logloss_and_table():
+    from src.run_evaluation import calibration_detail
+    d = calibration_detail([1.0, 0.9, 0.2, 0.8], [True, True, False, False])
+    assert abs(d["brier"] - (0 + 0.01 + 0.04 + 0.64) / 4) < 1e-4
+    assert d["log_loss"] > 0 and sum(b["n"] for b in d["reliability_table"]) == 4
+    assert d["share_below_threshold_0_75"] == 0.25

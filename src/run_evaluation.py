@@ -191,6 +191,30 @@ def expected_calibration_error(confidences, correct, bins=10):
     return round(total, 4)
 
 
+def calibration_detail(confidences, correct, bins=10):
+    """Reliability table, Brier score, log loss and confidence distribution."""
+    n = len(confidences)
+    if not n:
+        return {}
+    import math
+    eps = 1e-12
+    brier = sum((c - float(y)) ** 2 for c, y in zip(confidences, correct)) / n
+    logloss = -sum(math.log(max(eps, min(1 - eps, c if y else 1 - c))) for c, y in zip(confidences, correct)) / n
+    table = []
+    for i in range(bins):
+        lo, hi = i / bins, (i + 1) / bins
+        idx = [j for j, c in enumerate(confidences) if lo < c <= hi]
+        if idx:
+            table.append({"bin": f"({lo:.1f}, {hi:.1f}]", "n": len(idx),
+                          "mean_confidence": round(sum(confidences[j] for j in idx) / len(idx), 4),
+                          "accuracy": round(sum(correct[j] for j in idx) / len(idx), 4)})
+    srt = sorted(confidences)
+    return {"n": n, "brier": round(brier, 5), "log_loss": round(logloss, 5), "reliability_table": table,
+            "confidence_min": round(srt[0], 4), "confidence_median": round(srt[n // 2], 4),
+            "share_above_0_99": round(sum(c > 0.99 for c in confidences) / n, 4),
+            "share_below_threshold_0_75": round(sum(c < 0.75 for c in confidences) / n, 4)}
+
+
 def extended_metrics(results):
     """Calibration, unseen-text accuracy, grounding, fairness, business and
     guardrail metrics. Everything here is computed by code."""
@@ -310,6 +334,15 @@ def extended_metrics(results):
                 if intent_eval else None),
             "intent_accuracy": rate(
                 sum(r["predicted_intent"] == r["expected_intent"] for r in intent_eval), len(intent_eval)),
+            "detail_all": calibration_detail(
+                [r["intent_confidence"] for r in intent_eval],
+                [r["predicted_intent"] == r["expected_intent"] for r in intent_eval]),
+            "detail_unseen_text": calibration_detail(
+                [r["intent_confidence"] for r in unseen if r.get("intent_confidence") is not None],
+                [r["predicted_intent"] == r["expected_intent"] for r in unseen if r.get("intent_confidence") is not None]),
+            "interpretation": "ECE is near zero because confidence is saturated (almost every ticket near 1.0) and "
+                              "accuracy is also near 1.0. That shows no discrimination: confidence cannot separate "
+                              "right from wrong when there are almost no wrong cases. Do not read it as solved uncertainty.",
             "condition": "stated confidence within 5 points of accuracy",
             "note": f"n={len(intent_eval)}; ECE on small samples is noisy.",
         },

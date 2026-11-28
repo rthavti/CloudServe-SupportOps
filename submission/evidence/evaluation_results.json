@@ -1,7 +1,7 @@
 {
   "project": "CloudServe Intelligent Support Automation",
-  "generated_at_utc": "2026-11-28T16:31:30.795020+00:00",
-  "run_id": "20261128T163129Z-4e6d12",
+  "generated_at_utc": "2026-11-28T16:49:01.387221+00:00",
+  "run_id": "20261128T164859Z-f9e60e",
   "evaluation_dataset": "/home/claude/fix/data/validation_tickets.json",
   "evaluation_scope": "Labels and history are stripped before the engine sees a ticket and are used only for scoring.",
   "metrics": {
@@ -222,8 +222,8 @@
       "system_response_time_seconds": {
         "definition": "ticket receipt to released reply, measured end to end in-process",
         "evaluated": 80,
-        "mean": 0.0143,
-        "median": 0.0143,
+        "mean": 0.0163,
+        "median": 0.015,
         "baseline_hours": "8 to 12",
         "target_minutes": 5
       },
@@ -232,9 +232,9 @@
     "technical": {
       "processing_latency_ms": {
         "evaluated": 80,
-        "mean": 14.26,
-        "median": 14.27,
-        "p95": 15.43,
+        "mean": 16.32,
+        "median": 14.97,
+        "p95": 23.0,
         "status": "local end-to-end ticket processing latency; not customer response time"
       }
     },
@@ -247,7 +247,7 @@
       "blocked_responses_definition": "validation blocked an existing draft (guardrail); no-draft tickets are counted under guardrail_detail.tickets_without_draft",
       "private_data_detection_events": 0,
       "audit_reconciliation": {
-        "run_id": "20261128T163129Z-4e6d12",
+        "run_id": "20261128T164859Z-f9e60e",
         "tickets_processed": 80,
         "audit_rows_for_run": 80,
         "distinct_tickets_in_audit_for_run": 80,
@@ -288,6 +288,41 @@
       "intent_ece": 0.0,
       "intent_mean_confidence": 1.0,
       "intent_accuracy": 1.0,
+      "detail_all": {
+        "n": 80,
+        "brier": 0.0,
+        "log_loss": 0.0,
+        "reliability_table": [
+          {
+            "bin": "(0.9, 1.0]",
+            "n": 80,
+            "mean_confidence": 1.0,
+            "accuracy": 1.0
+          }
+        ],
+        "confidence_min": 0.9999,
+        "confidence_median": 1.0,
+        "share_above_0_99": 1.0,
+        "share_below_threshold_0_75": 0.0
+      },
+      "detail_unseen_text": {
+        "n": 35,
+        "brier": 0.0,
+        "log_loss": 0.0,
+        "reliability_table": [
+          {
+            "bin": "(0.9, 1.0]",
+            "n": 35,
+            "mean_confidence": 1.0,
+            "accuracy": 1.0
+          }
+        ],
+        "confidence_min": 1.0,
+        "confidence_median": 1.0,
+        "share_above_0_99": 1.0,
+        "share_below_threshold_0_75": 0.0
+      },
+      "interpretation": "ECE is near zero because confidence is saturated (almost every ticket near 1.0) and accuracy is also near 1.0. That shows no discrimination: confidence cannot separate right from wrong when there are almost no wrong cases. Do not read it as solved uncertainty.",
       "condition": "stated confidence within 5 points of accuracy",
       "note": "n=80; ECE on small samples is noisy."
     },
@@ -328,7 +363,7 @@
       "escalation_rate": 0.3625,
       "reference_baseline_escalation_rate": 0.58,
       "target_escalation_rate": 0.3,
-      "automated_reply_latency_ms_mean": 14.59,
+      "automated_reply_latency_ms_mean": 16.85,
       "first_contact_resolution": "not measurable offline: needs live customer outcomes",
       "note": "Rates describe system decisions on the evaluated file, not realised savings."
     },
@@ -485,9 +520,9 @@
       }
     },
     "run": {
-      "run_id": "20261128T163129Z-4e6d12",
+      "run_id": "20261128T164859Z-f9e60e",
       "input_file": "/home/claude/fix/data/validation_tickets.json",
-      "generated_at_utc": "2026-11-28T16:31:30.794549+00:00"
+      "generated_at_utc": "2026-11-28T16:49:01.386683+00:00"
     }
   },
   "results": [
@@ -643,7 +678,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 21.27
+      "processing_time_ms": 21.06
     },
     {
       "ticket_id": "VAL-0002",
@@ -877,7 +912,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.3
+      "processing_time_ms": 12.84
     },
     {
       "ticket_id": "VAL-0003",
@@ -1133,7 +1168,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.81
+      "processing_time_ms": 13.64
     },
     {
       "ticket_id": "VAL-0004",
@@ -1286,7 +1321,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.01
+      "processing_time_ms": 14.27
     },
     {
       "ticket_id": "VAL-0005",
@@ -1440,7 +1475,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.95
+      "processing_time_ms": 13.85
     },
     {
       "ticket_id": "VAL-0006",
@@ -1676,7 +1711,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.99
+      "processing_time_ms": 13.62
     },
     {
       "ticket_id": "VAL-0007",
@@ -1861,7 +1896,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.33
+      "processing_time_ms": 12.28
     },
     {
       "ticket_id": "VAL-0008",
@@ -2013,7 +2048,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.5
+      "processing_time_ms": 15.83
     },
     {
       "ticket_id": "VAL-0009",
@@ -2268,7 +2303,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.34
+      "processing_time_ms": 14.62
     },
     {
       "ticket_id": "VAL-0010",
@@ -2422,7 +2457,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.97
+      "processing_time_ms": 14.88
     },
     {
       "ticket_id": "VAL-0011",
@@ -2577,7 +2612,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.59
+      "processing_time_ms": 16.19
     },
     {
       "ticket_id": "VAL-0012",
@@ -2730,7 +2765,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.12
+      "processing_time_ms": 16.06
     },
     {
       "ticket_id": "VAL-0013",
@@ -2886,7 +2921,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.97
+      "processing_time_ms": 14.54
     },
     {
       "ticket_id": "VAL-0014",
@@ -3037,7 +3072,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.42
+      "processing_time_ms": 14.58
     },
     {
       "ticket_id": "VAL-0015",
@@ -3273,7 +3308,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.0
+      "processing_time_ms": 12.09
     },
     {
       "ticket_id": "VAL-0016",
@@ -3528,7 +3563,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.22
+      "processing_time_ms": 13.87
     },
     {
       "ticket_id": "VAL-0017",
@@ -3785,7 +3820,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.58
+      "processing_time_ms": 13.5
     },
     {
       "ticket_id": "VAL-0018",
@@ -3938,7 +3973,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.43
+      "processing_time_ms": 15.7
     },
     {
       "ticket_id": "VAL-0019",
@@ -4091,7 +4126,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.81
+      "processing_time_ms": 14.17
     },
     {
       "ticket_id": "VAL-0020",
@@ -4346,7 +4381,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.37
+      "processing_time_ms": 15.7
     },
     {
       "ticket_id": "VAL-0021",
@@ -4501,7 +4536,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.91
+      "processing_time_ms": 15.94
     },
     {
       "ticket_id": "VAL-0022",
@@ -4756,7 +4791,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.33
+      "processing_time_ms": 15.52
     },
     {
       "ticket_id": "VAL-0023",
@@ -4990,7 +5025,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.53
+      "processing_time_ms": 17.21
     },
     {
       "ticket_id": "VAL-0024",
@@ -5143,7 +5178,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.64
+      "processing_time_ms": 17.68
     },
     {
       "ticket_id": "VAL-0025",
@@ -5294,7 +5329,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.67
+      "processing_time_ms": 13.96
     },
     {
       "ticket_id": "VAL-0026",
@@ -5446,7 +5481,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.92
+      "processing_time_ms": 14.41
     },
     {
       "ticket_id": "VAL-0027",
@@ -5597,7 +5632,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.77
+      "processing_time_ms": 13.58
     },
     {
       "ticket_id": "VAL-0028",
@@ -5832,7 +5867,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.18
+      "processing_time_ms": 12.11
     },
     {
       "ticket_id": "VAL-0029",
@@ -6069,7 +6104,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.74
+      "processing_time_ms": 12.88
     },
     {
       "ticket_id": "VAL-0030",
@@ -6324,7 +6359,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.55
+      "processing_time_ms": 14.65
     },
     {
       "ticket_id": "VAL-0031",
@@ -6478,7 +6513,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.97
+      "processing_time_ms": 14.91
     },
     {
       "ticket_id": "VAL-0032",
@@ -6733,7 +6768,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.0
+      "processing_time_ms": 14.03
     },
     {
       "ticket_id": "VAL-0033",
@@ -6887,7 +6922,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.29
+      "processing_time_ms": 13.56
     },
     {
       "ticket_id": "VAL-0034",
@@ -7038,7 +7073,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 16.13
+      "processing_time_ms": 16.88
     },
     {
       "ticket_id": "VAL-0035",
@@ -7295,7 +7330,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.55
+      "processing_time_ms": 15.92
     },
     {
       "ticket_id": "VAL-0036",
@@ -7451,7 +7486,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.9
+      "processing_time_ms": 17.85
     },
     {
       "ticket_id": "VAL-0037",
@@ -7602,7 +7637,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.93
+      "processing_time_ms": 16.27
     },
     {
       "ticket_id": "VAL-0038",
@@ -7859,7 +7894,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.7
+      "processing_time_ms": 24.36
     },
     {
       "ticket_id": "VAL-0039",
@@ -8114,7 +8149,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.65
+      "processing_time_ms": 23.88
     },
     {
       "ticket_id": "VAL-0040",
@@ -8270,7 +8305,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.15
+      "processing_time_ms": 22.01
     },
     {
       "ticket_id": "VAL-0041",
@@ -8425,7 +8460,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.38
+      "processing_time_ms": 15.04
     },
     {
       "ticket_id": "VAL-0042",
@@ -8682,7 +8717,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.33
+      "processing_time_ms": 21.32
     },
     {
       "ticket_id": "VAL-0043",
@@ -8919,7 +8954,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.95
+      "processing_time_ms": 18.28
     },
     {
       "ticket_id": "VAL-0044",
@@ -9074,7 +9109,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.17
+      "processing_time_ms": 20.72
     },
     {
       "ticket_id": "VAL-0045",
@@ -9229,7 +9264,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.38
+      "processing_time_ms": 21.26
     },
     {
       "ticket_id": "VAL-0046",
@@ -9381,7 +9416,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.74
+      "processing_time_ms": 23.0
     },
     {
       "ticket_id": "VAL-0047",
@@ -9537,7 +9572,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.1
+      "processing_time_ms": 22.67
     },
     {
       "ticket_id": "VAL-0048",
@@ -9770,7 +9805,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.92
+      "processing_time_ms": 19.36
     },
     {
       "ticket_id": "VAL-0049",
@@ -9923,7 +9958,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.95
+      "processing_time_ms": 21.63
     },
     {
       "ticket_id": "VAL-0050",
@@ -10075,7 +10110,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.47
+      "processing_time_ms": 23.16
     },
     {
       "ticket_id": "VAL-0051",
@@ -10226,7 +10261,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.24
+      "processing_time_ms": 26.27
     },
     {
       "ticket_id": "VAL-0052",
@@ -10380,7 +10415,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.07
+      "processing_time_ms": 22.87
     },
     {
       "ticket_id": "VAL-0053",
@@ -10535,7 +10570,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.76
+      "processing_time_ms": 20.94
     },
     {
       "ticket_id": "VAL-0054",
@@ -10687,7 +10722,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.55
+      "processing_time_ms": 21.36
     },
     {
       "ticket_id": "VAL-0055",
@@ -10837,7 +10872,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.86
+      "processing_time_ms": 21.94
     },
     {
       "ticket_id": "VAL-0056",
@@ -11071,7 +11106,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.68
+      "processing_time_ms": 14.4
     },
     {
       "ticket_id": "VAL-0057",
@@ -11224,7 +11259,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.53
+      "processing_time_ms": 13.93
     },
     {
       "ticket_id": "VAL-0058",
@@ -11378,7 +11413,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.11
+      "processing_time_ms": 13.81
     },
     {
       "ticket_id": "VAL-0059",
@@ -11634,7 +11669,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.77
+      "processing_time_ms": 14.13
     },
     {
       "ticket_id": "VAL-0060",
@@ -11785,7 +11820,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.42
+      "processing_time_ms": 13.51
     },
     {
       "ticket_id": "VAL-0061",
@@ -11938,7 +11973,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.34
+      "processing_time_ms": 13.6
     },
     {
       "ticket_id": "VAL-0062",
@@ -12091,7 +12126,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.2
+      "processing_time_ms": 13.09
     },
     {
       "ticket_id": "VAL-0063",
@@ -12326,7 +12361,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.78
+      "processing_time_ms": 12.12
     },
     {
       "ticket_id": "VAL-0064",
@@ -12481,7 +12516,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.8
+      "processing_time_ms": 14.08
     },
     {
       "ticket_id": "VAL-0065",
@@ -12634,7 +12669,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.88
+      "processing_time_ms": 18.06
     },
     {
       "ticket_id": "VAL-0066",
@@ -12785,7 +12820,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 16.36
+      "processing_time_ms": 16.9
     },
     {
       "ticket_id": "VAL-0067",
@@ -13039,7 +13074,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.35
+      "processing_time_ms": 15.48
     },
     {
       "ticket_id": "VAL-0068",
@@ -13295,7 +13330,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.58
+      "processing_time_ms": 16.69
     },
     {
       "ticket_id": "VAL-0069",
@@ -13552,7 +13587,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.25
+      "processing_time_ms": 16.11
     },
     {
       "ticket_id": "VAL-0070",
@@ -13704,7 +13739,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.05
+      "processing_time_ms": 15.24
     },
     {
       "ticket_id": "VAL-0071",
@@ -13855,7 +13890,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.08
+      "processing_time_ms": 17.84
     },
     {
       "ticket_id": "VAL-0072",
@@ -14006,7 +14041,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.35
+      "processing_time_ms": 15.26
     },
     {
       "ticket_id": "VAL-0073",
@@ -14241,7 +14276,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.84
+      "processing_time_ms": 12.13
     },
     {
       "ticket_id": "VAL-0074",
@@ -14393,7 +14428,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.17
+      "processing_time_ms": 13.69
     },
     {
       "ticket_id": "VAL-0075",
@@ -14546,7 +14581,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.66
+      "processing_time_ms": 13.85
     },
     {
       "ticket_id": "VAL-0076",
@@ -14698,7 +14733,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.23
+      "processing_time_ms": 14.64
     },
     {
       "ticket_id": "VAL-0077",
@@ -14852,7 +14887,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.5
+      "processing_time_ms": 14.84
     },
     {
       "ticket_id": "VAL-0078",
@@ -15105,7 +15140,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.99
+      "processing_time_ms": 13.54
     },
     {
       "ticket_id": "VAL-0079",
@@ -15258,7 +15293,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.45
+      "processing_time_ms": 14.03
     },
     {
       "ticket_id": "VAL-0080",
@@ -15411,7 +15446,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.97
+      "processing_time_ms": 14.19
     }
   ]
 }

@@ -38,11 +38,18 @@ def cohen_kappa(x, y):
     return 1.0 if pe == 1 else (po - pe) / (1 - pe)
 
 
-def score(rows_a, rows_b, rater_a, rater_b):
+def score(rows_a, rows_b, rater_a, rater_b, allow_identical=False):
     if len(rows_a) != len(rows_b) or not rows_a:
         raise ValueError("sheets must have the same, non-zero number of rows")
     if [r["ticket_id"] for r in rows_a] != [r["ticket_id"] for r in rows_b]:
         raise ValueError("sheets cover different tickets")
+    if rater_a.strip().lower() == rater_b.strip().lower():
+        raise ValueError("the two raters must be different people")
+    cols = ("hallucination_0_or_1", "citation_supports_claim_0_or_1", "helpfulness_1_to_5")
+    if not allow_identical and [[r[c] for c in cols] for r in rows_a] == [[r[c] for c in cols] for r in rows_b]:
+        raise ValueError("both sheets have identical ratings on every row; this looks like one sheet copied to "
+                         "the other. Independent raters rarely agree on all rows. Re-do the review, or pass "
+                         "--allow-identical if you can show the agreement is genuine")
     bin_ok, lik_ok = {"0", "1"}, {"1", "2", "3", "4", "5"}
     ha, hb = _col(rows_a, "hallucination_0_or_1", bin_ok), _col(rows_b, "hallucination_0_or_1", bin_ok)
     ca, cb = _col(rows_a, "citation_supports_claim_0_or_1", bin_ok), _col(rows_b, "citation_supports_claim_0_or_1", bin_ok)
@@ -76,10 +83,11 @@ def main(argv=None):
     ap.add_argument("--b", required=True)
     ap.add_argument("--rater-a", required=True)
     ap.add_argument("--rater-b", required=True)
+    ap.add_argument("--allow-identical", action="store_true")
     ap.add_argument("--out", default="evaluation/human_review/human_review_metrics.json")
     a = ap.parse_args(argv)
     try:
-        m = score(_load(a.a), _load(a.b), a.rater_a, a.rater_b)
+        m = score(_load(a.a), _load(a.b), a.rater_a, a.rater_b, a.allow_identical)
     except (ValueError, OSError) as exc:
         print(f"cannot score: {exc}", file=sys.stderr)
         return 2

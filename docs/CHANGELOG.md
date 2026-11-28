@@ -1,4 +1,8 @@
-# Fixes applied after professor review
+# Change log
+
+Historical record. Figures inside an entry are as of that entry (earlier snapshots, 22 November 2026 and before). The current official figures are those of the 28 November 2026 snapshot in `docs/DETAILED_RESULTS.md`.
+
+## Fixes applied after the first professor review (figures as of 22 Nov 2026)
 
 | # | Issue found | Fix | Where | Verified by |
 |---|---|---|---|---|
@@ -30,8 +34,8 @@
 - **Urgency** equals the majority baseline; same cause.
 - **Fairness** within 5 points not demonstrated; fluency flagged for re-test on the hidden set.
 - **Intent confidence is saturated** after calibration (mean 0.997), so the confidence threshold rarely fires.
-- **PRD v2, risk register, report, video, workbooks** are outside this package.
-- **Pytest was not installable offline here.** The 52 tests were run with a small stand-in runner (plain tests, parametrize, raises). Run `python -m pytest -q` on your machine to confirm.
+- **Video, workbooks, effort log** are not produced. (PRD v2, risk register and the report were added later; see below.)
+- **Pytest was not installable offline here.** The tests were run with a small stand-in runner (plain tests, parametrize, raises). Run `python -m pytest -q` on your machine to confirm.
 
 ## Governance and monitoring gaps closed
 
@@ -44,3 +48,14 @@
 | Grounding only a metric | Runtime grounding check blocks release |
 | Missing confidence not guarded | Missing score escalates |
 | Decision log lacked alternatives, threshold, versions | Four columns added with in-place migration |
+
+## Second review round (28 Nov 2026 snapshot, run 20261128T164859Z-f9e60e)
+
+| Finding | Action |
+|---|---|
+| Human-review sheets identical | They are blank templates for two raters, now explained in `evaluation/human_review/README.md`. `score_human_review.py` refuses sheets whose ratings are identical on every row and refuses the same person as both raters (`--allow-identical` overrides). Human scores remain NOT measured. |
+| PRD v2 missing | Added `docs/PRD_v2.md` (original vs implemented, changed requirements, acceptance status, reasons). |
+| Old results in docs | `docs/DETAILED_RESULTS.md` brought to the 28 Nov snapshot (51/29, 66.25%, conservative 35/45, 68 tests); this log marked historical. |
+| API unauthenticated | Optional bearer token (`CLOUDSERVE_API_TOKEN`) on every endpoint except `/health`; server refuses a non-loopback host without a token; `/decisions` returns audit metadata only (no reply text, passages, input hash). No TLS: front it with a TLS proxy. |
+| Monitoring tests | `tests/test_monitoring.py`: counters, guardrail counter, latency, cumulative buckets and exposition format, reset-on-restart, end-to-end pipeline. Counters are in memory and reset on restart. Prometheus/Grafana still not deployed. |
+| Calibration not convincing | Added reliability table, Brier, log loss and confidence distribution (all and unseen-text) to the metrics; `scripts/analyze_calibration_dev.py` explains the 0.2048 temperature (fitted against one out-of-fold error). ECE 0 on validation is documented as uninformative. |

@@ -7,6 +7,12 @@ Endpoints
   POST /tickets/<channel>            channel in email|chat|docs_comment|forum
   GET  /decisions/<ticket_id>        latest audit-log row for a ticket
 
+Access control: set CLOUDSERVE_API_TOKEN (or pass token=) and every endpoint
+except /health requires "Authorization: Bearer <token>". The server refuses to
+start on a non-loopback host without a token. There is no TLS here; put it
+behind a TLS-terminating proxy before any network exposure. /decisions returns
+audit metadata only (no reply text, no retrieved passages).
+
 Every response is JSON. Malformed input returns 400, never a stack trace.
 Escalations include the draft reply, retrieved sources and the plain-language
 reason so a human agent can pick the ticket up. Ground-truth fields
@@ -14,6 +20,7 @@ reason so a human agent can pick the ticket up. Ground-truth fields
 """
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import sqlite3
@@ -26,6 +33,12 @@ from src.ingestion import normalize_ticket
 
 CHANNELS = {"email", "chat", "docs_comment", "forum"}
 MAX_BODY_BYTES = 1_000_000
+
+LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+# Audit columns safe to return over the API. Reply text and passages stay in the DB.
+DECISION_FIELDS = ("run_id", "timestamp", "ticket_id", "channel", "action", "reason", "intent", "urgency",
+                   "intent_confidence", "urgency_confidence", "guardrail_result", "threshold_applied",
+                   "policy_version", "system_version")
 
 _lock = threading.Lock()  # sqlite + sklearn objects are shared across requests
 
@@ -62,8 +75,23 @@ def handle_ticket(engine, raw, channel=None):
     return 200, payload
 
 
-def make_handler(engine):
+def make_handler(engine, token=None):
     class Handler(BaseHTTPRequestHandler):
+        def _authorized(self):
+            if not token:
+                return True
+            given = self.headers.get("Authorization", "")
+            return given.startswith("Bearer ") and hmac.compare_digest(given[7:].encode(), token.encode())
+
+        def _deny(self):
+            body = b'{"error": "authentication required"}'
+            self.send_response(401)
+            self.send_header("WWW-Authenticate", "Bearer")
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
         def _send(self, code, obj):
             body = json.dumps(obj, default=str).encode("utf-8")
             self.send_response(code)
@@ -77,6 +105,8 @@ def make_handler(engine):
 
         def do_GET(self):
             path = self.path.split("?")[0].rstrip("/")
+            if path != "/health" and not self._authorized():
+                return self._deny()
             if path == "/metrics":
                 from src import monitoring
                 body = monitoring.render().encode()
@@ -100,11 +130,13 @@ def make_handler(engine):
                     return self._send(503, {"error": f"audit log unavailable: {exc}"})
                 if row is None:
                     return self._send(404, {"error": "no decision for that ticket"})
-                return self._send(200, dict(row))
+                return self._send(200, {k: row[k] for k in DECISION_FIELDS if k in row.keys()})
             self._send(404, {"error": "not found"})
 
         def do_POST(self):
             path = self.path.split("?")[0].rstrip("/")
+            if not self._authorized():
+                return self._deny()
             parts = [p for p in path.split("/") if p]
             if not parts or parts[0] != "tickets" or len(parts) > 2:
                 return self._send(404, {"error": "not found"})
@@ -133,15 +165,21 @@ def make_handler(engine):
     return Handler
 
 
-def create_server(host="127.0.0.1", port=8000, engine=None):
+def create_server(host="127.0.0.1", port=8000, engine=None, token=None):
+    token = token if token is not None else os.environ.get("CLOUDSERVE_API_TOKEN") or None
+    if host not in LOOPBACK and not token:
+        raise ValueError("refusing to listen on a non-loopback address without CLOUDSERVE_API_TOKEN")
     engine = engine or DecisionEngine()
-    return ThreadingHTTPServer((host, port), make_handler(engine))
+    return ThreadingHTTPServer((host, port), make_handler(engine, token))
 
 
 def main():
     host = os.environ.get("CLOUDSERVE_HOST", "127.0.0.1")
     port = int(os.environ.get("CLOUDSERVE_PORT", "8000"))
-    srv = create_server(host, port)
+    try:
+        srv = create_server(host, port)
+    except ValueError as exc:
+        raise SystemExit(f"error: {exc}")
     print(f"CloudServe API listening on http://{host}:{port}  (Ctrl+C to stop)")
     try:
         srv.serve_forever()

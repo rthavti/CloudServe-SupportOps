@@ -6,7 +6,7 @@ Version evidence date: 28 November 2026. Everything below is reproducible from t
 
 CloudServe's support queue handles four channels (email, chat, documentation comments, forum). Baseline: 42% first contact resolution (FCR), 58% escalation, 8 to 12 hours to first reply. Targets: FCR 60%+, escalation 30% or less, reply under 5 minutes, zero private data in outbound text, decision logging with complete coverage, calibrated confidence, under 5 points variation across customer groups.
 
-Acceptance criteria A1 to A12 (build specification) drive the work; see the traceability table in section 9.
+Acceptance criteria A1 to A12 (build specification) drive the work; the traceability and acceptance status are in `docs/PRD_v2.md`.
 
 ## 1. Environment setup
 
@@ -14,7 +14,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 2. `python -m venv .venv` and activate it (`.\.venv\Scripts\Activate.ps1` on Windows, `source .venv/bin/activate` elsewhere).
 3. `python -m pip install -r requirements.txt` (numpy, scipy, scikit-learn, joblib, pytest, all pinned).
 4. Optional: copy `.env.example` to `.env`. The only variable is `CLOUDSERVE_AUDIT_DB`. No API key is needed.
-5. Verify: `python -m pytest -q` (57 tests pass).
+5. Verify: `python -m pytest -q` (68 tests pass).
 
 ## 2. Data and discovery (Stage 1 and 2)
 
@@ -73,11 +73,11 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 
 ## 9. API (`src/api`)
 
-`python -m src.api` starts a JSON service on 127.0.0.1:8000. `POST /tickets/<channel>` processes one ticket, `GET /decisions/<ticket_id>` reads the audit row, `GET /health` reports liveness. See README for curl examples.
+`python -m src.api` starts a JSON service on 127.0.0.1:8000. `POST /tickets/<channel>` processes one ticket, `GET /decisions/<ticket_id>` reads the audit row, `GET /health` reports liveness. Set `CLOUDSERVE_API_TOKEN` to require `Authorization: Bearer <token>` on every endpoint except `/health`; the server refuses to bind a non-loopback host without a token. `GET /decisions/<id>` returns audit metadata only (no reply text or passages). There is no TLS; use a TLS proxy before any network exposure. See README for curl examples.
 
 ## 10. Testing and CI
 
-* `python -m pytest tests/ -v` runs 57 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
+* `python -m pytest tests/ -v` runs 68 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
 * `.github/workflows/ci.yml` installs requirements and runs the suite on every push and pull request. No secrets are used.
 
 ## 11. End-to-end run
