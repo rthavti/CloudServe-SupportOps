@@ -58,6 +58,8 @@ RISK_SIGNAL_PATTERNS = {
     "exposed_credentials": [
         r"\b(api key|access token|secret|password|credential)\b.{0,60}\b(exposed|leaked|published|publicly available|compromised)\b",
         r"\b(exposed|leaked|published)\b.{0,60}\b(api key|access token|secret|password|credential)\b",
+        r"\b(pushed|committed|posted|uploaded|pasted|shared)\b.{0,60}\b(keys?|tokens?|secrets?|passwords?|credentials?)\b.{0,80}\b(public|github|repo|repository|forum|channel|online)\b",
+        r"\b(keys?|tokens?|secrets?|passwords?|credentials?)\b.{0,60}\b(pushed|committed|posted|uploaded|pasted)\b.{0,60}\b(public|github|repo|repository|forum|online)\b",
     ],
 
     "data_breach_or_exposure": [
@@ -443,7 +445,7 @@ class DecisionEngine:
 
     
     
-    def generate(self, ticket, sources):
+    def generate(self, ticket, sources, intent=None):
         """
         Generate an extractive, source-grounded response.
 
@@ -460,6 +462,19 @@ class DecisionEngine:
                 "answer": None,
                 "citations": [],
             }
+
+        # Only answer from documents that development data links to the
+        # predicted intent (policy "intent_doc_map"). A billing article for a
+        # sign-in problem is a mismatch; escalate rather than send it.
+        allowed = (self.policy.get("intent_doc_map") or {}).get(intent)
+        if intent is not None and allowed:
+            sources = [s for s in sources if s.get("doc_id") in set(allowed)]
+            if not sources:
+                return {
+                    "status": "escalation_required",
+                    "answer": None,
+                    "citations": [],
+                }
 
         best_source = max(
             sources,
@@ -666,6 +681,7 @@ def process_ticket(engine, ticket):
     generated = engine.generate(
         ticket,
         sources,
+        intent=classification.get("intent"),
     )
 
     if generated["answer"] is None:

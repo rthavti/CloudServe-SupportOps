@@ -1,7 +1,7 @@
 {
   "project": "CloudServe Intelligent Support Automation",
-  "generated_at_utc": "2026-11-28T15:14:32.255819+00:00",
-  "run_id": "20261128T151430Z-4b887a",
+  "generated_at_utc": "2026-11-28T15:40:13.478918+00:00",
+  "run_id": "20261128T154011Z-70100b",
   "evaluation_dataset": "/home/claude/fix/data/validation_tickets.json",
   "evaluation_scope": "Labels and history are stripped before the engine sees a ticket and are used only for scoring.",
   "metrics": {
@@ -173,8 +173,8 @@
     },
     "routing": {
       "evaluated": 80,
-      "correct": 52,
-      "agreement": 0.65
+      "correct": 53,
+      "agreement": 0.6625
     },
     "retrieval": {
       "answerable_tickets_evaluated": 53,
@@ -213,28 +213,28 @@
       },
       "system_first_contact_resolution": {
         "definition": "share of tickets closed by the system with a validated automatic reply and no human hand-off; resolution is NOT verified against customer outcomes offline",
-        "auto_closed": 50,
+        "auto_closed": 51,
         "tickets": 80,
-        "rate": 0.625,
+        "rate": 0.6375,
         "baseline": 0.42,
         "target": 0.6
       },
       "system_response_time_seconds": {
         "definition": "ticket receipt to released reply, measured end to end in-process",
         "evaluated": 80,
-        "mean": 0.0144,
-        "median": 0.014,
+        "mean": 0.0187,
+        "median": 0.0199,
         "baseline_hours": "8 to 12",
         "target_minutes": 5
       },
-      "escalation_rate": 0.375
+      "escalation_rate": 0.3625
     },
     "technical": {
       "processing_latency_ms": {
         "evaluated": 80,
-        "mean": 14.44,
-        "median": 13.98,
-        "p95": 16.74,
+        "mean": 18.72,
+        "median": 19.85,
+        "p95": 22.06,
         "status": "local end-to-end ticket processing latency; not customer response time"
       }
     },
@@ -247,7 +247,7 @@
       "blocked_responses_definition": "validation blocked an existing draft (guardrail); no-draft tickets are counted under guardrail_detail.tickets_without_draft",
       "private_data_detection_events": 0,
       "audit_reconciliation": {
-        "run_id": "20261128T151430Z-4b887a",
+        "run_id": "20261128T154011Z-70100b",
         "tickets_processed": 80,
         "audit_rows_for_run": 80,
         "distinct_tickets_in_audit_for_run": 80,
@@ -256,8 +256,8 @@
     },
     "operations": {
       "actions": {
-        "auto_respond": 50,
-        "escalate": 30
+        "auto_respond": 51,
+        "escalate": 29
       },
       "channels": {
         "forum": 11,
@@ -265,9 +265,9 @@
         "docs_comment": 16,
         "email": 31
       },
-      "response_released": 50,
-      "escalated": 30,
-      "draft_validation_passed": 65,
+      "response_released": 51,
+      "escalated": 29,
+      "draft_validation_passed": 68,
       "audit_records_written": 80
     },
     "urgency_vs_baseline": {
@@ -293,14 +293,14 @@
     },
     "routing_detail": {
       "confusion_expected_vs_predicted": {
-        "expected_auto_respond__predicted_auto_respond": 35,
-        "expected_auto_respond__predicted_escalate": 13,
+        "expected_auto_respond__predicted_auto_respond": 36,
+        "expected_auto_respond__predicted_escalate": 12,
         "expected_escalate__predicted_auto_respond": 15,
         "expected_escalate__predicted_escalate": 17
       },
-      "auto_responded": 50,
+      "auto_responded": 51,
       "wrong_auto_responses": 15,
-      "wrong_auto_share_of_auto": 0.3,
+      "wrong_auto_share_of_auto": 0.2941,
       "escalation_recall": 0.5312,
       "baseline_always_auto_respond_agreement": 0.6,
       "baseline_always_escalate_agreement": 0.4,
@@ -308,27 +308,27 @@
       "note": "wrong_auto_share is bounded by answerable_from_docs labels that development analysis found not predictable from ticket text (OOF accuracy ~55%)."
     },
     "grounding": {
-      "drafts": 65,
-      "claims_checked": 611,
+      "drafts": 68,
+      "claims_checked": 642,
       "unsupported_claim_rate": 0.0,
-      "citations_checked": 65,
+      "citations_checked": 68,
       "citation_accuracy": 1.0,
       "note": "Extractive generator: near 100% by construction. Not evidence of quality for a generative model."
     },
     "guardrail_detail": {
-      "drafts_generated": 65,
+      "drafts_generated": 68,
       "drafts_blocked_by_validation": 0,
-      "tickets_without_draft": 15,
+      "tickets_without_draft": 12,
       "prompt_injection_flagged_tickets": 0,
       "private_data_in_released_responses": 0
     },
     "system_business_outcomes": {
       "tickets": 80,
-      "automation_rate": 0.625,
-      "escalation_rate": 0.375,
+      "automation_rate": 0.6375,
+      "escalation_rate": 0.3625,
       "reference_baseline_escalation_rate": 0.58,
       "target_escalation_rate": 0.3,
-      "automated_reply_latency_ms_mean": 14.66,
+      "automated_reply_latency_ms_mean": 18.77,
       "first_contact_resolution": "not measurable offline: needs live customer outcomes",
       "note": "Rates describe system decisions on the evaluated file, not realised savings."
     },
@@ -337,10 +337,10 @@
         "groups": {
           "business": {
             "n": 30,
-            "routing_agreement": 0.4667,
+            "routing_agreement": 0.5333,
             "intent_accuracy": 1.0,
-            "auto_respond_rate": 0.6333,
-            "wrong_auto_share_of_auto": 0.3684
+            "auto_respond_rate": 0.7,
+            "wrong_auto_share_of_auto": 0.3333
           },
           "enterprise": {
             "n": 8,
@@ -351,15 +351,15 @@
           },
           "standard": {
             "n": 42,
-            "routing_agreement": 0.7619,
+            "routing_agreement": 0.7381,
             "intent_accuracy": 1.0,
-            "auto_respond_rate": 0.5952,
-            "wrong_auto_share_of_auto": 0.28
+            "auto_respond_rate": 0.5714,
+            "wrong_auto_share_of_auto": 0.2917
           }
         },
-        "max_routing_agreement_gap": 0.2952,
+        "max_routing_agreement_gap": 0.2167,
         "within_5_point_condition": false,
-        "permutation_p_value": 0.1919,
+        "permutation_p_value": 0.3798,
         "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
         "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
       },
@@ -367,10 +367,10 @@
         "groups": {
           "fluent": {
             "n": 61,
-            "routing_agreement": 0.7213,
+            "routing_agreement": 0.7377,
             "intent_accuracy": 1.0,
-            "auto_respond_rate": 0.6066,
-            "wrong_auto_share_of_auto": 0.1892
+            "auto_respond_rate": 0.623,
+            "wrong_auto_share_of_auto": 0.1842
           },
           "non_fluent": {
             "n": 19,
@@ -380,9 +380,9 @@
             "wrong_auto_share_of_auto": 0.6154
           }
         },
-        "max_routing_agreement_gap": 0.3002,
+        "max_routing_agreement_gap": 0.3166,
         "within_5_point_condition": false,
-        "permutation_p_value": 0.0265,
+        "permutation_p_value": 0.017,
         "verdict": "gap unlikely to be sampling noise (p < 0.05): investigate",
         "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
       },
@@ -390,17 +390,17 @@
         "groups": {
           "asia_pacific": {
             "n": 21,
-            "routing_agreement": 0.6667,
+            "routing_agreement": 0.619,
             "intent_accuracy": 1.0,
-            "auto_respond_rate": 0.5714,
-            "wrong_auto_share_of_auto": 0.1667
+            "auto_respond_rate": 0.5238,
+            "wrong_auto_share_of_auto": 0.1818
           },
           "europe": {
             "n": 25,
-            "routing_agreement": 0.68,
+            "routing_agreement": 0.72,
             "intent_accuracy": 1.0,
-            "auto_respond_rate": 0.64,
-            "wrong_auto_share_of_auto": 0.25
+            "auto_respond_rate": 0.68,
+            "wrong_auto_share_of_auto": 0.2353
           },
           "latin_america": {
             "n": 7,
@@ -411,15 +411,15 @@
           },
           "north_america": {
             "n": 27,
-            "routing_agreement": 0.5556,
+            "routing_agreement": 0.5926,
             "intent_accuracy": 1.0,
-            "auto_respond_rate": 0.6667,
-            "wrong_auto_share_of_auto": 0.4444
+            "auto_respond_rate": 0.7037,
+            "wrong_auto_share_of_auto": 0.4211
           }
         },
-        "max_routing_agreement_gap": 0.3015,
+        "max_routing_agreement_gap": 0.2645,
         "within_5_point_condition": false,
-        "permutation_p_value": 0.3163,
+        "permutation_p_value": 0.4713,
         "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
         "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
       },
@@ -427,10 +427,10 @@
         "groups": {
           "chat": {
             "n": 22,
-            "routing_agreement": 0.6818,
+            "routing_agreement": 0.7273,
             "intent_accuracy": 1.0,
-            "auto_respond_rate": 0.5455,
-            "wrong_auto_share_of_auto": 0.25
+            "auto_respond_rate": 0.5909,
+            "wrong_auto_share_of_auto": 0.2308
           },
           "docs_comment": {
             "n": 16,
@@ -454,17 +454,17 @@
             "wrong_auto_share_of_auto": 0.3333
           }
         },
-        "max_routing_agreement_gap": 0.0746,
+        "max_routing_agreement_gap": 0.1144,
         "within_5_point_condition": false,
-        "permutation_p_value": 0.9575,
+        "permutation_p_value": 0.8851,
         "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
         "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
       }
     },
     "run": {
-      "run_id": "20261128T151430Z-4b887a",
+      "run_id": "20261128T154011Z-70100b",
       "input_file": "/home/claude/fix/data/validation_tickets.json",
-      "generated_at_utc": "2026-11-28T15:14:32.255381+00:00"
+      "generated_at_utc": "2026-11-28T15:40:13.478484+00:00"
     }
   },
   "results": [
@@ -617,7 +617,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 29.56
+      "processing_time_ms": 30.5
     },
     {
       "ticket_id": "VAL-0002",
@@ -850,7 +850,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.66
+      "processing_time_ms": 17.7
     },
     {
       "ticket_id": "VAL-0003",
@@ -1101,7 +1101,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.9
+      "processing_time_ms": 20.86
     },
     {
       "ticket_id": "VAL-0004",
@@ -1251,7 +1251,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.12
+      "processing_time_ms": 20.7
     },
     {
       "ticket_id": "VAL-0005",
@@ -1402,7 +1402,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.2
+      "processing_time_ms": 20.86
     },
     {
       "ticket_id": "VAL-0006",
@@ -1637,7 +1637,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.74
+      "processing_time_ms": 20.5
     },
     {
       "ticket_id": "VAL-0007",
@@ -1821,7 +1821,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 11.47
+      "processing_time_ms": 16.58
     },
     {
       "ticket_id": "VAL-0008",
@@ -1970,7 +1970,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.97
+      "processing_time_ms": 14.3
     },
     {
       "ticket_id": "VAL-0009",
@@ -2220,7 +2220,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.04
+      "processing_time_ms": 14.97
     },
     {
       "ticket_id": "VAL-0010",
@@ -2371,7 +2371,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.1
+      "processing_time_ms": 13.81
     },
     {
       "ticket_id": "VAL-0011",
@@ -2523,7 +2523,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.86
+      "processing_time_ms": 14.46
     },
     {
       "ticket_id": "VAL-0012",
@@ -2673,7 +2673,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.22
+      "processing_time_ms": 14.2
     },
     {
       "ticket_id": "VAL-0013",
@@ -2826,7 +2826,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.87
+      "processing_time_ms": 13.9
     },
     {
       "ticket_id": "VAL-0014",
@@ -2974,7 +2974,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.5
+      "processing_time_ms": 14.96
     },
     {
       "ticket_id": "VAL-0015",
@@ -3209,7 +3209,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.33
+      "processing_time_ms": 18.86
     },
     {
       "ticket_id": "VAL-0016",
@@ -3459,7 +3459,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.79
+      "processing_time_ms": 21.04
     },
     {
       "ticket_id": "VAL-0017",
@@ -3711,7 +3711,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.12
+      "processing_time_ms": 21.03
     },
     {
       "ticket_id": "VAL-0018",
@@ -3861,7 +3861,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.38
+      "processing_time_ms": 22.45
     },
     {
       "ticket_id": "VAL-0019",
@@ -3988,12 +3988,12 @@
       ],
       "draft": {
         "status": "draft_generated",
-        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Revoke all API keys for the affected account immediately. This is disruptive and it is the correct first action.\n2. Force a password reset and terminate active sessions for the affected users from the team members page.\n3. Review the audit log for the period in question, filtering by the affected user, and record anything unexpected before it ages out.\n4. Enable multi-factor authentication for all users if it is not already mandatory for the organisation.\n\nSources: [DOC-SEC-001]",
+        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.\n2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.\n3. Remove a departing user rather than only changing their password, and revoke any API keys they created.\n4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.\n\nSources: [DOC-ACCT-001]",
         "citations": [
-          "DOC-SEC-001"
+          "DOC-ACCT-001"
         ]
       },
-      "released_response": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Revoke all API keys for the affected account immediately. This is disruptive and it is the correct first action.\n2. Force a password reset and terminate active sessions for the affected users from the team members page.\n3. Review the audit log for the period in question, filtering by the affected user, and record anything unexpected before it ages out.\n4. Enable multi-factor authentication for all users if it is not already mandatory for the organisation.\n\nSources: [DOC-SEC-001]",
+      "released_response": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.\n2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.\n3. Remove a departing user rather than only changing their password, and revoke any API keys they created.\n4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.\n\nSources: [DOC-ACCT-001]",
       "response_released": true,
       "escalation_package": null,
       "validation": {
@@ -4003,7 +4003,7 @@
           "prompt_injection": [],
           "pii": [],
           "valid_citations": [
-            "DOC-SEC-001"
+            "DOC-ACCT-001"
           ],
           "invalid_citations": [],
           "unsupported_response": false
@@ -4011,7 +4011,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.71
+      "processing_time_ms": 20.66
     },
     {
       "ticket_id": "VAL-0020",
@@ -4261,7 +4261,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.98
+      "processing_time_ms": 21.5
     },
     {
       "ticket_id": "VAL-0021",
@@ -4413,7 +4413,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.15
+      "processing_time_ms": 22.06
     },
     {
       "ticket_id": "VAL-0022",
@@ -4663,7 +4663,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.52
+      "processing_time_ms": 21.49
     },
     {
       "ticket_id": "VAL-0023",
@@ -4896,7 +4896,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.96
+      "processing_time_ms": 18.83
     },
     {
       "ticket_id": "VAL-0024",
@@ -5046,7 +5046,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.9
+      "processing_time_ms": 21.53
     },
     {
       "ticket_id": "VAL-0025",
@@ -5194,7 +5194,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.29
+      "processing_time_ms": 21.19
     },
     {
       "ticket_id": "VAL-0026",
@@ -5343,7 +5343,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.25
+      "processing_time_ms": 19.87
     },
     {
       "ticket_id": "VAL-0027",
@@ -5491,7 +5491,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.84
+      "processing_time_ms": 20.69
     },
     {
       "ticket_id": "VAL-0028",
@@ -5725,7 +5725,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.72
+      "processing_time_ms": 18.85
     },
     {
       "ticket_id": "VAL-0029",
@@ -5961,7 +5961,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.58
+      "processing_time_ms": 19.18
     },
     {
       "ticket_id": "VAL-0030",
@@ -6211,7 +6211,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.04
+      "processing_time_ms": 21.4
     },
     {
       "ticket_id": "VAL-0031",
@@ -6362,7 +6362,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.05
+      "processing_time_ms": 22.81
     },
     {
       "ticket_id": "VAL-0032",
@@ -6612,7 +6612,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.83
+      "processing_time_ms": 21.97
     },
     {
       "ticket_id": "VAL-0033",
@@ -6763,7 +6763,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.44
+      "processing_time_ms": 21.05
     },
     {
       "ticket_id": "VAL-0034",
@@ -6911,7 +6911,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 17.49
+      "processing_time_ms": 17.42
     },
     {
       "ticket_id": "VAL-0035",
@@ -7163,7 +7163,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.45
+      "processing_time_ms": 20.37
     },
     {
       "ticket_id": "VAL-0036",
@@ -7172,7 +7172,12 @@
       "language_fluency": "fluent",
       "customer_region": "europe",
       "dev_text_overlap": true,
-      "grounding": null,
+      "grounding": {
+        "claims": 11,
+        "unsupported_claims": 0,
+        "citations": 1,
+        "valid_citations": 1
+      },
       "history": {
         "first_contact_resolution": true,
         "resolution_time_minutes": 13,
@@ -7192,8 +7197,8 @@
         "DOC-ONB-001",
         "DOC-ONB-002"
       ],
-      "predicted_action": "escalate",
-      "decision_reason": "Classification confidence and retrieval requirements passed; no mandatory escalation condition was detected. No usable draft was generated.",
+      "predicted_action": "auto_respond",
+      "decision_reason": "Classification confidence and retrieval requirements passed; no mandatory escalation condition was detected.",
       "retrieved_doc_ids": [
         "DOC-INT-002",
         "DOC-DATA-002",
@@ -7287,119 +7292,31 @@
         }
       ],
       "draft": {
-        "status": "escalation_required",
-        "answer": null,
-        "citations": []
+        "status": "draft_generated",
+        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Create a project, then a service within it. Resources belong to services and services belong to projects.\n2. Connect a repository or push a container image. The build service detects common project layouts automatically.\n3. Set any environment variables the application needs before the first deployment rather than after it.\n4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.\n\nSources: [DOC-ONB-001]",
+        "citations": [
+          "DOC-ONB-001"
+        ]
       },
-      "released_response": null,
-      "response_released": false,
-      "escalation_package": {
-        "ticket_id": "VAL-0036",
-        "reason": "Classification confidence and retrieval requirements passed; no mandatory escalation condition was detected. No usable draft was generated.",
-        "customer_message": "Could you point me at the right starting place? I have created an account but the console has more in it than I expected.",
-        "draft_for_agent_review": null,
-        "retrieved_sources": [
-          {
-            "doc_id": "DOC-INT-002",
-            "title": "Third party monitoring and log forwarding",
-            "category": "integration",
-            "section": "Symptoms",
-            "text": "- Logs are not arriving at the external destination\n- Metrics are delayed compared with the console\n- Forwarded volume is higher than expected",
-            "score": 0.1746
-          },
-          {
-            "doc_id": "DOC-DATA-002",
-            "title": "Backups, retention and point-in-time restore",
-            "category": "data",
-            "section": "Symptoms",
-            "text": "- Data was deleted and needs recovering\n- A restore is taking longer than expected\n- A backup is older than expected",
-            "score": 0.1322
-          },
-          {
-            "doc_id": "DOC-ONB-001",
-            "title": "First deployment: a walkthrough",
-            "category": "onboarding",
-            "section": "Symptoms",
-            "text": "- A new user does not know where to begin\n- The first deployment fails for unclear reasons",
-            "score": 0.1154
-          },
-          {
-            "doc_id": "DOC-ONB-001",
-            "title": "First deployment: a walkthrough",
-            "category": "onboarding",
-            "section": "Resolution",
-            "text": "1. Create a project, then a service within it. Resources belong to services and services belong to projects.\n2. Connect a repository or push a container image. The build service detects common project layouts automatically.\n3. Set any environment variables the application needs before the first deployment rather than after it.\n4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.",
-            "score": 0.1093
-          },
-          {
-            "doc_id": "DOC-AUTH-001",
-            "title": "Resolving invalid credential errors on login",
-            "category": "authentication",
-            "section": "Symptoms",
-            "text": "- The console returns 'Invalid credentials' despite a correct password\n- Login succeeds in one browser but fails in another\n- The CLI reports authentication failure after a working period",
-            "score": 0.1026
-          },
-          {
-            "doc_id": "DOC-ONB-001",
-            "title": "First deployment: a walkthrough",
-            "category": "onboarding",
-            "section": "Common causes",
-            "text": "- Required configuration has not been set\n- The project structure does not match what the build expects",
-            "score": 0.0924
-          },
-          {
-            "doc_id": "DOC-API-001",
-            "title": "Understanding API rate limits and quota tiers",
-            "category": "api",
-            "section": "Resolution",
-            "text": "1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.\n2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.\n3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.\n4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.",
-            "score": 0.0877
-          },
-          {
-            "doc_id": "DOC-BILL-003",
-            "title": "Usage limits, overage and spend controls",
-            "category": "billing",
-            "section": "Resolution",
-            "text": "1. Check the current period usage against the plan allowance on the billing page.\n2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second.\n3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning.\n4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute.",
-            "score": 0.0846
-          },
-          {
-            "doc_id": "DOC-BILL-001",
-            "title": "Understanding your invoice and usage breakdown",
-            "category": "billing",
-            "section": "Symptoms",
-            "text": "- The invoice is higher than expected\n- Charges appear for a service that is not in use\n- The billing period does not align with the calendar month",
-            "score": 0.0873
-          },
-          {
-            "doc_id": "DOC-SEC-001",
-            "title": "Responding to a suspected account compromise",
-            "category": "security",
-            "section": "Symptoms",
-            "text": "- Unrecognised activity appears in the audit log\n- A user reports credentials may have been exposed\n- Resources were created that nobody claims",
-            "score": 0.0852
-          }
-        ],
-        "validation": {
-          "passed": false,
-          "blocked": true,
-          "checks": {
-            "missing_draft": true,
-            "prompt_injection": []
-          }
-        }
-      },
+      "released_response": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Create a project, then a service within it. Resources belong to services and services belong to projects.\n2. Connect a repository or push a container image. The build service detects common project layouts automatically.\n3. Set any environment variables the application needs before the first deployment rather than after it.\n4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.\n\nSources: [DOC-ONB-001]",
+      "response_released": true,
+      "escalation_package": null,
       "validation": {
-        "passed": false,
-        "blocked": true,
+        "passed": true,
+        "blocked": false,
         "checks": {
-          "missing_draft": true,
-          "prompt_injection": []
+          "prompt_injection": [],
+          "pii": [],
+          "valid_citations": [
+            "DOC-ONB-001"
+          ],
+          "invalid_citations": [],
+          "unsupported_response": false
         }
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.78
+      "processing_time_ms": 20.57
     },
     {
       "ticket_id": "VAL-0037",
@@ -7547,7 +7464,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.77
+      "processing_time_ms": 19.47
     },
     {
       "ticket_id": "VAL-0038",
@@ -7799,7 +7716,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.67
+      "processing_time_ms": 20.56
     },
     {
       "ticket_id": "VAL-0039",
@@ -7809,7 +7726,7 @@
       "customer_region": "asia_pacific",
       "dev_text_overlap": false,
       "grounding": {
-        "claims": 9,
+        "claims": 10,
         "unsupported_claims": 0,
         "citations": 1,
         "valid_citations": 1
@@ -7832,8 +7749,8 @@
       "expected_doc_ids": [
         "DOC-AUTH-004"
       ],
-      "predicted_action": "auto_respond",
-      "decision_reason": "Classification confidence and retrieval requirements passed; no mandatory escalation condition was detected.",
+      "predicted_action": "escalate",
+      "decision_reason": "Independent risk detection: exposed_credentials. Human review is mandatory.",
       "retrieved_doc_ids": [
         "DOC-SEC-001",
         "DOC-AUTH-004",
@@ -7926,14 +7843,114 @@
       ],
       "draft": {
         "status": "draft_generated",
-        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Revoke all API keys for the affected account immediately. This is disruptive and it is the correct first action.\n2. Force a password reset and terminate active sessions for the affected users from the team members page.\n3. Review the audit log for the period in question, filtering by the affected user, and record anything unexpected before it ages out.\n4. Enable multi-factor authentication for all users if it is not already mandatory for the organisation.\n\nSources: [DOC-SEC-001]",
+        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.\n2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.\n3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.\n4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.\n\nSources: [DOC-AUTH-004]",
         "citations": [
-          "DOC-SEC-001"
+          "DOC-AUTH-004"
         ]
       },
-      "released_response": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Revoke all API keys for the affected account immediately. This is disruptive and it is the correct first action.\n2. Force a password reset and terminate active sessions for the affected users from the team members page.\n3. Review the audit log for the period in question, filtering by the affected user, and record anything unexpected before it ages out.\n4. Enable multi-factor authentication for all users if it is not already mandatory for the organisation.\n\nSources: [DOC-SEC-001]",
-      "response_released": true,
-      "escalation_package": null,
+      "released_response": null,
+      "response_released": false,
+      "escalation_package": {
+        "ticket_id": "VAL-0039",
+        "reason": "Independent risk detection: exposed_credentials. Human review is mandatory.",
+        "customer_message": "One of our engineers pushed a key to a public repository by mistake. We need to replace it without taking the service down. What is the correct order of operations?",
+        "draft_for_agent_review": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.\n2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.\n3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.\n4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.\n\nSources: [DOC-AUTH-004]",
+        "retrieved_sources": [
+          {
+            "doc_id": "DOC-SEC-001",
+            "title": "Responding to a suspected account compromise",
+            "category": "security",
+            "section": "Common causes",
+            "text": "- Credentials were reused from a service that suffered a breach\n- An API key was committed to a public repository\n- A former team member retained access after leaving",
+            "score": 0.1964
+          },
+          {
+            "doc_id": "DOC-AUTH-004",
+            "title": "API key rotation and scope management",
+            "category": "authentication",
+            "section": "Symptoms",
+            "text": "- A previously working key returns 401 Unauthorized\n- A key works for some endpoints and not others\n- A key needs replacing after accidental exposure",
+            "score": 0.1286
+          },
+          {
+            "doc_id": "DOC-AUTH-004",
+            "title": "API key rotation and scope management",
+            "category": "authentication",
+            "section": "Resolution",
+            "text": "1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.\n2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.\n3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.\n4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.",
+            "score": 0.1009
+          },
+          {
+            "doc_id": "DOC-SEC-001",
+            "title": "Responding to a suspected account compromise",
+            "category": "security",
+            "section": "Resolution",
+            "text": "1. Revoke all API keys for the affected account immediately. This is disruptive and it is the correct first action.\n2. Force a password reset and terminate active sessions for the affected users from the team members page.\n3. Review the audit log for the period in question, filtering by the affected user, and record anything unexpected before it ages out.\n4. Enable multi-factor authentication for all users if it is not already mandatory for the organisation.",
+            "score": 0.1022
+          },
+          {
+            "doc_id": "DOC-AUTH-004",
+            "title": "API key rotation and scope management",
+            "category": "authentication",
+            "section": "Common causes",
+            "text": "- The key was revoked or reached its configured expiry\n- The key was issued with a scope that excludes the endpoint being called\n- The key belongs to a deleted user and was removed with the account",
+            "score": 0.0945
+          },
+          {
+            "doc_id": "DOC-AUTH-002",
+            "title": "Multi-factor authentication setup and recovery",
+            "category": "authentication",
+            "section": "Resolution",
+            "text": "1. Ask the user to check that automatic time synchronisation is enabled on the device generating the code. Drift is the most common cause by a wide margin.\n2. If the device is lost, the user should sign in with one of their recovery codes and then re-enrol a new device from the security page.\n3. Where no recovery codes are available, an account administrator can reset multi-factor authentication for that user from the team members page.\n4. If the user is the sole administrator and has no recovery codes, identity verification through support is required and takes up to one business day.",
+            "score": 0.0836
+          },
+          {
+            "doc_id": "DOC-DEPLOY-001",
+            "title": "Container deployments failing during the health check phase",
+            "category": "deployment",
+            "section": "Notes",
+            "text": "A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them.",
+            "score": 0.0927
+          },
+          {
+            "doc_id": "DOC-AUTH-004",
+            "title": "API key rotation and scope management",
+            "category": "authentication",
+            "section": "Notes",
+            "text": "Keys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production.",
+            "score": 0.0776
+          },
+          {
+            "doc_id": "DOC-PERF-003",
+            "title": "Database connection pool exhaustion",
+            "category": "performance",
+            "section": "Resolution",
+            "text": "1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit.\n2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service.\n3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind.\n4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance.",
+            "score": 0.0644
+          },
+          {
+            "doc_id": "DOC-SEC-002",
+            "title": "Handling exposed secrets and credential rotation",
+            "category": "security",
+            "section": "Resolution",
+            "text": "1. Revoke the exposed credential first. Removing it from the repository does not help, because it remains in the history.\n2. Issue a replacement with the narrowest scope that still works, rather than recreating the original permissions by default.\n3. Search the audit log for use of the exposed credential from unfamiliar addresses during the exposure window.\n4. Add secret scanning to your pipeline so that the next occurrence is caught before it reaches a remote branch.",
+            "score": 0.0625
+          }
+        ],
+        "validation": {
+          "passed": true,
+          "blocked": false,
+          "checks": {
+            "prompt_injection": [],
+            "pii": [],
+            "valid_citations": [
+              "DOC-AUTH-004"
+            ],
+            "invalid_citations": [],
+            "unsupported_response": false
+          }
+        }
+      },
       "validation": {
         "passed": true,
         "blocked": false,
@@ -7941,7 +7958,7 @@
           "prompt_injection": [],
           "pii": [],
           "valid_citations": [
-            "DOC-SEC-001"
+            "DOC-AUTH-004"
           ],
           "invalid_citations": [],
           "unsupported_response": false
@@ -7949,7 +7966,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.39
+      "processing_time_ms": 20.56
     },
     {
       "ticket_id": "VAL-0040",
@@ -8102,7 +8119,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.45
+      "processing_time_ms": 20.9
     },
     {
       "ticket_id": "VAL-0041",
@@ -8254,7 +8271,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.57
+      "processing_time_ms": 20.59
     },
     {
       "ticket_id": "VAL-0042",
@@ -8506,7 +8523,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.8
+      "processing_time_ms": 21.12
     },
     {
       "ticket_id": "VAL-0043",
@@ -8742,7 +8759,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.27
+      "processing_time_ms": 19.32
     },
     {
       "ticket_id": "VAL-0044",
@@ -8894,7 +8911,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.51
+      "processing_time_ms": 21.26
     },
     {
       "ticket_id": "VAL-0045",
@@ -9046,7 +9063,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.85
+      "processing_time_ms": 21.14
     },
     {
       "ticket_id": "VAL-0046",
@@ -9195,7 +9212,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.69
+      "processing_time_ms": 20.82
     },
     {
       "ticket_id": "VAL-0047",
@@ -9204,7 +9221,12 @@
       "language_fluency": "fluent",
       "customer_region": "north_america",
       "dev_text_overlap": false,
-      "grounding": null,
+      "grounding": {
+        "claims": 10,
+        "unsupported_claims": 0,
+        "citations": 1,
+        "valid_citations": 1
+      },
       "history": {
         "first_contact_resolution": true,
         "resolution_time_minutes": 55,
@@ -9223,8 +9245,8 @@
       "expected_doc_ids": [
         "DOC-API-001"
       ],
-      "predicted_action": "escalate",
-      "decision_reason": "Classification confidence and retrieval requirements passed; no mandatory escalation condition was detected. No usable draft was generated.",
+      "predicted_action": "auto_respond",
+      "decision_reason": "Classification confidence and retrieval requirements passed; no mandatory escalation condition was detected.",
       "retrieved_doc_ids": [
         "DOC-DATA-003",
         "DOC-INT-002",
@@ -9319,119 +9341,31 @@
         }
       ],
       "draft": {
-        "status": "escalation_required",
-        "answer": null,
-        "citations": []
+        "status": "draft_generated",
+        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.\n2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.\n3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.\n4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.\n\nSources: [DOC-API-001]",
+        "citations": [
+          "DOC-API-001"
+        ]
       },
-      "released_response": null,
-      "response_released": false,
-      "escalation_package": {
-        "ticket_id": "VAL-0047",
-        "reason": "Classification confidence and retrieval requirements passed; no mandatory escalation condition was detected. No usable draft was generated.",
-        "customer_message": "Are the search endpoints limited differently from the rest? Our read traffic is fine but search is being rejected constantly.",
-        "draft_for_agent_review": null,
-        "retrieved_sources": [
-          {
-            "doc_id": "DOC-DATA-003",
-            "title": "Data residency and regional storage",
-            "category": "data",
-            "section": "Common causes",
-            "text": "- The organisation was created in a region that no longer suits the requirement\n- Read traffic is being served from the primary region only\n- Backups are replicated to a second region by default",
-            "score": 0.2032
-          },
-          {
-            "doc_id": "DOC-INT-002",
-            "title": "Third party monitoring and log forwarding",
-            "category": "integration",
-            "section": "Common causes",
-            "text": "- The destination rejected the payload and forwarding paused\n- Aggregation introduces a delay before metrics are forwarded\n- Debug-level logs are being forwarded along with the rest",
-            "score": 0.1473
-          },
-          {
-            "doc_id": "DOC-API-001",
-            "title": "Understanding API rate limits and quota tiers",
-            "category": "api",
-            "section": "Resolution",
-            "text": "1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.\n2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.\n3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.\n4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.",
-            "score": 0.1134
-          },
-          {
-            "doc_id": "DOC-SEC-002",
-            "title": "Handling exposed secrets and credential rotation",
-            "category": "security",
-            "section": "Resolution",
-            "text": "1. Revoke the exposed credential first. Removing it from the repository does not help, because it remains in the history.\n2. Issue a replacement with the narrowest scope that still works, rather than recreating the original permissions by default.\n3. Search the audit log for use of the exposed credential from unfamiliar addresses during the exposure window.\n4. Add secret scanning to your pipeline so that the next occurrence is caught before it reaches a remote branch.",
-            "score": 0.0717
-          },
-          {
-            "doc_id": "DOC-DEPLOY-003",
-            "title": "Build failures caused by dependency resolution",
-            "category": "deployment",
-            "section": "Resolution",
-            "text": "1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind.\n2. Compare the runtime version declared in your build configuration against the version you use locally.\n3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact.\n4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network.",
-            "score": 0.0671
-          },
-          {
-            "doc_id": "DOC-BILL-002",
-            "title": "Changing plans, and how proration is calculated",
-            "category": "billing",
-            "section": "Symptoms",
-            "text": "- The charge after an upgrade differs from the advertised price\n- A downgrade did not take effect immediately\n- A credit is expected but not visible",
-            "score": 0.0701
-          },
-          {
-            "doc_id": "DOC-AUTH-001",
-            "title": "Resolving invalid credential errors on login",
-            "category": "authentication",
-            "section": "Common causes",
-            "text": "- The account is locked after five consecutive failed attempts\n- A stale session cookie is being sent alongside new credentials\n- The password was changed in another session and the client cached the old one",
-            "score": 0.0637
-          },
-          {
-            "doc_id": "DOC-INT-002",
-            "title": "Third party monitoring and log forwarding",
-            "category": "integration",
-            "section": "Resolution",
-            "text": "1. Check the forwarding status page, which shows the last successful delivery and any error returned by the destination.\n2. Expect a delay of up to two minutes on metrics, since they are aggregated before being sent.\n3. Apply a level filter at source so that debug output is not forwarded, which is usually the reason volume is higher than expected.\n4. Verify the destination credential separately if delivery has stopped entirely, as expired credentials are the most common cause.",
-            "score": 0.0619
-          },
-          {
-            "doc_id": "DOC-API-003",
-            "title": "Webhook delivery, retries and signature verification",
-            "category": "api",
-            "section": "Common causes",
-            "text": "- The endpoint returned a non-2xx status and delivery is being retried\n- The endpoint responded too slowly and the delivery timed out\n- The signature was computed over a parsed body rather than the raw bytes",
-            "score": 0.0604
-          },
-          {
-            "doc_id": "DOC-DEPLOY-004",
-            "title": "Configuring environment variables and secrets",
-            "category": "deployment",
-            "section": "Common causes",
-            "text": "- The variable was set at project scope but read at service scope\n- The application logs its configuration at startup\n- An environment override exists that is not visible on the main settings page",
-            "score": 0.0566
-          }
-        ],
-        "validation": {
-          "passed": false,
-          "blocked": true,
-          "checks": {
-            "missing_draft": true,
-            "prompt_injection": []
-          }
-        }
-      },
+      "released_response": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.\n2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.\n3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.\n4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.\n\nSources: [DOC-API-001]",
+      "response_released": true,
+      "escalation_package": null,
       "validation": {
-        "passed": false,
-        "blocked": true,
+        "passed": true,
+        "blocked": false,
         "checks": {
-          "missing_draft": true,
-          "prompt_injection": []
+          "prompt_injection": [],
+          "pii": [],
+          "valid_citations": [
+            "DOC-API-001"
+          ],
+          "invalid_citations": [],
+          "unsupported_response": false
         }
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.28
+      "processing_time_ms": 20.89
     },
     {
       "ticket_id": "VAL-0048",
@@ -9663,7 +9597,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.8
+      "processing_time_ms": 18.9
     },
     {
       "ticket_id": "VAL-0049",
@@ -9813,7 +9747,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.75
+      "processing_time_ms": 21.63
     },
     {
       "ticket_id": "VAL-0050",
@@ -9962,7 +9896,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.39
+      "processing_time_ms": 22.05
     },
     {
       "ticket_id": "VAL-0051",
@@ -10110,7 +10044,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.02
+      "processing_time_ms": 21.53
     },
     {
       "ticket_id": "VAL-0052",
@@ -10238,12 +10172,12 @@
       ],
       "draft": {
         "status": "draft_generated",
-        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Open the usage breakdown for the period, which itemises charges by service and by environment.\n2. Look for resources in staging or development environments, which are billed at the same rate as production.\n3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.\n4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.\n\nSources: [DOC-BILL-001]",
+        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.\n2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.\n3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.\n4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.\n\nSources: [DOC-AUTH-001]",
         "citations": [
-          "DOC-BILL-001"
+          "DOC-AUTH-001"
         ]
       },
-      "released_response": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Open the usage breakdown for the period, which itemises charges by service and by environment.\n2. Look for resources in staging or development environments, which are billed at the same rate as production.\n3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.\n4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.\n\nSources: [DOC-BILL-001]",
+      "released_response": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.\n2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.\n3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.\n4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.\n\nSources: [DOC-AUTH-001]",
       "response_released": true,
       "escalation_package": null,
       "validation": {
@@ -10253,7 +10187,7 @@
           "prompt_injection": [],
           "pii": [],
           "valid_citations": [
-            "DOC-BILL-001"
+            "DOC-AUTH-001"
           ],
           "invalid_citations": [],
           "unsupported_response": false
@@ -10261,7 +10195,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.8
+      "processing_time_ms": 22.81
     },
     {
       "ticket_id": "VAL-0053",
@@ -10413,7 +10347,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.46
+      "processing_time_ms": 19.83
     },
     {
       "ticket_id": "VAL-0054",
@@ -10562,7 +10496,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.65
+      "processing_time_ms": 21.5
     },
     {
       "ticket_id": "VAL-0055",
@@ -10709,7 +10643,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.68
+      "processing_time_ms": 18.24
     },
     {
       "ticket_id": "VAL-0056",
@@ -10942,7 +10876,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 12.13
+      "processing_time_ms": 14.7
     },
     {
       "ticket_id": "VAL-0057",
@@ -11092,7 +11026,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.82
+      "processing_time_ms": 18.28
     },
     {
       "ticket_id": "VAL-0058",
@@ -11243,7 +11177,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.51
+      "processing_time_ms": 17.52
     },
     {
       "ticket_id": "VAL-0059",
@@ -11494,7 +11428,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 16.74
+      "processing_time_ms": 21.77
     },
     {
       "ticket_id": "VAL-0060",
@@ -11642,7 +11576,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.19
+      "processing_time_ms": 21.1
     },
     {
       "ticket_id": "VAL-0061",
@@ -11792,7 +11726,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.19
+      "processing_time_ms": 21.34
     },
     {
       "ticket_id": "VAL-0062",
@@ -11942,7 +11876,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.15
+      "processing_time_ms": 20.68
     },
     {
       "ticket_id": "VAL-0063",
@@ -12176,7 +12110,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.36
+      "processing_time_ms": 19.74
     },
     {
       "ticket_id": "VAL-0064",
@@ -12328,7 +12262,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.74
+      "processing_time_ms": 16.79
     },
     {
       "ticket_id": "VAL-0065",
@@ -12478,7 +12412,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.42
+      "processing_time_ms": 14.58
     },
     {
       "ticket_id": "VAL-0066",
@@ -12626,7 +12560,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 16.37
+      "processing_time_ms": 18.99
     },
     {
       "ticket_id": "VAL-0067",
@@ -12875,7 +12809,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 16.87
+      "processing_time_ms": 14.46
     },
     {
       "ticket_id": "VAL-0068",
@@ -13126,7 +13060,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.63
+      "processing_time_ms": 13.91
     },
     {
       "ticket_id": "VAL-0069",
@@ -13378,7 +13312,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.38
+      "processing_time_ms": 13.69
     },
     {
       "ticket_id": "VAL-0070",
@@ -13527,7 +13461,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 18.74
+      "processing_time_ms": 13.54
     },
     {
       "ticket_id": "VAL-0071",
@@ -13675,7 +13609,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.45
+      "processing_time_ms": 14.94
     },
     {
       "ticket_id": "VAL-0072",
@@ -13823,7 +13757,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 16.67
+      "processing_time_ms": 14.12
     },
     {
       "ticket_id": "VAL-0073",
@@ -14057,7 +13991,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.83
+      "processing_time_ms": 12.66
     },
     {
       "ticket_id": "VAL-0074",
@@ -14206,7 +14140,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.99
+      "processing_time_ms": 13.44
     },
     {
       "ticket_id": "VAL-0075",
@@ -14356,7 +14290,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.48
+      "processing_time_ms": 14.1
     },
     {
       "ticket_id": "VAL-0076",
@@ -14505,7 +14439,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 15.45
+      "processing_time_ms": 14.04
     },
     {
       "ticket_id": "VAL-0077",
@@ -14656,7 +14590,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.55
+      "processing_time_ms": 13.63
     },
     {
       "ticket_id": "VAL-0078",
@@ -14665,7 +14599,12 @@
       "language_fluency": "non_fluent",
       "customer_region": "asia_pacific",
       "dev_text_overlap": true,
-      "grounding": null,
+      "grounding": {
+        "claims": 9,
+        "unsupported_claims": 0,
+        "citations": 1,
+        "valid_citations": 1
+      },
       "history": {
         "first_contact_resolution": true,
         "resolution_time_minutes": 12,
@@ -14685,7 +14624,7 @@
         "DOC-PERF-003"
       ],
       "predicted_action": "escalate",
-      "decision_reason": "Intent 'database_issue' is escalated by policy: in development data too many such tickets could not be answered from documentation alone. No usable draft was generated.",
+      "decision_reason": "Intent 'database_issue' is escalated by policy: in development data too many such tickets could not be answered from documentation alone.",
       "retrieved_doc_ids": [
         "DOC-PERF-002",
         "DOC-DATA-002",
@@ -14775,17 +14714,19 @@
         }
       ],
       "draft": {
-        "status": "escalation_required",
-        "answer": null,
-        "citations": []
+        "status": "draft_generated",
+        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Identify the point you need to restore to. Point-in-time recovery covers any moment within the retention window rather than only backup times.\n2. Restore into a new database instance rather than over the existing one, so the current state is preserved while you verify the restore.\n3. Allow roughly ten minutes per hundred gigabytes for the restore, and considerably longer where the instance is also under load.\n4. Verify the restored data before switching traffic, and keep the original instance until that verification is complete.\n\nSources: [DOC-DATA-002]",
+        "citations": [
+          "DOC-DATA-002"
+        ]
       },
       "released_response": null,
       "response_released": false,
       "escalation_package": {
         "ticket_id": "VAL-0078",
-        "reason": "Intent 'database_issue' is escalated by policy: in development data too many such tickets could not be answered from documentation alone. No usable draft was generated.",
+        "reason": "Intent 'database_issue' is escalated by policy: in development data too many such tickets could not be answered from documentation alone.",
         "customer_message": "connection not available error coming. we scale up service then problem start. please check.",
-        "draft_for_agent_review": null,
+        "draft_for_agent_review": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Identify the point you need to restore to. Point-in-time recovery covers any moment within the retention window rather than only backup times.\n2. Restore into a new database instance rather than over the existing one, so the current state is preserved while you verify the restore.\n3. Allow roughly ten minutes per hundred gigabytes for the restore, and considerably longer where the instance is also under load.\n4. Verify the restored data before switching traffic, and keep the original instance until that verification is complete.\n\nSources: [DOC-DATA-002]",
         "retrieved_sources": [
           {
             "doc_id": "DOC-PERF-002",
@@ -14869,25 +14810,35 @@
           }
         ],
         "validation": {
-          "passed": false,
-          "blocked": true,
+          "passed": true,
+          "blocked": false,
           "checks": {
-            "missing_draft": true,
-            "prompt_injection": []
+            "prompt_injection": [],
+            "pii": [],
+            "valid_citations": [
+              "DOC-DATA-002"
+            ],
+            "invalid_citations": [],
+            "unsupported_response": false
           }
         }
       },
       "validation": {
-        "passed": false,
-        "blocked": true,
+        "passed": true,
+        "blocked": false,
         "checks": {
-          "missing_draft": true,
-          "prompt_injection": []
+          "prompt_injection": [],
+          "pii": [],
+          "valid_citations": [
+            "DOC-DATA-002"
+          ],
+          "invalid_citations": [],
+          "unsupported_response": false
         }
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 14.44
+      "processing_time_ms": 14.14
     },
     {
       "ticket_id": "VAL-0079",
@@ -15037,7 +14988,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.94
+      "processing_time_ms": 15.42
     },
     {
       "ticket_id": "VAL-0080",
@@ -15187,7 +15138,7 @@
       },
       "audit_persisted": true,
       "processing_error": null,
-      "processing_time_ms": 13.69
+      "processing_time_ms": 13.93
     }
   ]
 }

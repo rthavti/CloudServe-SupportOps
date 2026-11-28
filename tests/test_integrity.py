@@ -241,3 +241,26 @@ def test_urgency_baseline_reported():
              "validation": {}, "history": {}, "response_released": False} for _ in range(3)]
     u = extended_metrics(rows)["urgency_vs_baseline"]
     assert u["majority_class_baseline"] == 1.0 and u["beats_majority_baseline"] is False
+
+
+def test_generation_refuses_document_unrelated_to_intent():
+    """A billing article must not answer a sign-in ticket (intent/document consistency)."""
+    from src.decision import DecisionEngine
+    engine = DecisionEngine()
+    engine.policy = dict(engine.policy, intent_doc_map={"authentication_failure": ["DOC-AUTH-001"]})
+    src = [{"doc_id": "DOC-BILL-001", "section": "Resolution", "score": 0.9,
+            "text": "1. Check the usage breakdown on the billing page."}]
+    out = engine.generate({"subject": "cannot sign in", "body": "locked out"}, src,
+                          intent="authentication_failure")
+    assert out["answer"] is None
+    ok = engine.generate({"subject": "x", "body": "y"},
+                         [dict(src[0], doc_id="DOC-AUTH-001")], intent="authentication_failure")
+    assert ok["answer"] and "DOC-AUTH-001" in ok["answer"]
+
+
+def test_key_pushed_to_public_repo_is_a_risk_signal():
+    from src.decision import detect_risk_signals
+    t = {"subject": "API key returning 401",
+         "body": "One of our engineers pushed a key to a public repository by mistake."}
+    assert "exposed_credentials" in detect_risk_signals(t)
+    assert not detect_risk_signals({"subject": "key scopes", "body": "My key can read but not write."})

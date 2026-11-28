@@ -20,5 +20,79 @@
   "intent_temperature": 0.2048,
   "urgency_temperature": 0.8748,
   "urgency_used_for_routing": false,
-  "urgency_note": "In development data urgency does not determine route (high-urgency tickets: 76 auto vs 70 escalate) and the urgency model is weak; urgency is reported, not used."
+  "urgency_note": "In development data urgency does not determine route (high-urgency tickets: 76 auto vs 70 escalate) and the urgency model is weak; urgency is reported, not used.",
+  "intent_doc_map": {
+    "deployment_failure": [
+      "DOC-DEPLOY-001",
+      "DOC-DEPLOY-003"
+    ],
+    "compliance_request": [
+      "DOC-SEC-003"
+    ],
+    "rollback_request": [
+      "DOC-DEPLOY-002"
+    ],
+    "configuration_help": [
+      "DOC-ACCT-002",
+      "DOC-DEPLOY-004"
+    ],
+    "authentication_failure": [
+      "DOC-AUTH-001",
+      "DOC-AUTH-002"
+    ],
+    "data_export": [
+      "DOC-DATA-001"
+    ],
+    "sso_configuration": [
+      "DOC-AUTH-003"
+    ],
+    "security_incident": [
+      "DOC-SEC-001",
+      "DOC-SEC-002"
+    ],
+    "api_key_issue": [
+      "DOC-AUTH-004",
+      "DOC-SEC-002"
+    ],
+    "account_access": [
+      "DOC-ACCT-001"
+    ],
+    "api_usage_question": [
+      "DOC-API-002",
+      "DOC-API-003"
+    ],
+    "rate_limit": [
+      "DOC-API-001"
+    ],
+    "billing_query": [
+      "DOC-BILL-001",
+      "DOC-BILL-002"
+    ],
+    "integration_help": [
+      "DOC-INT-001",
+      "DOC-INT-002"
+    ],
+    "performance_degradation": [
+      "DOC-PERF-001",
+      "DOC-PERF-002"
+    ],
+    "quota_or_overage": [
+      "DOC-API-001",
+      "DOC-BILL-003"
+    ],
+    "data_residency": [
+      "DOC-DATA-003"
+    ],
+    "database_issue": [
+      "DOC-DATA-002",
+      "DOC-PERF-003"
+    ],
+    "webhook_issue": [
+      "DOC-API-003"
+    ],
+    "onboarding": [
+      "DOC-ONB-001",
+      "DOC-ONB-002"
+    ]
+  }
 }

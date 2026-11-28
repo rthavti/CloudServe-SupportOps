@@ -1,0 +1,152 @@
+{
+  "min_count": 2,
+  "source": "data/development_tickets.json only",
+  "intent_doc_map": {
+    "deployment_failure": [
+      "DOC-DEPLOY-001",
+      "DOC-DEPLOY-003"
+    ],
+    "compliance_request": [
+      "DOC-SEC-003"
+    ],
+    "rollback_request": [
+      "DOC-DEPLOY-002"
+    ],
+    "configuration_help": [
+      "DOC-ACCT-002",
+      "DOC-DEPLOY-004"
+    ],
+    "authentication_failure": [
+      "DOC-AUTH-001",
+      "DOC-AUTH-002"
+    ],
+    "data_export": [
+      "DOC-DATA-001"
+    ],
+    "sso_configuration": [
+      "DOC-AUTH-003"
+    ],
+    "security_incident": [
+      "DOC-SEC-001",
+      "DOC-SEC-002"
+    ],
+    "api_key_issue": [
+      "DOC-AUTH-004",
+      "DOC-SEC-002"
+    ],
+    "account_access": [
+      "DOC-ACCT-001"
+    ],
+    "api_usage_question": [
+      "DOC-API-002",
+      "DOC-API-003"
+    ],
+    "rate_limit": [
+      "DOC-API-001"
+    ],
+    "billing_query": [
+      "DOC-BILL-001",
+      "DOC-BILL-002"
+    ],
+    "integration_help": [
+      "DOC-INT-001",
+      "DOC-INT-002"
+    ],
+    "performance_degradation": [
+      "DOC-PERF-001",
+      "DOC-PERF-002"
+    ],
+    "quota_or_overage": [
+      "DOC-API-001",
+      "DOC-BILL-003"
+    ],
+    "data_residency": [
+      "DOC-DATA-003"
+    ],
+    "database_issue": [
+      "DOC-DATA-002",
+      "DOC-PERF-003"
+    ],
+    "webhook_issue": [
+      "DOC-API-003"
+    ],
+    "onboarding": [
+      "DOC-ONB-001",
+      "DOC-ONB-002"
+    ]
+  },
+  "raw_counts": {
+    "deployment_failure": {
+      "DOC-DEPLOY-001": 19,
+      "DOC-DEPLOY-003": 5
+    },
+    "compliance_request": {
+      "DOC-SEC-003": 17
+    },
+    "rollback_request": {
+      "DOC-DEPLOY-002": 21
+    },
+    "configuration_help": {
+      "DOC-DEPLOY-004": 10,
+      "DOC-ACCT-002": 5
+    },
+    "authentication_failure": {
+      "DOC-AUTH-001": 14,
+      "DOC-AUTH-002": 4
+    },
+    "data_export": {
+      "DOC-DATA-001": 27
+    },
+    "sso_configuration": {
+      "DOC-AUTH-003": 22
+    },
+    "security_incident": {
+      "DOC-SEC-001": 14,
+      "DOC-SEC-002": 5
+    },
+    "api_key_issue": {
+      "DOC-AUTH-004": 12,
+      "DOC-SEC-002": 6
+    },
+    "account_access": {
+      "DOC-ACCT-001": 17
+    },
+    "api_usage_question": {
+      "DOC-API-002": 23,
+      "DOC-API-003": 10
+    },
+    "rate_limit": {
+      "DOC-API-001": 12
+    },
+    "billing_query": {
+      "DOC-BILL-001": 21,
+      "DOC-BILL-002": 11
+    },
+    "integration_help": {
+      "DOC-INT-001": 16,
+      "DOC-INT-002": 8
+    },
+    "performance_degradation": {
+      "DOC-PERF-001": 17,
+      "DOC-PERF-002": 6
+    },
+    "quota_or_overage": {
+      "DOC-BILL-003": 20,
+      "DOC-API-001": 12
+    },
+    "data_residency": {
+      "DOC-DATA-003": 21
+    },
+    "database_issue": {
+      "DOC-PERF-003": 18,
+      "DOC-DATA-002": 8
+    },
+    "webhook_issue": {
+      "DOC-API-003": 16
+    },
+    "onboarding": {
+      "DOC-ONB-001": 20,
+      "DOC-ONB-002": 10
+    }
+  }
+}

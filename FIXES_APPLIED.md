@@ -31,4 +31,4 @@
 - **Fairness** within 5 points not demonstrated; fluency flagged for re-test on the hidden set.
 - **Intent confidence is saturated** after calibration (mean 0.997), so the confidence threshold rarely fires.
 - **PRD v2, risk register, report, video, workbooks** are outside this package.
-- **Pytest was not installable offline here.** The 50 tests were run with a small stand-in runner (plain tests, parametrize, raises). Run `python -m pytest -q` on your machine to confirm.
+- **Pytest was not installable offline here.** The 52 tests were run with a small stand-in runner (plain tests, parametrize, raises). Run `python -m pytest -q` on your machine to confirm.

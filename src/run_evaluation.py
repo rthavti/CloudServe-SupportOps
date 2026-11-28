@@ -799,7 +799,7 @@ def process_one(engine, raw_ticket, sequence):
         )
 
         # 4. Draft generation
-        draft = engine.generate(ticket, sources)
+        draft = engine.generate(ticket, sources, intent=classification.get("intent"))
 
         # 5. Validate the draft before release
         if draft and draft.get("answer"):

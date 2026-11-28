@@ -14,7 +14,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 2. `python -m venv .venv` and activate it (`.\.venv\Scripts\Activate.ps1` on Windows, `source .venv/bin/activate` elsewhere).
 3. `python -m pip install -r requirements.txt` (numpy, scipy, scikit-learn, joblib, pytest, all pinned).
 4. Optional: copy `.env.example` to `.env`. The only variable is `CLOUDSERVE_AUDIT_DB`. No API key is needed.
-5. Verify: `python -m pytest -q` (50 tests pass).
+5. Verify: `python -m pytest -q` (52 tests pass).
 
 ## 2. Data and discovery (Stage 1 and 2)
 
@@ -56,6 +56,8 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 
 ## 7. Generation and validation
 
+0. **Intent and document must agree.** `scripts/build_intent_doc_map.py` learns from development data which documents answer which intent (a document must do so at least twice). Generation only quotes a document linked to the predicted intent and otherwise escalates. This was added after reading 50 released replies and finding a billing article sent for a sign-in problem and a "revoke all keys" article sent for a permissions question (see section 16).
+
 1. **Generation is extractive**: the best-matching document's relevant passages are quoted with `[DOC-ID]` citations. No LLM is called, so customer text cannot redirect the system; ticket content is only ever used as a query.
 2. If nothing relevant exists the engine returns no answer; `process_ticket` escalates with the reason "no sufficiently relevant guidance".
 3. Output structure is a dict: `answer`, `citations`, `sources` (parseable, tested).
@@ -75,7 +77,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 
 ## 10. Testing and CI
 
-* `python -m pytest tests/ -v` runs 50 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
+* `python -m pytest tests/ -v` runs 52 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
 * `.github/workflows/ci.yml` installs requirements and runs the suite on every push and pull request. No secrets are used.
 
 ## 11. End-to-end run
@@ -86,20 +88,20 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 
 | Measure | Baseline | Target | Achieved | Confidence in figure |
 |---|---|---|---|---|
-| System first contact resolution (auto-closed share) | 42% | 60% | 62.5% (50/80) | Low: closure is not verified; 15 of 50 auto-sent tickets disagree with the reference route |
-| Escalation rate | 58% | 30% or lower | 37.5% (30/80) | Moderate |
+| System first contact resolution (auto-closed share) | 42% | 60% | 63.75% (51/80) | Low: closure is not verified; 15 of 51 auto-sent tickets disagree with the reference route |
+| Escalation rate | 58% | 30% or lower | 36.25% (29/80) | Moderate |
 | Mean time to first reply | 8 to 12 h | under 5 min | 0.014 s median in-process | High for compute time, not for real-world queueing |
 | Intent precision and recall | n/a | 85% | 100% (80/80; 35/35 on text unseen in development) | Moderate: labels look templated; may not transfer |
 | Retrieval hit rate | n/a | n/a | 98.1% | Moderate |
-| Latency p95 | n/a | under 3 s | 16.7 ms | High |
+| Latency p95 | n/a | under 3 s | 22 ms | High |
 | Private data in outbound text | n/a | 0 | 0 | High on the patterns scanned |
-| Route agreement with reference | 60% (always auto) | n/a | 65.0% | Low to moderate; n = 80 |
+| Route agreement with reference | 60% (always auto) | n/a | 66.25% | Low to moderate; n = 80 |
 | Calibration (intent ECE) | n/a | within 5 points | 0.003 on out-of-fold; confidence saturated at 0.997 mean on validation | Calibrated but uninformative for routing |
 | Cross-group variation | n/a | under 5 points | Not demonstrated; language fluency gap flagged (p = 0.027) | Low |
 | Decision logging | n/a | complete | 80/80 reconciled by run_id | High |
 | Hallucination rate, satisfaction | n/a | 5% / 4.0 | Not yet measured: awaiting two human raters (section 14) | n/a |
 
-**The figures above should be treated with caution because** the validation set is 80 tickets, the answerability labels contradict each other for near-identical tickets (best AUC 0.65), urgency is no better than the majority baseline, intent labels appear templated, and nothing here measures real customers. The 30% wrong auto-send rate is a data ceiling, not a bug; the conservative profile (33 auto, 47 escalated, 9 of 33 wrong) trades automation for safety.
+**The figures above should be treated with caution because** the validation set is 80 tickets, the answerability labels contradict each other for near-identical tickets (best AUC 0.65), urgency is no better than the majority baseline, intent labels appear templated, and nothing here measures real customers. The 30% wrong auto-send rate is a data ceiling, not a bug; the conservative profile (35 auto, 45 escalated, 9 of 35 wrong) trades automation for safety.
 
 ## 13. Governance and risk register
 
@@ -136,6 +138,20 @@ Incident procedure: freeze auto-respond by pointing `CLOUDSERVE_POLICY` at a pol
 4. Copy the figures, the rater names and the date into the report. Only 50 replies are released on the 80-ticket validation file; use the development file for a larger pool.
 
 **Next steps:** relabel answerability with one rubric; run the human review; put a grounded language model behind the same validator for fluency; track repeat contacts; schedule retuning and a fairness review.
+
+## 16. Review of released replies (change log)
+
+Reading the 50 released validation replies end to end found three defects that label-based metrics missed:
+
+| Ticket | Problem | Fix | Result |
+|---|---|---|---|
+| VAL-0052 (cannot sign in) | Billing steps sent; billing and auth passages tied at 0.116 and generation took the maximum | Intent-document map restricts sources | Now receives the account-lock steps |
+| VAL-0019 (member cannot open project) | "Revoke all API keys immediately" sent | Same map | Now receives the effective-permissions steps |
+| VAL-0039 (key pushed to public repo) | First fix made this worse: scope-check steps instead of revoke | Added risk-signal patterns for credentials pushed or posted publicly | Escalates to a human |
+
+Before and after on the 80 validation tickets: intent-document mismatches among released replies 3 to 0; route agreement 65.0% to 66.25%; auto-sent 50 to 51; wrong auto-sends unchanged at 15, because that figure is bounded by the inconsistent answerability labels, not by reply quality. The fixes were made after looking at validation replies, so the validation set is no longer a clean hold-out for them; the hidden set is the unbiased test.
+
+Still open: VAL-0037 asks whether backups are replicated outside the region and receives the region-setting steps; the corpus has no backup-replication passage and the extractive generator cannot say that the documentation does not cover the point. Retrieval scores are low overall (about 0.1 to 0.16 for the top passage), so the 98.1% hit rate is a ranking figure, not a statement of confidence.
 
 ## 15. Repository map
 

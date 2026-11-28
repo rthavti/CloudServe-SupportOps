@@ -1,45 +1,38 @@
 ﻿sample_id,ticket_id,customer_message,system_reply,cited_passages,hallucination_0_or_1,citation_supports_claim_0_or_1,helpfulness_1_to_5,notes
-1,VAL-0045,"Export missing recent records
-I started an export over the weekend and it is still showing as queued. It covers about two million records. Should I cancel and try again?","Based on the available CloudServe documentation, the following documented steps may help:
+1,VAL-0077,"Our billing period does not seem to match the calendar month, which is making reconciliation difficult. Is that expected?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.
-2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.
-3. Note that the export reflects the moment the job began, so records created during processing are not included.
-4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.
+1. Open the usage breakdown for the period, which itemises charges by service and by environment.
+2. Look for resources in staging or development environments, which are billed at the same rate as production.
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
 
-Sources: [DOC-DATA-001]","[DOC-DATA-001] - An export has not completed
-- The download link has expired
-- The export is missing recent records
-[DOC-DATA-001] 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.
-2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.
-3. Note that the export reflects the moment the job began, so records created during processing are not included.
-4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.
-[DOC-API-002] 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.
-2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.
-3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
-4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.",,,,
-2,VAL-0060,"Webhooks not arriving
-Signature verification fails for every delivery. We are computing the signature exactly as the documentation describes, over the parsed body.","Based on the available CloudServe documentation, the following documented steps may help:
+Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
+- Charges appear for a service that is not in use
+- The billing period does not align with the calendar month
+[DOC-AUTH-003] - The assertion consumer service URL does not match the value registered with CloudServe
+- The email attribute in the assertion does not match the CloudServe account email
+- Just-in-time provisioning is disabled on the connection
+[DOC-ONB-001] - Required configuration has not been set
+- The project structure does not match what the build expects",,,,
+2,VAL-0053,There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?,"Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days.
-2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds.
-3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature.
-4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional.
+1. Open the usage breakdown for the period, which itemises charges by service and by environment.
+2. Look for resources in staging or development environments, which are billed at the same rate as production.
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
 
-Sources: [DOC-API-003]","[DOC-API-003] - Webhooks are not arriving at the configured endpoint
-- The same event is delivered more than once
-- Signature verification fails
-[DOC-API-003] - The endpoint returned a non-2xx status and delivery is being retried
-- The endpoint responded too slowly and the delivery timed out
-- The signature was computed over a parsed body rather than the raw bytes
-[DOC-API-003] 1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days.
-2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds.
-3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature.
-4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional.",,,,
+Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
+- Charges appear for a service that is not in use
+- The billing period does not align with the calendar month
+[DOC-INT-001] Service account keys do not expire by default. Set an expiry and rotate on a schedule.
+[DOC-DEPLOY-004] 1. Check the scope at which the variable was defined. Service scope overrides project scope, and project scope overrides organisation defaults.
+2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation.
+3. Review the environment overrides page, which lists values that differ from the defaults for each environment.
+4. Redeploy after changing configuration. Running containers do not pick up new values without a restart.",,,,
 3,VAL-0026,"Need data to stay in the EU
 we need our data to remain within EU for contract we are signing. Our organisation created some time ago and i not sure which region it is in. please do the needful.","Based on the available CloudServe documentation, the following documented steps may help:
 
@@ -60,35 +53,36 @@ Sources: [DOC-DATA-003]","[DOC-DATA-003] - A customer requires data to remain in
 2. Restore into a new database instance rather than over the existing one, so the current state is preserved while you verify the restore.
 3. Allow roughly ten minutes per hundred gigabytes for the restore, and considerably longer where the instance is also under load.
 4. Verify the restored data before switching traffic, and keep the original instance until that verification is complete.",,,,
-4,VAL-0054,"Where is our data stored
-One of our customers has asked for written confirmation of where their data is physically stored. Could you point me to something I can share with them?","Based on the available CloudServe documentation, the following documented steps may help:
+4,VAL-0064,What is the right way to pull a very large extract? Requesting a big page size gets rejected and iterating page by page takes hours.,"Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
-2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
-3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
-4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
+1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.
+2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.
+3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
+4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.
 
-Sources: [DOC-DATA-003]","[DOC-DATA-003] - A customer requires data to remain in a specific region
-- Latency is high for users far from the primary region
-- A compliance review has asked where data is held
-[DOC-DATA-003] Metadata such as account names and billing records is stored centrally regardless of the data region.
-[DOC-DATA-003] 1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
-2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
-3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
-4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.",,,,
+Sources: [DOC-API-002]","[DOC-API-002] 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.
+2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.
+3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
+4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.
+[DOC-API-002] - Only the first page of results is returned
+- Iterating through results misses or duplicates records
+- Large queries time out
+[DOC-API-002] - The cursor from the previous response was not passed to the next request
+- Offset pagination was used against a changing collection
+- The page size requested exceeds the maximum",,,,
 5,VAL-0019,"Remove a departing team member
 my team member not able to open project. i give permission already two time. still not working.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Revoke all API keys for the affected account immediately. This is disruptive and it is the correct first action.
-2. Force a password reset and terminate active sessions for the affected users from the team members page.
-3. Review the audit log for the period in question, filtering by the affected user, and record anything unexpected before it ages out.
-4. Enable multi-factor authentication for all users if it is not already mandatory for the organisation.
+1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.
+2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.
+3. Remove a departing user rather than only changing their password, and revoke any API keys they created.
+4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.
 
-Sources: [DOC-SEC-001]","[DOC-SEC-001] - Credentials were reused from a service that suffered a breach
+Sources: [DOC-ACCT-001]","[DOC-SEC-001] - Credentials were reused from a service that suffered a breach
 - An API key was committed to a public repository
 - A former team member retained access after leaving
 [DOC-ACCT-001] - A user cannot access a project they should be able to
@@ -177,12 +171,12 @@ Sources: [DOC-INT-002]","[DOC-INT-002] Forwarding pauses after one hour of conse
 
 **Resolution**
 
-1. Open the usage breakdown for the period, which itemises charges by service and by environment.
-2. Look for resources in staging or development environments, which are billed at the same rate as production.
-3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
-4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
+1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.
+2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.
+3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.
+4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.
 
-Sources: [DOC-BILL-001]","[DOC-AUTH-003] - The assertion consumer service URL does not match the value registered with CloudServe
+Sources: [DOC-AUTH-001]","[DOC-AUTH-003] - The assertion consumer service URL does not match the value registered with CloudServe
 - The email attribute in the assertion does not match the CloudServe account email
 - Just-in-time provisioning is disabled on the connection
 [DOC-BILL-001] 1. Open the usage breakdown for the period, which itemises charges by service and by environment.
@@ -212,42 +206,45 @@ Sources: [DOC-BILL-003]","[DOC-BILL-003] - Service was throttled after a traffic
 [DOC-BILL-003] - Plan allowance was consumed before the end of the period
 - A spend cap was configured and reached
 - Overage protection is disabled, so usage continued beyond the allowance",,,,
-12,VAL-0064,What is the right way to pull a very large extract? Requesting a big page size gets rejected and iterating page by page takes hours.,"Based on the available CloudServe documentation, the following documented steps may help:
+12,VAL-0055,we connecting our CI pipeline and not are sure whether to use personal key or something else. What is recommended approach for automation? please tell what to do.,"Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.
-2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.
-3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
-4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.
+1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes.
+2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes.
+3. Store the credential as an encrypted secret in your pipeline provider, never in the repository.
+4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures.
 
-Sources: [DOC-API-002]","[DOC-API-002] 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.
-2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.
-3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
-4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.
-[DOC-API-002] - Only the first page of results is returned
-- Iterating through results misses or duplicates records
-- Large queries time out
-[DOC-API-002] - The cursor from the previous response was not passed to the next request
-- Offset pagination was used against a changing collection
-- The page size requested exceeds the maximum",,,,
-13,VAL-0053,There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?,"Based on the available CloudServe documentation, the following documented steps may help:
+Sources: [DOC-INT-001]","[DOC-INT-001] - A personal key was used rather than a service account
+- The pipeline environment lacks the configuration present locally
+- The service account was granted an organisation-wide role
+[DOC-INT-001] 1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes.
+2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes.
+3. Store the credential as an encrypted secret in your pipeline provider, never in the repository.
+4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures.
+[DOC-AUTH-004] - A previously working key returns 401 Unauthorized
+- A key works for some endpoints and not others
+- A key needs replacing after accidental exposure",,,,
+13,VAL-0076,"Need data to stay in the EU
+We need our data to remain within the EU for a contract we are signing. Our organisation was created some time ago and I am not sure which region it is in.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Open the usage breakdown for the period, which itemises charges by service and by environment.
-2. Look for resources in staging or development environments, which are billed at the same rate as production.
-3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
-4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
+1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
+2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
+3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
+4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
 
-Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
-- Charges appear for a service that is not in use
-- The billing period does not align with the calendar month
-[DOC-INT-001] Service account keys do not expire by default. Set an expiry and rotate on a schedule.
-[DOC-DEPLOY-004] 1. Check the scope at which the variable was defined. Service scope overrides project scope, and project scope overrides organisation defaults.
-2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation.
-3. Review the environment overrides page, which lists values that differ from the defaults for each environment.
-4. Redeploy after changing configuration. Running containers do not pick up new values without a restart.",,,,
+Sources: [DOC-DATA-003]","[DOC-DATA-003] - A customer requires data to remain in a specific region
+- Latency is high for users far from the primary region
+- A compliance review has asked where data is held
+[DOC-DATA-003] - The organisation was created in a region that no longer suits the requirement
+- Read traffic is being served from the primary region only
+- Backups are replicated to a second region by default
+[DOC-DATA-002] 1. Identify the point you need to restore to. Point-in-time recovery covers any moment within the retention window rather than only backup times.
+2. Restore into a new database instance rather than over the existing one, so the current state is preserved while you verify the restore.
+3. Allow roughly ten minutes per hundred gigabytes for the restore, and considerably longer where the instance is also under load.
+4. Verify the restored data before switching traffic, and keep the original instance until that verification is complete.",,,,
 14,VAL-0014,"Bad release in production
 we shipped a release around 14:00 yesterday that has broken checkout for portion of our customers. We need to get back to the previous version quickly. waiting for your reply.","Based on the available CloudServe documentation, the following documented steps may help:
 
@@ -287,46 +284,44 @@ Sources: [DOC-AUTH-004]","[DOC-AUTH-004] 1. Check the API keys page for the key'
 [DOC-AUTH-004] - A previously working key returns 401 Unauthorized
 - A key works for some endpoints and not others
 - A key needs replacing after accidental exposure",,,,
-16,VAL-0076,"Need data to stay in the EU
-We need our data to remain within the EU for a contract we are signing. Our organisation was created some time ago and I am not sure which region it is in.","Based on the available CloudServe documentation, the following documented steps may help:
+16,VAL-0045,"Export missing recent records
+I started an export over the weekend and it is still showing as queued. It covers about two million records. Should I cancel and try again?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
-2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
-3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
-4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
+1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.
+2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.
+3. Note that the export reflects the moment the job began, so records created during processing are not included.
+4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.
 
-Sources: [DOC-DATA-003]","[DOC-DATA-003] - A customer requires data to remain in a specific region
-- Latency is high for users far from the primary region
-- A compliance review has asked where data is held
-[DOC-DATA-003] - The organisation was created in a region that no longer suits the requirement
-- Read traffic is being served from the primary region only
-- Backups are replicated to a second region by default
-[DOC-DATA-002] 1. Identify the point you need to restore to. Point-in-time recovery covers any moment within the retention window rather than only backup times.
-2. Restore into a new database instance rather than over the existing one, so the current state is preserved while you verify the restore.
-3. Allow roughly ten minutes per hundred gigabytes for the restore, and considerably longer where the instance is also under load.
-4. Verify the restored data before switching traffic, and keep the original instance until that verification is complete.",,,,
-17,VAL-0037,"Question about backup regions
-Are backups replicated outside our primary region? A compliance review has raised this and I need a definite answer.","Based on the available CloudServe documentation, the following documented steps may help:
+Sources: [DOC-DATA-001]","[DOC-DATA-001] - An export has not completed
+- The download link has expired
+- The export is missing recent records
+[DOC-DATA-001] 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.
+2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.
+3. Note that the export reflects the moment the job began, so records created during processing are not included.
+4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.
+[DOC-API-002] 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.
+2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.
+3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
+4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.",,,,
+17,VAL-0041,"Question about this month's charges
+There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
-2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
-3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
-4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
+1. Open the usage breakdown for the period, which itemises charges by service and by environment.
+2. Look for resources in staging or development environments, which are billed at the same rate as production.
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
 
-Sources: [DOC-DATA-003]","[DOC-DATA-003] - A customer requires data to remain in a specific region
-- Latency is high for users far from the primary region
-- A compliance review has asked where data is held
-[DOC-DATA-003] - The organisation was created in a region that no longer suits the requirement
-- Read traffic is being served from the primary region only
-- Backups are replicated to a second region by default
-[DOC-DATA-003] 1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
-2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
-3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
-4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.",,,,
+Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
+- Charges appear for a service that is not in use
+- The billing period does not align with the calendar month
+[DOC-INT-001] Service account keys do not expire by default. Set an expiry and rotate on a schedule.
+[DOC-BILL-001] - Usage-based charges accrued beyond the plan allowance
+- A resource was left running in a non-production environment
+- The billing period runs from the subscription date rather than the first of the month",,,,
 18,VAL-0024,A key can read fine but every write returns a permission error. I created it myself and I thought I gave it full access.,"Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -344,58 +339,25 @@ Sources: [DOC-AUTH-004]","[DOC-AUTH-004] 1. Check the API keys page for the key'
 - A key works for some endpoints and not others
 - A key needs replacing after accidental exposure
 [DOC-ONB-002] Applications that write to the local filesystem will lose that data on every deployment and every scaling event.",,,,
-19,VAL-0040,"Question about this month's charges
-There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?","Based on the available CloudServe documentation, the following documented steps may help:
+19,VAL-0036,"Getting started with first deployment
+Could you point me at the right starting place? I have created an account but the console has more in it than I expected.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Open the usage breakdown for the period, which itemises charges by service and by environment.
-2. Look for resources in staging or development environments, which are billed at the same rate as production.
-3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
-4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
+1. Create a project, then a service within it. Resources belong to services and services belong to projects.
+2. Connect a repository or push a container image. The build service detects common project layouts automatically.
+3. Set any environment variables the application needs before the first deployment rather than after it.
+4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.
 
-Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
-- Charges appear for a service that is not in use
-- The billing period does not align with the calendar month
-[DOC-INT-001] Service account keys do not expire by default. Set an expiry and rotate on a schedule.
-[DOC-BILL-001] - Usage-based charges accrued beyond the plan allowance
-- A resource was left running in a non-production environment
-- The billing period runs from the subscription date rather than the first of the month",,,,
-20,VAL-0072,"Invoice higher than expected
-There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?","Based on the available CloudServe documentation, the following documented steps may help:
-
-**Resolution**
-
-1. Open the usage breakdown for the period, which itemises charges by service and by environment.
-2. Look for resources in staging or development environments, which are billed at the same rate as production.
-3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
-4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
-
-Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
-- Charges appear for a service that is not in use
-- The billing period does not align with the calendar month
-[DOC-INT-002] - Logs are not arriving at the external destination
+Sources: [DOC-ONB-001]","[DOC-INT-002] - Logs are not arriving at the external destination
 - Metrics are delayed compared with the console
 - Forwarded volume is higher than expected
-[DOC-INT-001] Service account keys do not expire by default. Set an expiry and rotate on a schedule.",,,,
-21,VAL-0077,"Our billing period does not seem to match the calendar month, which is making reconciliation difficult. Is that expected?","Based on the available CloudServe documentation, the following documented steps may help:
-
-**Resolution**
-
-1. Open the usage breakdown for the period, which itemises charges by service and by environment.
-2. Look for resources in staging or development environments, which are billed at the same rate as production.
-3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
-4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
-
-Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
-- Charges appear for a service that is not in use
-- The billing period does not align with the calendar month
-[DOC-AUTH-003] - The assertion consumer service URL does not match the value registered with CloudServe
-- The email attribute in the assertion does not match the CloudServe account email
-- Just-in-time provisioning is disabled on the connection
-[DOC-ONB-001] - Required configuration has not been set
-- The project structure does not match what the build expects",,,,
-22,VAL-0041,"Question about this month's charges
+[DOC-DATA-002] - Data was deleted and needs recovering
+- A restore is taking longer than expected
+- A backup is older than expected
+[DOC-ONB-001] - A new user does not know where to begin
+- The first deployment fails for unclear reasons",,,,
+20,VAL-0040,"Question about this month's charges
 There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -412,7 +374,60 @@ Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
 [DOC-BILL-001] - Usage-based charges accrued beyond the plan allowance
 - A resource was left running in a non-production environment
 - The billing period runs from the subscription date rather than the first of the month",,,,
-23,VAL-0080,Builds that worked last week are now failing during dependency resolution. We have not changed our code at all. This is blocking a release we had planned for yesterday morning.,"Based on the available CloudServe documentation, the following documented steps may help:
+21,VAL-0050,"Getting started with first deployment
+We have just signed up and I am not sure where to start. We have a containerised application and would like to get it deployed.","Based on the available CloudServe documentation, the following documented steps may help:
+
+**Resolution**
+
+1. Create a project, then a service within it. Resources belong to services and services belong to projects.
+2. Connect a repository or push a container image. The build service detects common project layouts automatically.
+3. Set any environment variables the application needs before the first deployment rather than after it.
+4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.
+
+Sources: [DOC-ONB-001]","[DOC-ONB-001] - A new user does not know where to begin
+- The first deployment fails for unclear reasons
+[DOC-ONB-001] 1. Create a project, then a service within it. Resources belong to services and services belong to projects.
+2. Connect a repository or push a container image. The build service detects common project layouts automatically.
+3. Set any environment variables the application needs before the first deployment rather than after it.
+4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.
+[DOC-ONB-001] - Required configuration has not been set
+- The project structure does not match what the build expects",,,,
+22,VAL-0058,"Need to rotate an exposed key
+one of our production keys start returning 401 at around last Friday without any change on our side. Other keys against same account still working. waiting for your reply.","Based on the available CloudServe documentation, the following documented steps may help:
+
+**Resolution**
+
+1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.
+2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.
+3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.
+4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.
+
+Sources: [DOC-AUTH-004]","[DOC-AUTH-004] 1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.
+2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.
+3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.
+4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.
+[DOC-AUTH-004] - A previously working key returns 401 Unauthorized
+- A key works for some endpoints and not others
+- A key needs replacing after accidental exposure
+[DOC-INT-001] Service account keys do not expire by default. Set an expiry and rotate on a schedule.",,,,
+23,VAL-0070,"SSO works for some users only
+Single sign-on works for our engineering group but the finance group gets an error. Both are configured identically as far as we can tell. Any idea what differs?","Based on the available CloudServe documentation, the following documented steps may help:
+
+**Resolution**
+
+1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path.
+2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case.
+3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users.
+4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out.
+
+Sources: [DOC-AUTH-003]","[DOC-AUTH-003] - Users are redirected to the identity provider and returned to an error page
+- SSO works for some users and not others
+- New users are not provisioned automatically
+[DOC-AUTH-004] - A previously working key returns 401 Unauthorized
+- A key works for some endpoints and not others
+- A key needs replacing after accidental exposure
+[DOC-AUTH-003] SAML changes take effect immediately for new sessions but existing sessions remain valid until they expire.",,,,
+24,VAL-0080,Builds that worked last week are now failing during dependency resolution. We have not changed our code at all. This is blocking a release we had planned for yesterday morning.,"Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
@@ -427,7 +442,7 @@ Sources: [DOC-DEPLOY-003]","[DOC-DEPLOY-003] - Builds that previously succeeded 
 [DOC-DEPLOY-003] Build logs retain the full resolution output for thirty days, which is usually enough to identify which version changed.
 [DOC-DEPLOY-002] - A defect reached production that testing did not catch
 - A configuration change had unintended effects",,,,
-24,VAL-0013,"Question about this month's charges
+25,VAL-0013,"Question about this month's charges
 There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -444,7 +459,7 @@ Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
 [DOC-BILL-001] - Usage-based charges accrued beyond the plan allowance
 - A resource was left running in a non-production environment
 - The billing period runs from the subscription date rather than the first of the month",,,,
-25,VAL-0065,"Billing period dates unclear
+26,VAL-0065,"Billing period dates unclear
 There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -464,7 +479,7 @@ Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
 [DOC-BILL-001] - Usage-based charges accrued beyond the plan allowance
 - A resource was left running in a non-production environment
 - The billing period runs from the subscription date rather than the first of the month",,,,
-26,VAL-0034,"Need to roll back the latest release
+27,VAL-0034,"Need to roll back the latest release
 How do I revert to an earlier revision? The release we put out this morning is causing errors and I would rather roll back than try to fix forward.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -481,25 +496,24 @@ Sources: [DOC-DEPLOY-002]","[DOC-DEPLOY-002] 1. Open the revisions page for the 
 [DOC-DEPLOY-002] - A release has introduced errors and must be reverted
 - The previous revision is needed while a fix is prepared
 [DOC-DEPLOY-002] Rollback restores the container image and its configuration together. It does not restore data.",,,,
-27,VAL-0057,"Deployment rolls back every time
-Our deployment reaches running and then rolls back after about a minute. The logs mention a health check timeout. It runs perfectly on my machine and in staging.","Based on the available CloudServe documentation, the following documented steps may help:
+28,VAL-0072,"Invoice higher than expected
+There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.
-2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.
-3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.
-4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.
+1. Open the usage breakdown for the period, which itemises charges by service and by environment.
+2. Look for resources in staging or development environments, which are billed at the same rate as production.
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
 
-Sources: [DOC-DEPLOY-001]","[DOC-DEPLOY-001] - The deployment reaches running and then rolls back
-- Logs show repeated health check timeouts
-- The service works locally but not when deployed
-[DOC-DEPLOY-001] 1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.
-2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.
-3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.
-4. Inspect the container logs from the failed revision rather than the running one; the ro
-[DOC-DEPLOY-001] A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them.",,,,
-28,VAL-0004,"MFA code keeps getting rejected
+Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
+- Charges appear for a service that is not in use
+- The billing period does not align with the calendar month
+[DOC-INT-002] - Logs are not arriving at the external destination
+- Metrics are delayed compared with the console
+- Forwarded volume is higher than expected
+[DOC-INT-001] Service account keys do not expire by default. Set an expiry and rotate on a schedule.",,,,
+29,VAL-0004,"MFA code keeps getting rejected
 my authenticator app codes are being rejected every time. i am having tried generating new ones several times.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -519,28 +533,24 @@ Sources: [DOC-AUTH-002]","[DOC-AUTH-002] - The authenticator code is rejected as
 2. If the device is lost, the user should sign in with one of their recovery codes and then re-enrol a new device from the security page.
 3. Where no recovery codes are available, an account administrator can reset multi-factor authentication for that user from the team members page.
 4. If the user is the sole administrator and has no recovery codes, identity verification through support is required and takes up to one business day.",,,,
-29,VAL-0066,"Question about backup regions
-one of our customers has asked for written confirmation of where their data is physically stored. Can you please point me to something I can share with them? sorry for my english.","Based on the available CloudServe documentation, the following documented steps may help:
+30,VAL-0062,"Connecting our CI pipeline
+log forwarding to our external system stop over weekend and not resumed by itself. destination healthy as we know.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
-2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
-3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
-4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
+1. Check the forwarding status page, which shows the last successful delivery and any error returned by the destination.
+2. Expect a delay of up to two minutes on metrics, since they are aggregated before being sent.
+3. Apply a level filter at source so that debug output is not forwarded, which is usually the reason volume is higher than expected.
+4. Verify the destination credential separately if delivery has stopped entirely, as expired credentials are the most common cause.
 
-Sources: [DOC-DATA-003]","[DOC-DATA-003] - A customer requires data to remain in a specific region
-- Latency is high for users far from the primary region
-- A compliance review has asked where data is held
-[DOC-DATA-003] 1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
-2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
-3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
-4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
-[DOC-AUTH-002] 1. Ask the user to check that automatic time synchronisation is enabled on the device generating the code. Drift is the most common cause by a wide margin.
-2. If the device is lost, the user should sign in with one of their recovery codes and then re-enrol a new device from the security page.
-3. Where no recovery codes are available, an account administrator can reset multi-factor authentication for that user from the team members page.
-4. If the user is the sole administrator and has no recovery codes, identity verification through support is required and takes up to one business day.",,,,
-30,VAL-0033,"Duplicate webhook deliveries
+Sources: [DOC-INT-002]","[DOC-INT-002] Forwarding pauses after one hour of consecutive failures and must be resumed manually once the destination is healthy.
+[DOC-INT-002] - Logs are not arriving at the external destination
+- Metrics are delayed compared with the console
+- Forwarded volume is higher than expected
+[DOC-INT-002] - The destination rejected the payload and forwarding paused
+- Aggregation introduces a delay before metrics are forwarded
+- Debug-level logs are being forwarded along with the rest",,,,
+31,VAL-0033,"Duplicate webhook deliveries
 Signature verification fails for every delivery. We are computing the signature exactly as the documentation describes, over the parsed body.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -560,7 +570,7 @@ Sources: [DOC-API-003]","[DOC-API-003] - The endpoint returned a non-2xx status 
 [DOC-API-003] - Webhooks are not arriving at the configured endpoint
 - The same event is delivered more than once
 - Signature verification fails",,,,
-31,VAL-0061,"Webhooks not arriving
+32,VAL-0060,"Webhooks not arriving
 Signature verification fails for every delivery. We are computing the signature exactly as the documentation describes, over the parsed body.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -580,7 +590,7 @@ Sources: [DOC-API-003]","[DOC-API-003] - Webhooks are not arriving at the config
 2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds.
 3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature.
 4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional.",,,,
-32,VAL-0027,"Usage allowance already consumed
+33,VAL-0027,"Usage allowance already consumed
 Overage charges appeared on our invoice that we were not expecting. We thought we were well inside our allowance.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -599,7 +609,7 @@ Sources: [DOC-BILL-003]","[DOC-BILL-003] - Service was throttled after a traffic
 [DOC-BILL-001] - Usage-based charges accrued beyond the plan allowance
 - A resource was left running in a non-production environment
 - The billing period runs from the subscription date rather than the first of the month",,,,
-33,VAL-0074,"Remove a departing team member
+34,VAL-0074,"Remove a departing team member
 We are tightening permissions after a review and I want to understand how group membership interacts with directly assigned roles.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -619,7 +629,26 @@ Sources: [DOC-ACCT-001]","[DOC-ACCT-001] 1. Check the effective permissions view
 [DOC-ACCT-001] - The role was granted at project scope rather than organisation scope
 - The invitation was never accepted and the account does not exist
 - A group membership grants broader access than the direct role suggests",,,,
-34,VAL-0049,"Need to rotate an exposed key
+35,VAL-0047,Are the search endpoints limited differently from the rest? Our read traffic is fine but search is being rejected constantly.,"Based on the available CloudServe documentation, the following documented steps may help:
+
+**Resolution**
+
+1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.
+2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.
+3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.
+4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.
+
+Sources: [DOC-API-001]","[DOC-DATA-003] - The organisation was created in a region that no longer suits the requirement
+- Read traffic is being served from the primary region only
+- Backups are replicated to a second region by default
+[DOC-INT-002] - The destination rejected the payload and forwarding paused
+- Aggregation introduces a delay before metrics are forwarded
+- Debug-level logs are being forwarded along with the rest
+[DOC-API-001] 1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.
+2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.
+3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.
+4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account reque",,,,
+36,VAL-0049,"Need to rotate an exposed key
 key can read fine but every write returns permission error. I created it myself and I thought I gave it full access. please help fast.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -640,25 +669,7 @@ Sources: [DOC-AUTH-004]","[DOC-AUTH-004] 1. Check the API keys page for the key'
 2. Issue a replacement with the narrowest scope that still works, rather than recreating the original permissions by default.
 3. Search the audit log for use of the exposed credential from unfamiliar addresses during the exposure window.
 4. Add secret scanning to your pipeline so that the next occurrence is caught before it reaches a remote branch.",,,,
-35,VAL-0050,"Getting started with first deployment
-We have just signed up and I am not sure where to start. We have a containerised application and would like to get it deployed.","Based on the available CloudServe documentation, the following documented steps may help:
-
-**Resolution**
-
-1. Create a project, then a service within it. Resources belong to services and services belong to projects.
-2. Connect a repository or push a container image. The build service detects common project layouts automatically.
-3. Set any environment variables the application needs before the first deployment rather than after it.
-4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.
-
-Sources: [DOC-ONB-001]","[DOC-ONB-001] - A new user does not know where to begin
-- The first deployment fails for unclear reasons
-[DOC-ONB-001] 1. Create a project, then a service within it. Resources belong to services and services belong to projects.
-2. Connect a repository or push a container image. The build service detects common project layouts automatically.
-3. Set any environment variables the application needs before the first deployment rather than after it.
-4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.
-[DOC-ONB-001] - Required configuration has not been set
-- The project structure does not match what the build expects",,,,
-36,VAL-0011,"How do I revert to the previous revision
+37,VAL-0011,"How do I revert to the previous revision
 We shipped a release yesterday morning that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -677,7 +688,7 @@ Sources: [DOC-DEPLOY-002]","[DOC-DEPLOY-002] - A release has introduced errors a
 2. Select roll back on that revision. Traffic moves within roughly thirty seconds and no rebuild takes place.
 3. If the release included a database migration, roll the migration back before the service, or the older code will encounter a schema it does not expect.
 4. Record the incident and the reason for the rollback before deploying a fix, while the detail is still fresh.",,,,
-37,VAL-0005,Our cursor seems to stop working partway through a long iteration. Is there an expiry we should be handling?,"Based on the available CloudServe documentation, the following documented steps may help:
+38,VAL-0005,Our cursor seems to stop working partway through a long iteration. Is there an expiry we should be handling?,"Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
@@ -694,7 +705,7 @@ Sources: [DOC-API-002]","[DOC-API-002] Cursors expire after one hour. Long-runni
 [DOC-SEC-003] - An auditor has requested access records
 - An event that should be logged cannot be found
 - Log retention is shorter than a policy requires",,,,
-38,VAL-0025,every deployment fails at health check stage. i am having increase timeout twice already and it makes no difference. kindly check and revert.,"Based on the available CloudServe documentation, the following documented steps may help:
+39,VAL-0025,every deployment fails at health check stage. i am having increase timeout twice already and it makes no difference. kindly check and revert.,"Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
@@ -711,26 +722,25 @@ Sources: [DOC-DEPLOY-001]","[DOC-DEPLOY-001] - The deployment reaches running an
 2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.
 3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.
 4. Inspect the container logs from the failed revision rather than the running one; the ro",,,,
-39,VAL-0055,we connecting our CI pipeline and not are sure whether to use personal key or something else. What is recommended approach for automation? please tell what to do.,"Based on the available CloudServe documentation, the following documented steps may help:
+40,VAL-0054,"Where is our data stored
+One of our customers has asked for written confirmation of where their data is physically stored. Could you point me to something I can share with them?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes.
-2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes.
-3. Store the credential as an encrypted secret in your pipeline provider, never in the repository.
-4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures.
+1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
+2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
+3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
+4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
 
-Sources: [DOC-INT-001]","[DOC-INT-001] - A personal key was used rather than a service account
-- The pipeline environment lacks the configuration present locally
-- The service account was granted an organisation-wide role
-[DOC-INT-001] 1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes.
-2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes.
-3. Store the credential as an encrypted secret in your pipeline provider, never in the repository.
-4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures.
-[DOC-AUTH-004] - A previously working key returns 401 Unauthorized
-- A key works for some endpoints and not others
-- A key needs replacing after accidental exposure",,,,
-40,VAL-0075,"API key returning 401
+Sources: [DOC-DATA-003]","[DOC-DATA-003] - A customer requires data to remain in a specific region
+- Latency is high for users far from the primary region
+- A compliance review has asked where data is held
+[DOC-DATA-003] Metadata such as account names and billing records is stored centrally regardless of the data region.
+[DOC-DATA-003] 1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
+2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
+3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
+4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.",,,,
+41,VAL-0075,"API key returning 401
 A key can read fine but every write returns a permission error. I created it myself and I thought I gave it full access.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -750,24 +760,27 @@ Sources: [DOC-AUTH-004]","[DOC-AUTH-004] - A previously working key returns 401 
 [DOC-AUTH-004] - The key was revoked or reached its configured expiry
 - The key was issued with a scope that excludes the endpoint being called
 - The key belongs to a deleted user and was removed with the account",,,,
-41,VAL-0062,"Connecting our CI pipeline
-log forwarding to our external system stop over weekend and not resumed by itself. destination healthy as we know.","Based on the available CloudServe documentation, the following documented steps may help:
+42,VAL-0061,"Webhooks not arriving
+Signature verification fails for every delivery. We are computing the signature exactly as the documentation describes, over the parsed body.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Check the forwarding status page, which shows the last successful delivery and any error returned by the destination.
-2. Expect a delay of up to two minutes on metrics, since they are aggregated before being sent.
-3. Apply a level filter at source so that debug output is not forwarded, which is usually the reason volume is higher than expected.
-4. Verify the destination credential separately if delivery has stopped entirely, as expired credentials are the most common cause.
+1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days.
+2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds.
+3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature.
+4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional.
 
-Sources: [DOC-INT-002]","[DOC-INT-002] Forwarding pauses after one hour of consecutive failures and must be resumed manually once the destination is healthy.
-[DOC-INT-002] - Logs are not arriving at the external destination
-- Metrics are delayed compared with the console
-- Forwarded volume is higher than expected
-[DOC-INT-002] - The destination rejected the payload and forwarding paused
-- Aggregation introduces a delay before metrics are forwarded
-- Debug-level logs are being forwarded along with the rest",,,,
-42,VAL-0044,There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?,"Based on the available CloudServe documentation, the following documented steps may help:
+Sources: [DOC-API-003]","[DOC-API-003] - Webhooks are not arriving at the configured endpoint
+- The same event is delivered more than once
+- Signature verification fails
+[DOC-API-003] - The endpoint returned a non-2xx status and delivery is being retried
+- The endpoint responded too slowly and the delivery timed out
+- The signature was computed over a parsed body rather than the raw bytes
+[DOC-API-003] 1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days.
+2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds.
+3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature.
+4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional.",,,,
+43,VAL-0044,There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?,"Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
@@ -784,7 +797,7 @@ Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
 2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation.
 3. Review the environment overrides page, which lists values that differ from the defaults for each environment.
 4. Redeploy after changing configuration. Running containers do not pick up new values without a restart.",,,,
-43,VAL-0012,"Need to roll back the latest release
+44,VAL-0012,"Need to roll back the latest release
 How do I revert to an earlier revision? The release we put out this morning is causing errors and I would rather roll back than try to fix forward.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -801,25 +814,25 @@ Sources: [DOC-DEPLOY-002]","[DOC-DEPLOY-002] 1. Open the revisions page for the 
 [DOC-DEPLOY-002] - A release has introduced errors and must be reverted
 - The previous revision is needed while a fix is prepared
 [DOC-DEPLOY-002] Rollback restores the container image and its configuration together. It does not restore data.",,,,
-44,VAL-0058,"Need to rotate an exposed key
-one of our production keys start returning 401 at around last Friday without any change on our side. Other keys against same account still working. waiting for your reply.","Based on the available CloudServe documentation, the following documented steps may help:
+45,VAL-0057,"Deployment rolls back every time
+Our deployment reaches running and then rolls back after about a minute. The logs mention a health check timeout. It runs perfectly on my machine and in staging.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.
-2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.
-3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.
-4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.
+1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.
+2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.
+3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.
+4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.
 
-Sources: [DOC-AUTH-004]","[DOC-AUTH-004] 1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.
-2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.
-3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.
-4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.
-[DOC-AUTH-004] - A previously working key returns 401 Unauthorized
-- A key works for some endpoints and not others
-- A key needs replacing after accidental exposure
-[DOC-INT-001] Service account keys do not expire by default. Set an expiry and rotate on a schedule.",,,,
-45,VAL-0010,"Invoice higher than expected
+Sources: [DOC-DEPLOY-001]","[DOC-DEPLOY-001] - The deployment reaches running and then rolls back
+- Logs show repeated health check timeouts
+- The service works locally but not when deployed
+[DOC-DEPLOY-001] 1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.
+2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.
+3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.
+4. Inspect the container logs from the failed revision rather than the running one; the ro
+[DOC-DEPLOY-001] A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them.",,,,
+46,VAL-0010,"Invoice higher than expected
 Our invoice this month is considerably higher than usual and I cannot see why from the summary. Could you help me understand what has driven the increase?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -839,7 +852,7 @@ Sources: [DOC-BILL-001]","[DOC-BILL-001] - The invoice is higher than expected
 2. Expect a delay of up to two minutes on metrics, since they are aggregated before being sent.
 3. Apply a level filter at source so that debug output is not forwarded, which is usually the reason volume is higher than expected.
 4. Verify the destination credential separately if delivery has stopped entirely, as expired credentials are the most common cause.",,,,
-46,VAL-0008,We are tightening permissions after a review and I want to understand how group membership interacts with directly assigned roles.,"Based on the available CloudServe documentation, the following documented steps may help:
+47,VAL-0008,We are tightening permissions after a review and I want to understand how group membership interacts with directly assigned roles.,"Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
@@ -858,24 +871,28 @@ Sources: [DOC-ACCT-001]","[DOC-ACCT-001] 1. Check the effective permissions view
 [DOC-ACCT-001] - The role was granted at project scope rather than organisation scope
 - The invitation was never accepted and the account does not exist
 - A group membership grants broader access than the direct role suggests",,,,
-47,VAL-0070,"SSO works for some users only
-Single sign-on works for our engineering group but the finance group gets an error. Both are configured identically as far as we can tell. Any idea what differs?","Based on the available CloudServe documentation, the following documented steps may help:
+48,VAL-0066,"Question about backup regions
+one of our customers has asked for written confirmation of where their data is physically stored. Can you please point me to something I can share with them? sorry for my english.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path.
-2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case.
-3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users.
-4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out.
+1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
+2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
+3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
+4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
 
-Sources: [DOC-AUTH-003]","[DOC-AUTH-003] - Users are redirected to the identity provider and returned to an error page
-- SSO works for some users and not others
-- New users are not provisioned automatically
-[DOC-AUTH-004] - A previously working key returns 401 Unauthorized
-- A key works for some endpoints and not others
-- A key needs replacing after accidental exposure
-[DOC-AUTH-003] SAML changes take effect immediately for new sessions but existing sessions remain valid until they expire.",,,,
-48,VAL-0046,"How do I page through large results
+Sources: [DOC-DATA-003]","[DOC-DATA-003] - A customer requires data to remain in a specific region
+- Latency is high for users far from the primary region
+- A compliance review has asked where data is held
+[DOC-DATA-003] 1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
+2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
+3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
+4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
+[DOC-AUTH-002] 1. Ask the user to check that automatic time synchronisation is enabled on the device generating the code. Drift is the most common cause by a wide margin.
+2. If the device is lost, the user should sign in with one of their recovery codes and then re-enrol a new device from the security page.
+3. Where no recovery codes are available, an account administrator can reset multi-factor authentication for that user from the team members page.
+4. If the user is the sole administrator and has no recovery codes, identity verification through support is required and takes up to one business day.",,,,
+49,VAL-0046,"How do I page through large results
 when i do pagination some record coming two time and some missing. what is correct way?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -895,7 +912,7 @@ Sources: [DOC-API-002]","[DOC-API-002] - Only the first page of results is retur
 [DOC-API-002] - The cursor from the previous response was not passed to the next request
 - Offset pagination was used against a changing collection
 - The page size requested exceeds the maximum",,,,
-49,VAL-0018,"How do I page through large results
+50,VAL-0018,"How do I page through large results
 Our cursor seems to stop working partway through a long iteration. Is there an expiry we should be handling?","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
@@ -913,23 +930,23 @@ Sources: [DOC-API-002]","[DOC-API-002] - Only the first page of results is retur
 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.
 [DOC-INT-001] Service account keys do not expire by default. Set an expiry and rotate on a schedule.",,,,
-50,VAL-0039,"API key returning 401
-One of our engineers pushed a key to a public repository by mistake. We need to replace it without taking the service down. What is the correct order of operations?","Based on the available CloudServe documentation, the following documented steps may help:
+51,VAL-0037,"Question about backup regions
+Are backups replicated outside our primary region? A compliance review has raised this and I need a definite answer.","Based on the available CloudServe documentation, the following documented steps may help:
 
 **Resolution**
 
-1. Revoke all API keys for the affected account immediately. This is disruptive and it is the correct first action.
-2. Force a password reset and terminate active sessions for the affected users from the team members page.
-3. Review the audit log for the period in question, filtering by the affected user, and record anything unexpected before it ages out.
-4. Enable multi-factor authentication for all users if it is not already mandatory for the organisation.
+1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
+2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
+3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
+4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.
 
-Sources: [DOC-SEC-001]","[DOC-SEC-001] - Credentials were reused from a service that suffered a breach
-- An API key was committed to a public repository
-- A former team member retained access after leaving
-[DOC-AUTH-004] - A previously working key returns 401 Unauthorized
-- A key works for some endpoints and not others
-- A key needs replacing after accidental exposure
-[DOC-AUTH-004] 1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.
-2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.
-3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.
-4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.",,,,
+Sources: [DOC-DATA-003]","[DOC-DATA-003] - A customer requires data to remain in a specific region
+- Latency is high for users far from the primary region
+- A compliance review has asked where data is held
+[DOC-DATA-003] - The organisation was created in a region that no longer suits the requirement
+- Read traffic is being served from the primary region only
+- Backups are replicated to a second region by default
+[DOC-DATA-003] 1. Check the region shown on the organisation settings page. This is fixed at creation and determines where primary data is stored.
+2. Enable read replicas in additional regions to reduce latency for distant users without moving primary storage.
+3. Review the backup replication setting if a single-region requirement applies, since cross-region replication is enabled by default.
+4. Migrating an organisation between regions requires a planned migration with support and involves a maintenance window.",,,,
