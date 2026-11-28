@@ -13,7 +13,7 @@ run-scoped SQLite audit log. It fails closed: any error or doubt escalates and n
 python -m venv .venv
 # Windows:   .\.venv\Scripts\Activate.ps1        macOS/Linux:  source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest -q                                   # 46 tests
+python -m pytest -q                                   # 50 tests
 python -m evaluation.harness --input data/validation_tickets.json --output reports/evaluation
 ```
 
@@ -63,7 +63,7 @@ plain-language reason. Malformed input returns HTTP 400; a processing error esca
    always-auto/always-escalate baselines, fairness with a permutation test. The old "blocked responses" figure counted tickets with no draft;
    it now counts only guardrail blocks.
 8. **Two selectable operating points** (balanced default, conservative) via `CLOUDSERVE_POLICY`.
-9. **Packaging:** `.env.example`, `.github/workflows/ci.yml`, `evaluation/harness.py`, `prompts/`, caches and backup copies removed, 46 tests.
+9. **Packaging:** `.env.example`, `.github/workflows/ci.yml`, `evaluation/harness.py`, `prompts/`, caches and backup copies removed, 50 tests.
 
 ## 4. Results: single default-profile run on `validation_tickets.json` (80 tickets), 22 Nov 2026
 
@@ -147,7 +147,7 @@ models/         intent_model.joblib, urgency_model.joblib, routing_policy.json (
 data/           supplied datasets, custom_test/ (demo, A11 failure and guardrail tickets)
 reports/        evaluation/, evaluation_conservative/, custom_test/, a11_failure_test/, guardrail_test/, routing_tuning_dev.json, cloudserve_audit.db
 submission/     evidence/ (copy of the final validation run)
-tests/          46 tests (conftest routes test runs to a temp audit DB)
+tests/          50 tests (conftest routes test runs to a temp audit DB)
 .github/        ci.yml
 ```
 
@@ -159,3 +159,9 @@ Retrain (optional): `python -m src.classification` then `python -m scripts.tune_
 * `docs/ARCHITECTURE.md`: diagram, design decisions and rejected alternatives, failure conditions.
 * `docs/PRD_v1.md`: original requirements.
 * Third-party libraries: numpy, scipy, scikit-learn, joblib (BSD-3-Clause), pytest (MIT). No third-party code is copied into this repository.
+
+## Human review (hallucination and satisfaction)
+
+These need two independent human raters; no scores are included until real raters supply them.
+See `docs/IMPLEMENTATION_GUIDE.md` section 14 for the three-command procedure
+(`scripts/make_rating_sheet.py`, `scripts/score_human_review.py`).

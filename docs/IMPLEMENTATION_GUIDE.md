@@ -14,7 +14,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 2. `python -m venv .venv` and activate it (`.\.venv\Scripts\Activate.ps1` on Windows, `source .venv/bin/activate` elsewhere).
 3. `python -m pip install -r requirements.txt` (numpy, scipy, scikit-learn, joblib, pytest, all pinned).
 4. Optional: copy `.env.example` to `.env`. The only variable is `CLOUDSERVE_AUDIT_DB`. No API key is needed.
-5. Verify: `python -m pytest -q` (46 tests pass).
+5. Verify: `python -m pytest -q` (50 tests pass).
 
 ## 2. Data and discovery (Stage 1 and 2)
 
@@ -75,7 +75,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 
 ## 10. Testing and CI
 
-* `python -m pytest tests/ -v` runs 46 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
+* `python -m pytest tests/ -v` runs 50 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
 * `.github/workflows/ci.yml` installs requirements and runs the suite on every push and pull request. No secrets are used.
 
 ## 11. End-to-end run
@@ -97,7 +97,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 | Calibration (intent ECE) | n/a | within 5 points | 0.003 on out-of-fold; confidence saturated at 0.997 mean on validation | Calibrated but uninformative for routing |
 | Cross-group variation | n/a | under 5 points | Not demonstrated; language fluency gap flagged (p = 0.027) | Low |
 | Decision logging | n/a | complete | 80/80 reconciled by run_id | High |
-| Hallucination rate, satisfaction | n/a | 5% / 4.0 | Not measured: needs human raters | n/a |
+| Hallucination rate, satisfaction | n/a | 5% / 4.0 | Not yet measured: awaiting two human raters (section 14) | n/a |
 
 **The figures above should be treated with caution because** the validation set is 80 tickets, the answerability labels contradict each other for near-identical tickets (best AUC 0.65), urgency is no better than the majority baseline, intent labels appear templated, and nothing here measures real customers. The 30% wrong auto-send rate is a data ceiling, not a bug; the conservative profile (33 auto, 47 escalated, 9 of 33 wrong) trades automation for safety.
 
@@ -115,9 +115,27 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 
 Incident procedure: freeze auto-respond by pointing `CLOUDSERVE_POLICY` at a policy whose `always_escalate_intents` lists every intent; pull affected rows by `run_id`; review drafts; retune.
 
-## 14. Honest limitations and next steps
+## 14. Limitations and next steps
 
-Real hallucination and satisfaction scoring need two human raters on 50+ responses. Replace extractive generation with a grounded LLM behind the same validator for fluency. Collect labelled answerability data with a consistent rubric. Add a live feedback loop for repeat contacts.
+**Limitations, in order of consequence**
+
+1. **Answerability labels are inconsistent.** Near-identical tickets carry opposite auto-answer labels (best AUC 0.65), so roughly 30% of auto-sent replies disagree with the reference route. More modelling cannot fix this; relabelling can.
+2. **Urgency is not predictable from the data** (43.75%, equal to the majority class), so it is reported but not used for routing.
+3. **Fairness within 5 points is not demonstrated.** The language-fluency gap is flagged (p = 0.027) and untested for causes.
+4. **Intent labels look templated.** 100% accuracy on validation (35/35 on text unseen in development) should not be expected on real traffic.
+5. **Confidence is saturated** (mean 0.997), so the threshold rarely separates tickets; routing is driven by the policy rules.
+6. **Extractive answers are rigid.** They quote documentation and cannot combine documents or rephrase for the customer. This is the price of near-zero hallucination.
+7. **Small sample.** 80 validation tickets; one hidden-set run is expected.
+8. **Hallucination and satisfaction are not yet measured.** The framework requires two independent human raters on at least 50 replies. The repository contains the full procedure but no scores, because none have been collected. The automated grounding check (every sentence quoted from a cited passage) is a regression test, not a substitute.
+
+**Human review procedure (to be run by two real raters)**
+
+1. `python -m scripts.make_rating_sheet --results reports/evaluation/evaluation_results.json --tickets data/validation_tickets.json --n 60 --out evaluation/human_review` writes `rating_sheet_rater_a.csv` and `rating_sheet_rater_b.csv`.
+2. Each rater fills their own sheet alone: hallucination (1 if any claim is not in the cited passages), citation supports claim (0/1), helpfulness 1 to 5.
+3. `python -m scripts.score_human_review --a ... --b ... --rater-a "<name>" --rater-b "<name>"` reports hallucination rate, citation accuracy, mean helpfulness, raw agreement and Cohen's kappa, and refuses incomplete sheets.
+4. Copy the figures, the rater names and the date into the report. Only 50 replies are released on the 80-ticket validation file; use the development file for a larger pool.
+
+**Next steps:** relabel answerability with one rubric; run the human review; put a grounded language model behind the same validator for fluency; track repeat contacts; schedule retuning and a fairness review.
 
 ## 15. Repository map
 
