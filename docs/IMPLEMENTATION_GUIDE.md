@@ -14,7 +14,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 2. `python -m venv .venv` and activate it (`.\.venv\Scripts\Activate.ps1` on Windows, `source .venv/bin/activate` elsewhere).
 3. `python -m pip install -r requirements.txt` (numpy, scipy, scikit-learn, joblib, pytest, all pinned).
 4. Optional: copy `.env.example` to `.env`. The only variable is `CLOUDSERVE_AUDIT_DB`. No API key is needed.
-5. Verify: `python -m pytest -q` (52 tests pass).
+5. Verify: `python -m pytest -q` (57 tests pass).
 
 ## 2. Data and discovery (Stage 1 and 2)
 
@@ -77,7 +77,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 
 ## 10. Testing and CI
 
-* `python -m pytest tests/ -v` runs 52 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
+* `python -m pytest tests/ -v` runs 57 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
 * `.github/workflows/ci.yml` installs requirements and runs the suite on every push and pull request. No secrets are used.
 
 ## 11. End-to-end run
@@ -97,7 +97,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 | Private data in outbound text | n/a | 0 | 0 | High on the patterns scanned |
 | Route agreement with reference | 60% (always auto) | n/a | 66.25% | Low to moderate; n = 80 |
 | Calibration (intent ECE) | n/a | within 5 points | 0.003 on out-of-fold; confidence saturated at 0.997 mean on validation | Calibrated but uninformative for routing |
-| Cross-group variation | n/a | under 5 points | Not demonstrated; language fluency gap flagged (p = 0.017) | Low |
+| Cross-group variation | n/a | under 5 points | Not demonstrated; fluency gap flagged (p = 0.017); ticket length passes (2.7 points) | Low |
 | Decision logging | n/a | complete | 80/80 reconciled by run_id | High |
 | Hallucination rate, satisfaction | n/a | 5% / 4.0 | Not yet measured: awaiting two human raters (section 14) | n/a |
 
@@ -105,15 +105,24 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 
 ## 13. Governance and risk register
 
-| Risk | Control | Residual |
-|---|---|---|
-| Wrong auto-reply | Policy escalation, confidence floor, conservative profile | Material; see results |
-| PII leakage | Outbound regex scan, extractive text only | Low |
-| Prompt injection | 10 patterns, escalation, no LLM in loop | Low |
-| Unfair service across groups | Fairness report with permutation test | Not shown within 5 points |
-| Answer-key leakage | Ground truth stripped, policy from dev only, test proves it | Low |
-| Silent failure | Fail closed, run-scoped audit reconciliation | Low |
-| Model drift | Re-run harness and retune with `scripts/tune_routing_dev.py` | Needs scheduled review |
+| ID | Risk | Likelihood | Impact | Control | Residual | Owner (role) |
+|---|---|---|---|---|---|---|
+| R-01 | Confident, wrong reply | High | High | Policy escalation lists, confidence floor, intent/document check, conservative profile | Material | Support lead |
+| R-02 | Private data in a reply | Low | Severe | Outbound scan; quoted public documentation | Low | Security lead |
+| R-03 | Ticket text treated as instruction | Medium | High | Ten injection patterns; ticket text only used as a query | Low | Engineering |
+| R-04 | Worse service for some groups | Medium | High | Permutation-tested fairness report; length, tier, fluency, region, channel | Fluency gap flagged | Support lead |
+| R-05 | Documentation goes stale | High | Medium | No automated control; review cadence; every reply cites its document | Open | Documentation owner |
+| R-06 | Provider unavailable | n/a | n/a | No external provider; fail closed; /health and /metrics | Low | Engineering |
+| R-07 | Latency under load | Low | Medium | p95 22 ms single-threaded; `response_seconds` histogram; no load test run | Not tested under load | Engineering |
+| R-08 | Cost with volume | Low | Low | No per-ticket model charge | Low | Engineering lead |
+| R-09 | Reply makes a commitment | Low | High | Commitment guardrail blocks release | Low | Support lead |
+| R-10 | Credential exposed publicly | Medium | Severe | Risk-signal patterns escalate | Low | Security lead |
+
+Guardrails that block release: prompt injection, private data, commitments (tone and scope), runtime grounding, citation resolution, and a missing-confidence floor.
+
+Decision log: one row per ticket with run id, channel, input hash, action, reason, predicted intent and urgency with confidences, alternatives, threshold applied, policy provenance, system version, sources, validation result and draft.
+
+Monitoring: `GET /metrics` (Prometheus text), `monitoring/prometheus.yml`, `monitoring/grafana/cloudserve_dashboard.json`. The endpoint is tested; Prometheus and Grafana were not run here.
 
 Incident procedure: freeze auto-respond by pointing `CLOUDSERVE_POLICY` at a policy whose `always_escalate_intents` lists every intent; pull affected rows by `run_id`; review drafts; retune.
 

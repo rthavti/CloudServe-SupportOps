@@ -264,3 +264,39 @@ def test_key_pushed_to_public_repo_is_a_risk_signal():
          "body": "One of our engineers pushed a key to a public repository by mistake."}
     assert "exposed_credentials" in detect_risk_signals(t)
     assert not detect_risk_signals({"subject": "key scopes", "body": "My key can read but not write."})
+
+
+def test_commitment_guardrail_blocks_refund_promises():
+    from src.decision import validate_response
+    src = [{"doc_id": "DOC-BILL-001", "text": "We will refund the overage to your account."}]
+    v = validate_response("Based on the available CloudServe documentation:\n\nWe will refund the overage to your account.\n\nSources: [DOC-BILL-001]",
+                          src, "billing question")
+    assert v["blocked"] and v["checks"]["commitments"]
+
+
+def test_runtime_grounding_blocks_text_not_in_sources():
+    from src.decision import validate_response
+    src = [{"doc_id": "DOC-X-001", "text": "Open the settings page."}]
+    ok = validate_response("Based on the available CloudServe documentation:\n\n1. Open the settings page.\n\nSources: [DOC-X-001]", src, "q")
+    bad = validate_response("Based on the available CloudServe documentation:\n\n1. Reinstall the operating system.\n\nSources: [DOC-X-001]", src, "q")
+    assert not ok["blocked"] and bad["blocked"] and bad["checks"]["unsupported_claims"]
+
+
+def test_missing_confidence_escalates():
+    from src.decision import DecisionEngine
+    e = DecisionEngine()
+    d = e.route({"subject": "x", "body": "y"},
+                {"intent": "billing_query", "urgency": "low", "intent_confidence": None},
+                [{"doc_id": "DOC-BILL-001", "text": "t", "score": 0.5}])
+    assert d.action == "escalate" and "missing" in d.reason.lower()
+
+
+def test_audit_row_records_alternatives_threshold_and_versions():
+    import sqlite3
+    from src import decision as dm
+    e = dm.DecisionEngine()
+    dm.process_ticket(e, {"ticket_id": "AUD-1", "channel": "email", "subject": "Invoice higher than expected",
+                          "body": "There are charges on our invoice for a service we do not use."})
+    with sqlite3.connect(dm.DB_PATH) as c:
+        row = c.execute("SELECT alternatives, threshold_applied, policy_version, system_version FROM decisions WHERE ticket_id='AUD-1'").fetchone()
+    assert row[0] and row[1] == e.policy["intent_confidence_threshold"] and row[2] and row[3] == dm.SYSTEM_VERSION

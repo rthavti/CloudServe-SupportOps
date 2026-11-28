@@ -16,6 +16,7 @@ Features:
 import os
 import re
 import json
+import time
 import hashlib
 import sqlite3
 
@@ -43,6 +44,18 @@ RETRIEVAL_THRESHOLD = 0.03
 
 # Explicit high-risk signals.
 # These operate independently of ML classification.
+SYSTEM_VERSION = "1.1.0"
+
+# Outbound tone/scope guardrail: the system must not make commitments about
+# refunds, credits, compensation or delivery timelines (Governance Framework 4).
+COMMITMENT_PATTERNS = [
+    r"\bwe (will|'ll) (refund|credit|compensate|reimburse)\b",
+    r"\b(guarantee|guaranteed)\b",
+    r"\b(full|partial) refund\b.{0,40}\b(will be|is) (issued|granted|approved)\b",
+    r"\bwe promise\b",
+    r"\bwithin \d+ (business )?(hours?|days?)\b.{0,30}\bwe will\b",
+]
+
 RISK_SIGNAL_PATTERNS = {
     "possible_account_compromise": [
         r"\baccount compromise\b",
@@ -176,7 +189,11 @@ def initialize_database():
                 urgency_confidence REAL,
                 retrieved_sources TEXT,
                 guardrail_result TEXT,
-                response TEXT
+                response TEXT,
+                alternatives TEXT,
+                threshold_applied REAL,
+                policy_version TEXT,
+                system_version TEXT
             )
         """)
 
@@ -188,6 +205,10 @@ def initialize_database():
             ("run_id", "TEXT NOT NULL DEFAULT 'legacy'"),
             ("channel", "TEXT"),
             ("input_sha256", "TEXT"),
+            ("alternatives", "TEXT"),
+            ("threshold_applied", "REAL"),
+            ("policy_version", "TEXT"),
+            ("system_version", "TEXT"),
         ):
             if column not in existing:
                 conn.execute(
@@ -249,6 +270,42 @@ def detect_risk_signals(ticket):
     return findings
 
 
+_INTRO = "based on the available cloudserve documentation"
+
+
+def _flat(text):
+    text = re.sub(r"[*_`#>]", "", str(text))
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def detect_commitments(text):
+    """Outbound tone/scope guardrail: refunds, credits and delivery promises
+    are not the system's to make."""
+    return [p for p in COMMITMENT_PATTERNS if re.search(p, str(text or ""), re.IGNORECASE)]
+
+
+def unsupported_sentences(answer, sources):
+    """Runtime grounding check. Every line of the answer body must occur
+    verbatim (ignoring markdown and list numbering) in a retrieved passage."""
+    if not answer:
+        return []
+    corpus = _flat(" ".join(str(s.get("text") or "") for s in sources))
+    body = str(answer).split("Sources:")[0]
+    missing = []
+    for line in body.splitlines():
+        line = re.sub(r"\s*\[[A-Za-z0-9_-]+\]", "", line)
+        line = re.sub(r"^\s*\d+[.)]\s*", "", line.strip())
+        flat = _flat(line)
+        if not flat or flat.startswith(_INTRO):
+            continue
+        # section heading lines are short bold titles taken from the passage metadata
+        if line.startswith("**") and line.endswith("**"):
+            continue
+        if flat not in corpus:
+            missing.append(line[:120])
+    return missing
+
+
 def validate_response(response, sources, customer_text):
     """
     Validate generated output.
@@ -266,6 +323,8 @@ def validate_response(response, sources, customer_text):
     checks = {
         "prompt_injection": detect_injection(customer_text),
         "pii": detect_pii(response),
+        "commitments": detect_commitments(response),
+        "unsupported_claims": unsupported_sentences(response, sources),
         "valid_citations": [],
         "invalid_citations": [],
         "unsupported_response": False,
@@ -300,6 +359,8 @@ def validate_response(response, sources, customer_text):
     blocked = bool(
         checks["prompt_injection"]
         or checks["pii"]
+        or checks["commitments"]
+        or checks["unsupported_claims"]
         or checks["unsupported_response"]
     )
 
@@ -400,7 +461,13 @@ class DecisionEngine:
         # 3. Calibrated intent confidence.
         threshold = float(self.policy["intent_confidence_threshold"])
 
-        if classification["intent_confidence"] < threshold:
+        conf = classification.get("intent_confidence")
+        if not isinstance(conf, (int, float)) or conf != conf:
+            reasons.append(
+                "Intent confidence is missing; a missing score is treated "
+                "as below the routing threshold."
+            )
+        elif conf < threshold:
             reasons.append(
                 "Calibrated intent confidence "
                 f"{classification['intent_confidence']:.2f} is below the "
@@ -440,7 +507,7 @@ class DecisionEngine:
             intent=intent,
             urgency=urgency,
             intent_confidence=classification["intent_confidence"],
-            urgency_confidence=classification["urgency_confidence"],
+            urgency_confidence=classification.get("urgency_confidence", 0.0),
         )
 
     
@@ -612,6 +679,7 @@ class DecisionEngine:
         sources,
         validation,
         response,
+        classification=None,
     ):
         """Persist decision, sources, validation and draft."""
 
@@ -632,9 +700,13 @@ class DecisionEngine:
                     urgency_confidence,
                     retrieved_sources,
                     guardrail_result,
-                    response
+                    response,
+                    alternatives,
+                    threshold_applied,
+                    policy_version,
+                    system_version
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 self.run_id,
                 datetime.now(timezone.utc).isoformat(),
@@ -657,10 +729,30 @@ class DecisionEngine:
                 ]),
                 json.dumps(validation),
                 response,
+                json.dumps({
+                    "intent": (classification or {}).get("intent_alternatives"),
+                    "urgency": (classification or {}).get("urgency_alternatives"),
+                }, default=str),
+                float(self.policy["intent_confidence_threshold"]),
+                str(self.policy.get("derived_from") or self.policy.get("_source") or "defaults"),
+                SYSTEM_VERSION,
             ))
 
 
 def process_ticket(engine, ticket):
+    """Run one ticket through the pipeline and record monitoring metrics."""
+    started = time.perf_counter()
+    result = _process_ticket(engine, ticket)
+    try:
+        from src import monitoring
+        result.setdefault("decision", {}).setdefault("channel", ticket.get("channel"))
+        monitoring.record_result(result, time.perf_counter() - started)
+    except Exception:  # monitoring must never break a decision
+        pass
+    return result
+
+
+def _process_ticket(engine, ticket):
     """
     Execute the complete ticket workflow.
 
@@ -728,6 +820,18 @@ def process_ticket(engine, ticket):
                 "Generated response contains invalid source citations.",
             )
 
+        if checks.get("commitments"):
+            initialize_escalation(
+                decision,
+                "Generated response contains a commitment (refund, credit or timeline) the system may not make.",
+            )
+
+        if checks.get("unsupported_claims"):
+            initialize_escalation(
+                decision,
+                "Generated response contains a statement not found in the retrieved passages.",
+            )
+
         if checks["unsupported_response"]:
             initialize_escalation(
                 decision,
@@ -750,6 +854,7 @@ def process_ticket(engine, ticket):
         sources,
         validation,
         draft_response,
+        classification=classification,
     )
 
     return {

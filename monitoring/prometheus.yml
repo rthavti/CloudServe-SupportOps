@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: "cloudserve-support"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:8000"]   # python -m src.api   (or 8001 with python -m src.monitoring)

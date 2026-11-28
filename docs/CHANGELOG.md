@@ -32,3 +32,15 @@
 - **Intent confidence is saturated** after calibration (mean 0.997), so the confidence threshold rarely fires.
 - **PRD v2, risk register, report, video, workbooks** are outside this package.
 - **Pytest was not installable offline here.** The 52 tests were run with a small stand-in runner (plain tests, parametrize, raises). Run `python -m pytest -q` on your machine to confirm.
+
+## Governance and monitoring gaps closed
+
+| Gap against the Governance Framework and Setup Guide | Change |
+|---|---|
+| No monitoring | `src/monitoring.py`, `GET /metrics`, `monitoring/prometheus.yml`, Grafana dashboard JSON |
+| Risk register missed stale documentation, provider outage, load, cost | R-05 to R-10 added with honest residuals |
+| No short/long ticket fairness segment | `ticket_length` segment added; gap 2.7 points |
+| No tone/scope guardrail | Commitment patterns block release |
+| Grounding only a metric | Runtime grounding check blocks release |
+| Missing confidence not guarded | Missing score escalates |
+| Decision log lacked alternatives, threshold, versions | Four columns added with in-place migration |

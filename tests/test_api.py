@@ -44,3 +44,18 @@ def test_api_end_to_end():
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_metrics_endpoint_exposes_prometheus_text():
+    import urllib.request
+    srv = create_server(port=0)
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        _call(port, "POST", "/tickets/chat", {"ticket_id": "MET-1", "subject": "Build fails",
+                                              "body": "Dependency resolution fails after an update"})
+        text = urllib.request.urlopen(f"http://127.0.0.1:{port}/metrics", timeout=10).read().decode()
+        assert "tickets_processed_total" in text and 'channel="chat"' in text
+        assert "response_seconds_bucket" in text and "intent_confidence_count" in text
+    finally:
+        srv.shutdown(); srv.server_close()

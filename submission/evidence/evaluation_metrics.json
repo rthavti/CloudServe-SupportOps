@@ -216,8 +216,8 @@
     "system_response_time_seconds": {
       "definition": "ticket receipt to released reply, measured end to end in-process",
       "evaluated": 80,
-      "mean": 0.0187,
-      "median": 0.0199,
+      "mean": 0.0143,
+      "median": 0.0143,
       "baseline_hours": "8 to 12",
       "target_minutes": 5
     },
@@ -226,9 +226,9 @@
   "technical": {
     "processing_latency_ms": {
       "evaluated": 80,
-      "mean": 18.72,
-      "median": 19.85,
-      "p95": 22.06,
+      "mean": 14.26,
+      "median": 14.27,
+      "p95": 15.43,
       "status": "local end-to-end ticket processing latency; not customer response time"
     }
   },
@@ -241,7 +241,7 @@
     "blocked_responses_definition": "validation blocked an existing draft (guardrail); no-draft tickets are counted under guardrail_detail.tickets_without_draft",
     "private_data_detection_events": 0,
     "audit_reconciliation": {
-      "run_id": "20261128T154011Z-70100b",
+      "run_id": "20261128T163129Z-4e6d12",
       "tickets_processed": 80,
       "audit_rows_for_run": 80,
       "distinct_tickets_in_audit_for_run": 80,
@@ -322,7 +322,7 @@
     "escalation_rate": 0.3625,
     "reference_baseline_escalation_rate": 0.58,
     "target_escalation_rate": 0.3,
-    "automated_reply_latency_ms_mean": 18.77,
+    "automated_reply_latency_ms_mean": 14.59,
     "first_contact_resolution": "not measurable offline: needs live customer outcomes",
     "note": "Rates describe system decisions on the evaluated file, not realised savings."
   },
@@ -417,6 +417,29 @@
       "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
       "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
     },
+    "ticket_length": {
+      "groups": {
+        "long": {
+          "n": 34,
+          "routing_agreement": 0.6471,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.7059,
+          "wrong_auto_share_of_auto": 0.2917
+        },
+        "short": {
+          "n": 46,
+          "routing_agreement": 0.6739,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.587,
+          "wrong_auto_share_of_auto": 0.2963
+        }
+      },
+      "max_routing_agreement_gap": 0.0268,
+      "within_5_point_condition": true,
+      "permutation_p_value": 0.8146,
+      "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+      "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+    },
     "channel": {
       "groups": {
         "chat": {
@@ -456,8 +479,8 @@
     }
   },
   "run": {
-    "run_id": "20261128T154011Z-70100b",
+    "run_id": "20261128T163129Z-4e6d12",
     "input_file": "/home/claude/fix/data/validation_tickets.json",
-    "generated_at_utc": "2026-11-28T15:40:13.478484+00:00"
+    "generated_at_utc": "2026-11-28T16:31:30.794549+00:00"
   }
 }

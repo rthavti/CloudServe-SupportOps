@@ -77,6 +77,15 @@ def dev_text_overlap(ticket):
     return normalize_text(text) in _DEV_TEXTS
 
 
+SHORT_TICKET_WORDS = 28  # development-data median length in words
+
+
+def ticket_length_band(ticket):
+    """short or long, split at the development-data median word count."""
+    words = len((str(ticket.get("subject") or "") + " " + str(ticket.get("body") or "")).split())
+    return "short" if words <= SHORT_TICKET_WORDS else "long"
+
+
 def _norm(text):
     text = re.sub(r"[*_`#>]", "", str(text))
     return re.sub(r"\s+", " ", text).strip().lower()
@@ -351,6 +360,7 @@ def extended_metrics(results):
             "customer_tier": by_group("customer_tier"),
             "language_fluency": by_group("language_fluency"),
             "customer_region": by_group("customer_region"),
+            "ticket_length": by_group("ticket_length"),
             "channel": by_group("channel"),
         },
     }
@@ -540,6 +550,8 @@ def calculate_metrics(results):
         for guardrail_name in (
             "prompt_injection",
             "pii",
+            "commitments",
+            "unsupported_claims",
             "unsupported_response",
         ):
             check_value = checks.get(guardrail_name, [])
@@ -955,6 +967,7 @@ def process_one(engine, raw_ticket, sequence):
         "customer_tier": ticket.get("customer_tier"),
         "language_fluency": ticket.get("language_fluency"),
         "customer_region": ticket.get("customer_region"),
+        "ticket_length": ticket_length_band(ticket),
         "dev_text_overlap": dev_text_overlap(ticket),
         "grounding": grounding,
         "history": full_ticket.get("history", {}),  # scoring only
@@ -1168,6 +1181,7 @@ def main():
                 "customer_name": "",
                 "customer_tier": "",
                 "customer_region": "",
+                "ticket_length": "",
                 "language_fluency": "",
                 "labels": {},
                 "history": {},

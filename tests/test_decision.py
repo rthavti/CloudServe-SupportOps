@@ -43,7 +43,7 @@ def test_invalid_citation_blocks_response():
 
 def test_valid_citation_passes_basic_checks():
 
-    sources = [{"doc_id": "DOC-001"}]
+    sources = [{"doc_id": "DOC-001", "text": "See the documented guidance"}]
 
     result = validate_response(
         "See the documented guidance [DOC-001]",

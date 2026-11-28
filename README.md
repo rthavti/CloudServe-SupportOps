@@ -21,7 +21,7 @@ python -m src.api
 ```
 
 The harness takes any ticket file as `--input` and writes a metrics report to the `--output` folder.
-`python -m src.api` serves `POST /tickets/<channel>` on http://127.0.0.1:8000.
+`python -m src.api` serves `POST /tickets/<channel>` and `GET /metrics` on http://127.0.0.1:8000.
 
 ## How it works
 
@@ -48,6 +48,7 @@ Full numbers and caveats: `docs/DETAILED_RESULTS.md`.
 
 - `docs/CloudServe_Project_Report.docx`: full project report
 - `docs/IMPLEMENTATION_GUIDE.md`: step-by-step implementation
+- `monitoring/`: Prometheus config, Grafana dashboard, metrics notes
 - `docs/ARCHITECTURE.md`: design decisions
 - `docs/CHANGELOG.md`: changes made after review
 - `docs/RUN_INSTRUCTIONS_WINDOWS.txt`: Windows walkthrough
