@@ -19,7 +19,7 @@
 |---|---|---|---|
 | 11 | `blocked_responses: 15` counted tickets that had no draft | Counts only guardrail blocks of existing drafts | Now 0; no-draft tickets reported separately |
 | 12 | Urgency reported without a baseline | `urgency_vs_baseline` metric | Model equals the majority baseline (43.75%); documented |
-| 13 | Fairness gaps reported without a noise test | Seeded permutation test per attribute | Fluency flagged (p=0.027), not confirmed; others consistent with noise |
+| 13 | Fairness gaps reported without a noise test | Seeded permutation test per attribute | Fluency flagged (p=0.017), not confirmed; others consistent with noise |
 | 14 | One fixed operating point | `CLOUDSERVE_POLICY` profiles; conservative profile built from dev data | Validation: 59% escalation, 27% wrong-auto (default: 37.5%, 30%) |
 | 15 | My earlier claim "answerability ~55% accuracy" was misleading (balanced weights vs 71-79% base rate) | Re-measured with AUC | AUC 0.65 best case; duplicate-text labels contradict (36 groups) |
 | 16 | Tried to fix wrong auto-answers and urgency with better models | Tested intent+channel+text answerability models and 4 urgency variants | No material gain, so **not shipped** (no added complexity for no benefit). Tier/region/fluency deliberately not used as features |

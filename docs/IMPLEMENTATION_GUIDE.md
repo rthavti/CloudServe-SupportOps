@@ -97,7 +97,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 | Private data in outbound text | n/a | 0 | 0 | High on the patterns scanned |
 | Route agreement with reference | 60% (always auto) | n/a | 66.25% | Low to moderate; n = 80 |
 | Calibration (intent ECE) | n/a | within 5 points | 0.003 on out-of-fold; confidence saturated at 0.997 mean on validation | Calibrated but uninformative for routing |
-| Cross-group variation | n/a | under 5 points | Not demonstrated; language fluency gap flagged (p = 0.027) | Low |
+| Cross-group variation | n/a | under 5 points | Not demonstrated; language fluency gap flagged (p = 0.017) | Low |
 | Decision logging | n/a | complete | 80/80 reconciled by run_id | High |
 | Hallucination rate, satisfaction | n/a | 5% / 4.0 | Not yet measured: awaiting two human raters (section 14) | n/a |
 
@@ -123,7 +123,7 @@ Incident procedure: freeze auto-respond by pointing `CLOUDSERVE_POLICY` at a pol
 
 1. **Answerability labels are inconsistent.** Near-identical tickets carry opposite auto-answer labels (best AUC 0.65), so roughly 30% of auto-sent replies disagree with the reference route. More modelling cannot fix this; relabelling can.
 2. **Urgency is not predictable from the data** (43.75%, equal to the majority class), so it is reported but not used for routing.
-3. **Fairness within 5 points is not demonstrated.** The language-fluency gap is flagged (p = 0.027) and untested for causes.
+3. **Fairness within 5 points is not demonstrated.** The language-fluency gap is flagged (p = 0.017) and untested for causes.
 4. **Intent labels look templated.** 100% accuracy on validation (35/35 on text unseen in development) should not be expected on real traffic.
 5. **Confidence is saturated** (mean 0.997), so the threshold rarely separates tickets; routing is driven by the policy rules.
 6. **Extractive answers are rigid.** They quote documentation and cannot combine documents or rephrase for the customer. This is the price of near-zero hallucination.

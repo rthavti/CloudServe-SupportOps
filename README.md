@@ -94,12 +94,12 @@ Reported for transparency; the default was chosen before looking at it and was n
 
 | Attribute | Validation gap (n per group) | Permutation p | Development out-of-fold gap |
 |---|---|---|---|
-| customer tier | 29.5 pts (8 to 42) | 0.19 | 2.9 pts (83 to 253) |
-| language fluency | 30.0 pts (19 / 61) | 0.027 | 0.3 pts (120 / 380) |
-| region | 30.2 pts (7 to 27) | 0.32 | 7.4 pts (60 to 170) |
-| channel | 7.5 pts (11 to 31) | 0.96 | 6.3 pts (55 to 212) |
+| customer tier | 21.7 pts (8 to 42) | 0.38 | 2.9 pts (83 to 253) |
+| language fluency | 31.7 pts (19 / 61) | 0.017 | 0.3 pts (120 / 380) |
+| region | 26.5 pts (7 to 27) | 0.47 | 7.4 pts (60 to 170) |
+| channel | 11.4 pts (11 to 31) | 0.89 | 6.3 pts (55 to 212) |
 
-The 5-point condition is **not shown to hold** for any attribute. Only fluency is statistically flagged on validation (p = 0.027), but four attributes
+The 5-point condition is **not shown to hold** for any attribute. Only fluency is statistically flagged on validation (p = 0.017), but four attributes
 were tested (correction threshold 0.0125), it does not reproduce on the 120 non-fluent development tickets, and it is driven by label mix:
 58% of the 19 non-fluent validation tickets are labelled "escalate" against 34% of fluent ones. Treat it as a flag to re-test on the hidden set, not a confirmed finding.
 The system does not use customer tier, region or fluency as inputs.
@@ -156,6 +156,7 @@ Retrain (optional): `python -m src.classification` then `python -m scripts.tune_
 ## Documentation
 
 * `docs/IMPLEMENTATION_GUIDE.md`: step-by-step implementation, results, governance register, limitations.
+* `docs/CloudServe_Project_Report.docx`: full editable project report with figures and appendices.
 * `docs/ARCHITECTURE.md`: diagram, design decisions and rejected alternatives, failure conditions.
 * `docs/PRD_v1.md`: original requirements.
 * Third-party libraries: numpy, scipy, scikit-learn, joblib (BSD-3-Clause), pytest (MIT). No third-party code is copied into this repository.
