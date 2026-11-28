@@ -121,7 +121,7 @@ def make_handler(engine, token=None):
             if path.startswith("/decisions/"):
                 tid = path.split("/", 2)[2]
                 try:
-                    with sqlite3.connect(_decision.DB_PATH) as conn:
+                    with _decision.db_connection() as conn:
                         conn.row_factory = sqlite3.Row
                         row = conn.execute(
                             "SELECT * FROM decisions WHERE ticket_id=? ORDER BY rowid DESC LIMIT 1",

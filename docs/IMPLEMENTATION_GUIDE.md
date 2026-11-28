@@ -14,7 +14,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; the traceabi
 2. `python -m venv .venv` and activate it (`.\.venv\Scripts\Activate.ps1` on Windows, `source .venv/bin/activate` elsewhere).
 3. `python -m pip install -r requirements.txt` (numpy, scipy, scikit-learn, joblib, pytest, all pinned).
 4. Optional: copy `.env.example` to `.env`. The only variable is `CLOUDSERVE_AUDIT_DB`. No API key is needed.
-5. Verify: `python -m pytest -q` (71 tests pass).
+5. Verify: `python -m pytest -q` (72 tests pass).
 
 ## 2. Data and discovery (Stage 1 and 2)
 
@@ -77,7 +77,7 @@ Acceptance criteria A1 to A12 (build specification) drive the work; the traceabi
 
 ## 10. Testing and CI
 
-* `python -m pytest tests/ -v` runs 71 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
+* `python -m pytest tests/ -v` runs 72 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
 * `.github/workflows/ci.yml` installs requirements and runs the suite on every push and pull request. No secrets are used.
 
 ## 11. End-to-end run

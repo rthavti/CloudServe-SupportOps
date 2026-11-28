@@ -1,6 +1,7 @@
 """Regression tests for the integrity fixes: no label leakage, policy-based
 routing, calibration, run-scoped audit reconciliation, grounding checks,
 guardrails without a draft, and failure handling."""
+import contextlib
 
 import json
 import os
@@ -136,7 +137,8 @@ def test_legacy_database_is_migrated():
         decision_module.DB_PATH = path
         try:
             decision_module.initialize_database()
-            cols = {r[1] for r in sqlite3.connect(path).execute("PRAGMA table_info(decisions)")}
+            with contextlib.closing(sqlite3.connect(path)) as chk:
+                cols = {r[1] for r in chk.execute("PRAGMA table_info(decisions)")}
             assert {"run_id", "channel", "input_sha256"} <= cols
         finally:
             decision_module.DB_PATH = old
@@ -297,7 +299,7 @@ def test_audit_row_records_alternatives_threshold_and_versions():
     e = dm.DecisionEngine()
     dm.process_ticket(e, {"ticket_id": "AUD-1", "channel": "email", "subject": "Invoice higher than expected",
                           "body": "There are charges on our invoice for a service we do not use."})
-    with sqlite3.connect(dm.DB_PATH) as c:
+    with contextlib.closing(sqlite3.connect(dm.DB_PATH)) as c:
         row = c.execute("SELECT alternatives, threshold_applied, policy_version, system_version FROM decisions WHERE ticket_id='AUD-1'").fetchone()
     assert row[0] and row[1] == e.policy["intent_confidence_threshold"] and row[2] and row[3] == dm.SYSTEM_VERSION
 
@@ -308,3 +310,21 @@ def test_calibration_detail_brier_logloss_and_table():
     assert abs(d["brier"] - (0 + 0.01 + 0.04 + 0.64) / 4) < 1e-4
     assert d["log_loss"] > 0 and sum(b["n"] for b in d["reliability_table"]) == 4
     assert d["share_below_threshold_0_75"] == 0.25
+
+
+def test_audit_connection_is_closed_after_use():
+    """On Windows an open handle blocks deleting the database file (WinError 32)."""
+    old = decision_module.DB_PATH
+    with tempfile.TemporaryDirectory() as d:
+        decision_module.DB_PATH = Path(d) / "c.db"
+        try:
+            with decision_module.db_connection() as conn:
+                conn.execute("CREATE TABLE t (x)")
+            try:
+                conn.execute("SELECT 1")
+                closed = False
+            except sqlite3.ProgrammingError:
+                closed = True
+            assert closed
+        finally:
+            decision_module.DB_PATH = old

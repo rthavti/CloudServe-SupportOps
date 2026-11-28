@@ -19,6 +19,7 @@ import json
 import time
 import hashlib
 import sqlite3
+import contextlib
 
 from pathlib import Path
 from dataclasses import dataclass, asdict
@@ -169,10 +170,24 @@ class Decision:
         return asdict(self)
 
 
+@contextlib.contextmanager
+def db_connection():
+    """Open the audit database, commit on success and ALWAYS close.
+
+    `with sqlite3.connect(...)` only commits; it leaves the file open, which on
+    Windows blocks deleting or moving the database (WinError 32)."""
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        with conn:
+            yield conn
+    finally:
+        conn.close()
+
+
 def initialize_database():
     """Create the SQLite audit table and migrate older databases in place."""
 
-    with sqlite3.connect(DB_PATH) as conn:
+    with db_connection() as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS decisions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -683,7 +698,7 @@ class DecisionEngine:
     ):
         """Persist decision, sources, validation and draft."""
 
-        with sqlite3.connect(DB_PATH) as conn:
+        with db_connection() as conn:
 
             conn.execute("""
                 INSERT INTO decisions (

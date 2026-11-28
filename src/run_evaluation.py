@@ -402,7 +402,7 @@ def extended_metrics(results):
 def reconcile_audit(run_id, tickets_processed):
     """Compare audit-log rows for this run with tickets processed."""
     try:
-        with sqlite3.connect(_decision.DB_PATH) as conn:
+        with _decision.db_connection() as conn:
             rows = conn.execute(
                 "SELECT COUNT(*), COUNT(DISTINCT ticket_id) FROM decisions WHERE run_id = ?",
                 (run_id,),

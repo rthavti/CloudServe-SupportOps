@@ -35,7 +35,7 @@ Revised after implementation and evaluation. Evidence snapshot: 28 November 2026
 | FR09 | Process arbitrary input files unattended | Met | `evaluation/harness.py`; malformed ticket is escalated and the batch continues. |
 | FR10 | Generate evaluation metrics automatically | Met | `evaluation_metrics.json`, now including reliability table, Brier, log loss. |
 | FR11 | Handle provider outages, timeouts, malformed input | Met for what exists | No provider, so outage cases do not apply; malformed input and audit failure fail closed. |
-| FR12 | Automated tests | Met | 71 tests; CI workflow runs pytest and the harness. |
+| FR12 | Automated tests | Met | 72 tests; CI workflow runs pytest and the harness. |
 | FR13 | (new) Runtime grounding and commitment guardrails | Met, limited | See change 6. |
 | FR14 | (new) Metrics endpoint and dashboard definition | Partly met | `/metrics` tested; Prometheus and Grafana configs written but never run together. Counters are in memory and reset on restart. |
 | FR15 | (new) HTTP API with access control | Partly met | Bearer token on every endpoint except `/health`; non-loopback host refused without a token; `/decisions` omits reply text. No TLS, no per-user authorisation, no rate limit. |
