@@ -11,6 +11,9 @@ It runs locally with scikit-learn and SQLite. There is no API key and no externa
 
 ## Run it
 
+Requires **Python 3.11 or newer** (tested on 3.12 and 3.13). The pinned numpy, scipy and scikit-learn versions do not install on Python 3.10 or older.
+The trained models were saved with these exact versions, so keep the pins.
+
 ```text
 python -m venv .venv
 # Windows: .\.venv\Scripts\Activate.ps1      macOS/Linux: source .venv/bin/activate

@@ -543,3 +543,13 @@ Get-Content .\reports\final_run\evaluation_metrics.json
 ======================================================================
 END OF PROFESSOR RUN INSTRUCTIONS
 ======================================================================
+
+TROUBLESHOOTING: "No module named sklearn" / "No module named pytest"
+The pip install step failed, usually because Python is older than 3.11.
+Check with:  python --version
+If it says 3.10 or lower, install Python 3.12 from python.org (tick "Add python.exe to PATH"), then in the project folder:
+  rmdir /s /q .venv
+  py -3.12 -m venv .venv
+  .venv\Scripts\activate
+  python -m pip install -r requirements.txt
+Scroll up in the pip output to confirm it ends with "Successfully installed".
