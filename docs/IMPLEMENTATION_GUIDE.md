@@ -107,16 +107,18 @@ Acceptance criteria A1 to A12 (build specification) drive the work; see the trac
 
 | ID | Risk | Likelihood | Impact | Control | Residual | Owner (role) |
 |---|---|---|---|---|---|---|
-| R-01 | Confident, wrong reply | High | High | Policy escalation lists, confidence floor, intent/document check, conservative profile | Material | Support lead |
-| R-02 | Private data in a reply | Low | Severe | Outbound scan; quoted public documentation | Low | Security lead |
-| R-03 | Ticket text treated as instruction | Medium | High | Ten injection patterns; ticket text only used as a query | Low | Engineering |
-| R-04 | Worse service for some groups | Medium | High | Permutation-tested fairness report; length, tier, fluency, region, channel | Fluency gap flagged | Support lead |
-| R-05 | Documentation goes stale | High | Medium | No automated control; review cadence; every reply cites its document | Open | Documentation owner |
-| R-06 | Provider unavailable | n/a | n/a | No external provider; fail closed; /health and /metrics | Low | Engineering |
-| R-07 | Latency under load | Low | Medium | p95 22 ms single-threaded; `response_seconds` histogram; no load test run | Not tested under load | Engineering |
-| R-08 | Cost with volume | Low | Low | No per-ticket model charge | Low | Engineering lead |
-| R-09 | Reply makes a commitment | Low | High | Commitment guardrail blocks release | Low | Support lead |
-| R-10 | Credential exposed publicly | Medium | Severe | Risk-signal patterns escalate | Low | Security lead |
+| R-01 | Confident, wrong reply | High | High | Policy escalation lists, confidence floor, intent/document check, conservative profile | Material | Lakshmi Prasanna (Support lead) |
+| R-02 | Private data in a reply | Low | Severe | Outbound scan; quoted public documentation | Low | Venkat Rao Gadde (Security lead) |
+| R-03 | Ticket text treated as instruction | Medium | High | Ten injection patterns; ticket text only used as a query | Low | Srinivas Reddy (Engineering) |
+| R-04 | Worse service for some groups | Medium | High | Permutation-tested fairness report; length, tier, fluency, region, channel | Fluency gap flagged | Lakshmi Prasanna (Support lead) |
+| R-05 | Documentation goes stale | High | Medium | No automated control; review cadence; every reply cites its document | Open | Harika Chowdary (Documentation owner) |
+| R-06 | Provider unavailable | n/a | n/a | No external provider; fail closed; /health and /metrics | Low | Srinivas Reddy (Engineering) |
+| R-07 | Latency under load | Low | Medium | p95 22 ms single-threaded; `response_seconds` histogram; no load test run | Not tested under load | Srinivas Reddy (Engineering) |
+| R-08 | Cost with volume | Low | Low | No per-ticket model charge | Low | Ramesh Babu Nalla (Engineering lead) |
+| R-09 | Reply makes a commitment | Low | High | Commitment guardrail blocks release | Low | Lakshmi Prasanna (Support lead) |
+| R-10 | Credential exposed publicly | Medium | Severe | Risk-signal patterns escalate | Low | Venkat Rao Gadde (Security lead) |
+
+Owners are assumed staff of the fictional client CloudServe, one per role; CloudServe would confirm them before go-live.
 
 Guardrails that block release: prompt injection, private data, commitments (tone and scope), runtime grounding, citation resolution, and a missing-confidence floor.
 
