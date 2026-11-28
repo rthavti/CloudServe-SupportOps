@@ -1,0 +1,330 @@
+{
+  "data": "development_tickets.json only (validation never read)",
+  "calibration_oof": {
+    "intent": {
+      "temperature": 0.2048,
+      "oof_accuracy": 0.998,
+      "mean_confidence_before": 0.7593,
+      "ece_before": 0.2387,
+      "mean_confidence_after": 0.9966,
+      "ece_after": 0.003
+    },
+    "urgency": {
+      "temperature": 0.8748,
+      "oof_accuracy": 0.506,
+      "mean_confidence_before": 0.4906,
+      "ece_before": 0.0307,
+      "mean_confidence_after": 0.5123,
+      "ece_after": 0.0253
+    }
+  },
+  "oof_intent_accuracy": 0.998,
+  "per_intent_escalation_rate": {
+    "deployment_failure": {
+      "n": 27,
+      "escalate_rate": 0.296
+    },
+    "api_key_issue": {
+      "n": 18,
+      "escalate_rate": 0.333
+    },
+    "compliance_request": {
+      "n": 26,
+      "escalate_rate": 1.0
+    },
+    "rollback_request": {
+      "n": 28,
+      "escalate_rate": 0.25
+    },
+    "feature_request": {
+      "n": 20,
+      "escalate_rate": 1.0
+    },
+    "configuration_help": {
+      "n": 17,
+      "escalate_rate": 0.412
+    },
+    "authentication_failure": {
+      "n": 20,
+      "escalate_rate": 0.3
+    },
+    "data_export": {
+      "n": 29,
+      "escalate_rate": 0.069
+    },
+    "sso_configuration": {
+      "n": 26,
+      "escalate_rate": 0.154
+    },
+    "security_incident": {
+      "n": 26,
+      "escalate_rate": 1.0
+    },
+    "account_access": {
+      "n": 22,
+      "escalate_rate": 0.227
+    },
+    "api_usage_question": {
+      "n": 24,
+      "escalate_rate": 0.042
+    },
+    "database_issue": {
+      "n": 26,
+      "escalate_rate": 0.615
+    },
+    "rate_limit": {
+      "n": 13,
+      "escalate_rate": 0.077
+    },
+    "billing_query": {
+      "n": 24,
+      "escalate_rate": 0.125
+    },
+    "integration_help": {
+      "n": 21,
+      "escalate_rate": 0.238
+    },
+    "performance_degradation": {
+      "n": 23,
+      "escalate_rate": 0.565
+    },
+    "quota_or_overage": {
+      "n": 23,
+      "escalate_rate": 0.13
+    },
+    "data_residency": {
+      "n": 29,
+      "escalate_rate": 0.276
+    },
+    "webhook_issue": {
+      "n": 21,
+      "escalate_rate": 0.238
+    },
+    "unclear_request": {
+      "n": 15,
+      "escalate_rate": 1.0
+    },
+    "onboarding": {
+      "n": 22,
+      "escalate_rate": 0.091
+    }
+  },
+  "cost_ratio_sweep_oof": {
+    "cost_ratio_1": {
+      "prior_risk_intents": [
+        "database_issue",
+        "performance_degradation"
+      ],
+      "agreement": 0.814,
+      "escalation_rate": 0.272,
+      "wrong_auto_share_of_auto": 0.2005
+    },
+    "cost_ratio_2": {
+      "prior_risk_intents": [
+        "configuration_help",
+        "database_issue",
+        "performance_degradation"
+      ],
+      "agreement": 0.806,
+      "escalation_rate": 0.308,
+      "wrong_auto_share_of_auto": 0.1908
+    },
+    "cost_ratio_3": {
+      "prior_risk_intents": [
+        "api_key_issue",
+        "authentication_failure",
+        "configuration_help",
+        "data_residency",
+        "database_issue",
+        "deployment_failure",
+        "performance_degradation"
+      ],
+      "agreement": 0.73,
+      "escalation_rate": 0.496,
+      "wrong_auto_share_of_auto": 0.1508
+    },
+    "cost_ratio_5": {
+      "prior_risk_intents": [
+        "account_access",
+        "api_key_issue",
+        "authentication_failure",
+        "configuration_help",
+        "data_residency",
+        "database_issue",
+        "deployment_failure",
+        "integration_help",
+        "performance_degradation",
+        "rollback_request",
+        "webhook_issue"
+      ],
+      "agreement": 0.634,
+      "escalation_rate": 0.68,
+      "wrong_auto_share_of_auto": 0.1
+    }
+  },
+  "baselines_oof": {
+    "always_auto_respond": 0.622,
+    "always_escalate": 0.378
+  },
+  "intent_threshold_sweep_oof": {
+    "0.0": {
+      "agreement": 0.73,
+      "escalation_rate": 0.496,
+      "wrong_auto_share_of_auto": 0.1508
+    },
+    "0.35": {
+      "agreement": 0.73,
+      "escalation_rate": 0.496,
+      "wrong_auto_share_of_auto": 0.1508
+    },
+    "0.45": {
+      "agreement": 0.73,
+      "escalation_rate": 0.496,
+      "wrong_auto_share_of_auto": 0.1508
+    },
+    "0.55": {
+      "agreement": 0.726,
+      "escalation_rate": 0.5,
+      "wrong_auto_share_of_auto": 0.152
+    },
+    "0.65": {
+      "agreement": 0.726,
+      "escalation_rate": 0.5,
+      "wrong_auto_share_of_auto": 0.152
+    },
+    "0.75": {
+      "agreement": 0.726,
+      "escalation_rate": 0.5,
+      "wrong_auto_share_of_auto": 0.152
+    }
+  },
+  "chosen_policy": {
+    "derived_from": "development_tickets.json only; see reports/routing_tuning_dev.json",
+    "cost_ratio_wrong_auto_to_needless_escalation": 3.0,
+    "always_escalate_intents": [
+      "compliance_request",
+      "feature_request",
+      "security_incident",
+      "unclear_request"
+    ],
+    "prior_risk_escalate_intents": [
+      "api_key_issue",
+      "authentication_failure",
+      "configuration_help",
+      "data_residency",
+      "database_issue",
+      "deployment_failure",
+      "performance_degradation"
+    ],
+    "intent_confidence_threshold": 0.75,
+    "intent_temperature": 0.2048,
+    "urgency_temperature": 0.8748,
+    "urgency_used_for_routing": false,
+    "urgency_note": "In development data urgency does not determine route (high-urgency tickets: 76 auto vs 70 escalate) and the urgency model is weak; urgency is reported, not used."
+  },
+  "chosen_policy_oof_score": {
+    "agreement": 0.726,
+    "escalation_rate": 0.5,
+    "wrong_auto_share_of_auto": 0.152
+  },
+  "fairness_oof_dev": {
+    "customer_tier": {
+      "groups": {
+        "business": {
+          "n": 164,
+          "routing_agreement": 0.7378,
+          "auto_respond_rate": 0.4817,
+          "wrong_auto_share_of_auto": 0.1013
+        },
+        "enterprise": {
+          "n": 83,
+          "routing_agreement": 0.7831,
+          "auto_respond_rate": 0.494,
+          "wrong_auto_share_of_auto": 0.0976
+        },
+        "standard": {
+          "n": 253,
+          "routing_agreement": 0.6996,
+          "auto_respond_rate": 0.5138,
+          "wrong_auto_share_of_auto": 0.2
+        }
+      },
+      "max_gap": 0.0835
+    },
+    "language_fluency": {
+      "groups": {
+        "fluent": {
+          "n": 380,
+          "routing_agreement": 0.7289,
+          "auto_respond_rate": 0.5,
+          "wrong_auto_share_of_auto": 0.1632
+        },
+        "non_fluent": {
+          "n": 120,
+          "routing_agreement": 0.7167,
+          "auto_respond_rate": 0.5,
+          "wrong_auto_share_of_auto": 0.1167
+        }
+      },
+      "max_gap": 0.0122
+    },
+    "customer_region": {
+      "groups": {
+        "asia_pacific": {
+          "n": 119,
+          "routing_agreement": 0.7731,
+          "auto_respond_rate": 0.5126,
+          "wrong_auto_share_of_auto": 0.1967
+        },
+        "europe": {
+          "n": 151,
+          "routing_agreement": 0.6821,
+          "auto_respond_rate": 0.4834,
+          "wrong_auto_share_of_auto": 0.1233
+        },
+        "latin_america": {
+          "n": 60,
+          "routing_agreement": 0.6833,
+          "auto_respond_rate": 0.5333,
+          "wrong_auto_share_of_auto": 0.1875
+        },
+        "north_america": {
+          "n": 170,
+          "routing_agreement": 0.7471,
+          "auto_respond_rate": 0.4941,
+          "wrong_auto_share_of_auto": 0.131
+        }
+      },
+      "max_gap": 0.091
+    },
+    "channel": {
+      "groups": {
+        "chat": {
+          "n": 155,
+          "routing_agreement": 0.6968,
+          "auto_respond_rate": 0.4516,
+          "wrong_auto_share_of_auto": 0.0857
+        },
+        "docs_comment": {
+          "n": 78,
+          "routing_agreement": 0.7308,
+          "auto_respond_rate": 0.5385,
+          "wrong_auto_share_of_auto": 0.2619
+        },
+        "email": {
+          "n": 212,
+          "routing_agreement": 0.717,
+          "auto_respond_rate": 0.4953,
+          "wrong_auto_share_of_auto": 0.1524
+        },
+        "forum": {
+          "n": 55,
+          "routing_agreement": 0.8364,
+          "auto_respond_rate": 0.6,
+          "wrong_auto_share_of_auto": 0.1515
+        }
+      },
+      "max_gap": 0.1396
+    }
+  }
+}

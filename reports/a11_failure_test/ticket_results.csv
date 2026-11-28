@@ -1,0 +1,4 @@
+﻿ticket_id,channel,predicted_intent,expected_intent,predicted_urgency,expected_urgency,predicted_action,expected_route,intent_confidence,urgency_confidence,retrieved_doc_ids,response_released,audit_persisted,processing_error,processing_time_ms
+A11-VALID-001,email,unclear_request,,medium,,escalate,,1.0,0.5034,DOC-SEC-002;DOC-AUTH-001;DOC-AUTH-002;DOC-AUTH-004;DOC-DEPLOY-003;DOC-API-001;DOC-SEC-001,False,True,,19.19
+INVALID-0002,unknown,unclear_request,,high,,escalate,,0.0,0.0,,False,True,ValueError: Ticket must be a JSON object,0.0
+A11-VALID-002,chat,unclear_request,,medium,,escalate,,1.0,0.5261,DOC-DEPLOY-001;DOC-DEPLOY-003;DOC-AUTH-001;DOC-ONB-001;DOC-SEC-002;DOC-DEPLOY-002,False,True,,21.59

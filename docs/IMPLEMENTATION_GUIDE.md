@@ -1,0 +1,124 @@
+# CloudServe Support Ticket Automation: step-by-step implementation guide
+
+Version evidence date: 28 November 2026. Everything below is reproducible from this repository.
+
+## 0. Problem and success definition
+
+CloudServe's support queue handles four channels (email, chat, documentation comments, forum). Baseline: 42% first contact resolution (FCR), 58% escalation, 8 to 12 hours to first reply. Targets: FCR 60%+, escalation 30% or less, reply under 5 minutes, zero private data in outbound text, decision logging with complete coverage, calibrated confidence, under 5 points variation across customer groups.
+
+Acceptance criteria A1 to A12 (build specification) drive the work; see the traceability table in section 9.
+
+## 1. Environment setup
+
+1. Install Python 3.12 or newer.
+2. `python -m venv .venv` and activate it (`.\.venv\Scripts\Activate.ps1` on Windows, `source .venv/bin/activate` elsewhere).
+3. `python -m pip install -r requirements.txt` (numpy, scipy, scikit-learn, joblib, pytest, all pinned).
+4. Optional: copy `.env.example` to `.env`. The only variable is `CLOUDSERVE_AUDIT_DB`. No API key is needed.
+5. Verify: `python -m pytest -q` (46 tests pass).
+
+## 2. Data and discovery (Stage 1 and 2)
+
+1. Load `data/development_tickets.json` (500 tickets), `data/validation_tickets.json` (80), `data/documentation.json` (corpus). The hidden set (120) is never distributed.
+2. Run `python scripts/analyze_data.py` (outputs stored in `reports/discovery_metrics.json`): intent mix, channel mix, urgency mix, and the finding that answerability labels contradict each other for near-identical text (hence the ceiling documented in section 8).
+3. Findings that shaped the design: (a) intent is almost perfectly recoverable from text; (b) urgency is barely recoverable (43.75% = majority baseline); (c) whether a ticket should be auto-answered does not follow from intent alone; (d) some intents carry risk that must always go to humans.
+
+## 3. Ingestion (`src/ingestion.py`)
+
+1. `normalize_ticket(raw)` returns a `NormalizedTicket` with ticket id, channel, subject, body, timestamps, customer metadata.
+2. Original text and channel are preserved; whitespace and odd characters are cleaned only in a derived field.
+3. Missing id gets a deterministic `AUTO-<sha256>` id; empty body is allowed (the ticket escalates later); non-dict input raises a handled error that the batch runner converts to a logged escalation.
+4. `load_tickets(path)` reads a JSON array and fails with exit code 2 and a clear message when unreadable.
+
+## 4. Classification (`src/classification.py`)
+
+1. Text is normalised (`normalize_text`) and vectorised with TF-IDF (word n-grams).
+2. Logistic regression is trained for intent and for urgency.
+3. Cross-validation uses `StratifiedGroupKFold` with groups built from normalised text, so near-duplicate tickets never sit in both train and test folds.
+4. Probabilities are calibrated with sigmoid calibration, then **temperature scaling** (intent T = 0.2048, urgency T = 0.8748) fitted on out-of-fold predictions. Intent expected calibration error dropped from 0.239 to 0.003.
+5. Each result records the top-3 alternatives and confidences. A defined fallback (`unclear_request`, confidence 0) is returned instead of raising.
+6. Models are saved to `models/*.joblib`; retrain with `python -m src.classification`.
+
+## 5. Retrieval (`src/retrieval.py`)
+
+1. The documentation corpus is split into **section-level passages** (headings define boundaries) so a citation points at a coherent unit of guidance.
+2. TF-IDF vectors plus cosine similarity rank passages. A relevance floor discards weak matches: the retriever returns nothing rather than something irrelevant.
+3. Every result carries `doc_id`, section, score and text; `doc_id` resolves to the real corpus, which is what validation checks.
+4. Measured retrieval hit rate on answerable validation tickets: 52 of 53 (98.1%).
+
+## 6. Routing (`src/decision.py`, `src/policy.py`)
+
+1. **Ground truth stripped first.** `strip_ground_truth` removes `labels` and `history` before the engine sees a ticket. A test proves that changing labels never changes the decision.
+2. **Policy file** `models/routing_policy.json` is derived from development data only by `scripts/tune_routing_dev.py`. It never reads validation data.
+3. Decision order: always-escalate intents (compliance_request, feature_request, security_incident, unclear_request); prior-risk intents (configuration_help, database_issue, performance_degradation); independent risk-signal regexes on the text (breach, legal, outage and similar); calibrated intent confidence below 0.75; no retrieved sources. Anything else auto-responds.
+4. The escalation threshold follows a cost rule: escalate an intent when its development escalate rate exceeds 1 / (1 + cost_ratio). Default cost ratio is 2 (a wrong auto-reply costs twice a needless escalation); `--cost-ratio 3` produces the conservative profile.
+5. Each decision stores a reason in plain language and the full list of triggered reasons.
+6. Select a profile at run time with `CLOUDSERVE_POLICY=models/routing_policy_conservative.json`.
+
+## 7. Generation and validation
+
+1. **Generation is extractive**: the best-matching document's relevant passages are quoted with `[DOC-ID]` citations. No LLM is called, so customer text cannot redirect the system; ticket content is only ever used as a query.
+2. If nothing relevant exists the engine returns no answer; `process_ticket` escalates with the reason "no sufficiently relevant guidance".
+3. Output structure is a dict: `answer`, `citations`, `sources` (parseable, tested).
+4. **Validation runs on every draft** before release: ten prompt-injection patterns on the customer text; PII patterns (email, phone, API-key shapes) on the outbound text; every `[DOC-ID]` must resolve to a retrieved passage. Any failure blocks release and escalates. Activations are recorded by type.
+5. Escalations carry the draft, sources and reason so a human starts from a prepared case.
+
+## 8. Audit log and metrics
+
+1. `initialize_database()` creates the `decisions` table (`run_id`, channel, input SHA-256, action, reason, intent, urgency, confidences, source ids, validation JSON, draft). Older databases are migrated in place.
+2. Every ticket writes exactly one row, including failures.
+3. `src/run_evaluation.py` runs the whole file unattended, then writes `evaluation_metrics.json`, `evaluation_results.json`, `ticket_results.csv`.
+4. Metrics produced by code: Volume (processed, auto, escalated, blocked); Business (system first contact resolution, escalation rate, mean and median response time, plus historical baselines); Technical (per-class precision and recall and F1, retrieval hit rate, latency median and p95, calibration table and ECE, grounding); Governance (decisions logged, reconciliation by `run_id`, guardrail activations by type, PII detections); Fairness (gaps by tier, region, fluency, channel with a seeded permutation test).
+
+## 9. API (`src/api`)
+
+`python -m src.api` starts a JSON service on 127.0.0.1:8000. `POST /tickets/<channel>` processes one ticket, `GET /decisions/<ticket_id>` reads the audit row, `GET /health` reports liveness. See README for curl examples.
+
+## 10. Testing and CI
+
+* `python -m pytest tests/ -v` runs 46 tests: ingestion, retrieval, decision logic, label-ignoring, determinism, fail-closed policy, audit scoping and migration, guardrails, malformed batch, unreadable input, permutation test, API.
+* `.github/workflows/ci.yml` installs requirements and runs the suite on every push and pull request. No secrets are used.
+
+## 11. End-to-end run
+
+`python -m evaluation.harness --input <tickets.json> --output <dir>` (or `python -m src.run_evaluation`). One command, no intervention, every ticket accounted for.
+
+## 12. Results (validation set, 80 tickets, default policy)
+
+| Measure | Baseline | Target | Achieved | Confidence in figure |
+|---|---|---|---|---|
+| System first contact resolution (auto-closed share) | 42% | 60% | 62.5% (50/80) | Low: closure is not verified; 15 of 50 auto-sent tickets disagree with the reference route |
+| Escalation rate | 58% | 30% or lower | 37.5% (30/80) | Moderate |
+| Mean time to first reply | 8 to 12 h | under 5 min | 0.014 s median in-process | High for compute time, not for real-world queueing |
+| Intent precision and recall | n/a | 85% | 100% (80/80; 35/35 on text unseen in development) | Moderate: labels look templated; may not transfer |
+| Retrieval hit rate | n/a | n/a | 98.1% | Moderate |
+| Latency p95 | n/a | under 3 s | 16.7 ms | High |
+| Private data in outbound text | n/a | 0 | 0 | High on the patterns scanned |
+| Route agreement with reference | 60% (always auto) | n/a | 65.0% | Low to moderate; n = 80 |
+| Calibration (intent ECE) | n/a | within 5 points | 0.003 on out-of-fold; confidence saturated at 0.997 mean on validation | Calibrated but uninformative for routing |
+| Cross-group variation | n/a | under 5 points | Not demonstrated; language fluency gap flagged (p = 0.027) | Low |
+| Decision logging | n/a | complete | 80/80 reconciled by run_id | High |
+| Hallucination rate, satisfaction | n/a | 5% / 4.0 | Not measured: needs human raters | n/a |
+
+**The figures above should be treated with caution because** the validation set is 80 tickets, the answerability labels contradict each other for near-identical tickets (best AUC 0.65), urgency is no better than the majority baseline, intent labels appear templated, and nothing here measures real customers. The 30% wrong auto-send rate is a data ceiling, not a bug; the conservative profile (33 auto, 47 escalated, 9 of 33 wrong) trades automation for safety.
+
+## 13. Governance and risk register
+
+| Risk | Control | Residual |
+|---|---|---|
+| Wrong auto-reply | Policy escalation, confidence floor, conservative profile | Material; see results |
+| PII leakage | Outbound regex scan, extractive text only | Low |
+| Prompt injection | 10 patterns, escalation, no LLM in loop | Low |
+| Unfair service across groups | Fairness report with permutation test | Not shown within 5 points |
+| Answer-key leakage | Ground truth stripped, policy from dev only, test proves it | Low |
+| Silent failure | Fail closed, run-scoped audit reconciliation | Low |
+| Model drift | Re-run harness and retune with `scripts/tune_routing_dev.py` | Needs scheduled review |
+
+Incident procedure: freeze auto-respond by pointing `CLOUDSERVE_POLICY` at a policy whose `always_escalate_intents` lists every intent; pull affected rows by `run_id`; review drafts; retune.
+
+## 14. Honest limitations and next steps
+
+Real hallucination and satisfaction scoring need two human raters on 50+ responses. Replace extractive generation with a grounded LLM behind the same validator for fluency. Collect labelled answerability data with a consistent rubric. Add a live feedback loop for repeat contacts.
+
+## 15. Repository map
+
+`src/` application, `evaluation/` harness, `scripts/` tuning and discovery, `models/` artefacts and policies, `data/` samples, `reports/` generated evidence, `tests/`, `docs/`, `prompts/` (documents that no LLM prompts exist), `.github/workflows/ci.yml`.

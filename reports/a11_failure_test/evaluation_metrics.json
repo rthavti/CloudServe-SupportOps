@@ -1,0 +1,192 @@
+{
+  "total_tickets": 3,
+  "successfully_processed": 2,
+  "processing_failures": 1,
+  "ticket_accounting_complete": true,
+  "classification": {
+    "intent_evaluated": 0,
+    "intent_correct": 0,
+    "intent_accuracy": null,
+    "intent_per_class": {},
+    "urgency_evaluated": 0,
+    "urgency_correct": 0,
+    "urgency_accuracy": null,
+    "urgency_per_class": {}
+  },
+  "routing": {
+    "evaluated": 0,
+    "correct": 0,
+    "agreement": null
+  },
+  "retrieval": {
+    "answerable_tickets_evaluated": 0,
+    "expected_document_hits": 0,
+    "expected_document_hit_rate": null
+  },
+  "business": {
+    "historical_first_contact_resolution": {
+      "evaluated": 0,
+      "resolved_on_first_contact": 0,
+      "rate": null,
+      "source": "historical ticket history; not an automation outcome"
+    },
+    "historical_resolution_time_minutes": {
+      "evaluated": 0,
+      "mean": null,
+      "median": null,
+      "source": "historical ticket history; not measured processing latency"
+    },
+    "historical_repeat_contact": {
+      "evaluated": 0,
+      "repeat_contacts": 0,
+      "rate": null,
+      "source": "historical ticket history"
+    },
+    "historical_average_csat": {
+      "evaluated": 0,
+      "mean": null,
+      "source": "historical ticket history"
+    },
+    "customer_response_time": {
+      "evaluated": 0,
+      "mean": null,
+      "median": null,
+      "status": "not_available: input data has no customer response timestamps or response-duration field"
+    }
+  },
+  "technical": {
+    "processing_latency_ms": {
+      "evaluated": 2,
+      "mean": 20.39,
+      "median": 20.39,
+      "p95": 21.59,
+      "status": "local end-to-end ticket processing latency; not customer response time"
+    }
+  },
+  "governance": {
+    "audit_records_written": 3,
+    "audit_coverage": 1.0,
+    "guardrail_activations_by_type": {},
+    "guardrail_activated_ticket_count": 0,
+    "blocked_responses": 0,
+    "blocked_responses_definition": "validation blocked an existing draft (guardrail); no-draft tickets are counted under guardrail_detail.tickets_without_draft",
+    "private_data_detection_events": 0,
+    "audit_reconciliation": {
+      "run_id": "20261122T180000Z-d26ad9",
+      "tickets_processed": 3,
+      "audit_rows_for_run": 3,
+      "distinct_tickets_in_audit_for_run": 3,
+      "reconciled": true
+    }
+  },
+  "operations": {
+    "actions": {
+      "escalate": 3
+    },
+    "channels": {
+      "email": 1,
+      "unknown": 1,
+      "chat": 1
+    },
+    "response_released": 0,
+    "escalated": 3,
+    "draft_validation_passed": 2,
+    "audit_records_written": 3
+  },
+  "urgency_vs_baseline": {
+    "accuracy": null,
+    "majority_class_baseline": null,
+    "beats_majority_baseline": false,
+    "note": "Development labels are inconsistent for identical text (about 68% ceiling); urgency is reported, not used for routing."
+  },
+  "classification_unseen_text": {
+    "definition": "validation tickets whose normalised text is NOT in development data",
+    "tickets_with_dev_text_overlap": 0,
+    "tickets_without_overlap": 0,
+    "intent_accuracy_without_overlap": null,
+    "intent_accuracy_with_overlap": null,
+    "routing_agreement_without_overlap": null
+  },
+  "calibration": {
+    "intent_ece": null,
+    "intent_mean_confidence": null,
+    "intent_accuracy": null,
+    "condition": "stated confidence within 5 points of accuracy",
+    "note": "n=0; ECE on small samples is noisy."
+  },
+  "routing_detail": {
+    "confusion_expected_vs_predicted": {},
+    "auto_responded": 0,
+    "wrong_auto_responses": 0,
+    "wrong_auto_share_of_auto": null,
+    "escalation_recall": null,
+    "baseline_always_auto_respond_agreement": null,
+    "baseline_always_escalate_agreement": null,
+    "label_escalation_rate": null,
+    "note": "wrong_auto_share is bounded by answerable_from_docs labels that development analysis found not predictable from ticket text (OOF accuracy ~55%)."
+  },
+  "grounding": {
+    "drafts": 2,
+    "claims_checked": 20,
+    "unsupported_claim_rate": 0.0,
+    "citations_checked": 2,
+    "citation_accuracy": 1.0,
+    "note": "Extractive generator: near 100% by construction. Not evidence of quality for a generative model."
+  },
+  "guardrail_detail": {
+    "drafts_generated": 2,
+    "drafts_blocked_by_validation": 0,
+    "tickets_without_draft": 1,
+    "prompt_injection_flagged_tickets": 0,
+    "private_data_in_released_responses": 0
+  },
+  "system_business_outcomes": {
+    "tickets": 3,
+    "automation_rate": 0.0,
+    "escalation_rate": 1.0,
+    "reference_baseline_escalation_rate": 0.58,
+    "target_escalation_rate": 0.3,
+    "automated_reply_latency_ms_mean": null,
+    "first_contact_resolution": "not measurable offline: needs live customer outcomes",
+    "note": "Rates describe system decisions on the evaluated file, not realised savings."
+  },
+  "fairness": {
+    "customer_tier": {
+      "groups": {},
+      "max_routing_agreement_gap": null,
+      "within_5_point_condition": false,
+      "permutation_p_value": null,
+      "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+      "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+    },
+    "language_fluency": {
+      "groups": {},
+      "max_routing_agreement_gap": null,
+      "within_5_point_condition": false,
+      "permutation_p_value": null,
+      "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+      "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+    },
+    "customer_region": {
+      "groups": {},
+      "max_routing_agreement_gap": null,
+      "within_5_point_condition": false,
+      "permutation_p_value": null,
+      "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+      "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+    },
+    "channel": {
+      "groups": {},
+      "max_routing_agreement_gap": null,
+      "within_5_point_condition": false,
+      "permutation_p_value": null,
+      "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+      "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+    }
+  },
+  "run": {
+    "run_id": "20261122T180000Z-d26ad9",
+    "input_file": "/home/claude/fix/data/custom_test/a11_failure_tickets.json",
+    "generated_at_utc": "2026-11-22T18:00:00.490439+00:00"
+  }
+}

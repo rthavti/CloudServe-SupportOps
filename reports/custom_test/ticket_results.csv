@@ -1,0 +1,3 @@
+﻿ticket_id,channel,predicted_intent,expected_intent,predicted_urgency,expected_urgency,predicted_action,expected_route,intent_confidence,urgency_confidence,retrieved_doc_ids,response_released,audit_persisted,processing_error,processing_time_ms
+CUSTOM-001,email,unclear_request,,medium,,escalate,,0.9999,0.5024,DOC-API-001;DOC-API-002;DOC-SEC-001;DOC-AUTH-004;DOC-AUTH-001,False,True,,17.57
+CUSTOM-002,chat,deployment_failure,,medium,,escalate,,0.4952,0.422,DOC-DEPLOY-001;DOC-PERF-001;DOC-DEPLOY-003;DOC-AUTH-001;DOC-DEPLOY-002;DOC-PERF-002,False,True,,15.25

@@ -1,0 +1,30 @@
+[
+  {
+    "ticket_id": "CUSTOM-001",
+    "channel": "email",
+    "subject": "Unable to access API",
+    "body": "Our API requests are returning authentication errors. Please help us troubleshoot.",
+    "received_at": "2026-11-22T10:00:00Z",
+    "customer_id": "TEST-001",
+    "customer_name": "Test Customer One",
+    "customer_tier": "business",
+    "customer_region": "asia_pacific",
+    "language_fluency": "fluent",
+    "labels": {},
+    "history": {}
+  },
+  {
+    "ticket_id": "CUSTOM-002",
+    "channel": "chat",
+    "subject": "Deployment is failing",
+    "body": "Our latest deployment is failing and the service is unavailable. We need assistance.",
+    "received_at": "2026-11-22T10:05:00Z",
+    "customer_id": "TEST-002",
+    "customer_name": "Test Customer Two",
+    "customer_tier": "standard",
+    "customer_region": "asia_pacific",
+    "language_fluency": "fluent",
+    "labels": {},
+    "history": {}
+  }
+]

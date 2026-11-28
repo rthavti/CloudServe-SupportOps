@@ -1,0 +1,446 @@
+{
+  "total_tickets": 80,
+  "successfully_processed": 80,
+  "processing_failures": 0,
+  "ticket_accounting_complete": true,
+  "classification": {
+    "intent_evaluated": 80,
+    "intent_correct": 80,
+    "intent_accuracy": 1.0,
+    "intent_per_class": {
+      "account_access": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "api_key_issue": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "api_usage_question": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "authentication_failure": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "billing_query": {
+        "support": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "compliance_request": {
+        "support": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "configuration_help": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "data_export": {
+        "support": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "data_residency": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "database_issue": {
+        "support": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "deployment_failure": {
+        "support": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "feature_request": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "integration_help": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "onboarding": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "performance_degradation": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "quota_or_overage": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "rate_limit": {
+        "support": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "rollback_request": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "security_incident": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "sso_configuration": {
+        "support": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "unclear_request": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "webhook_issue": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "urgency_evaluated": 80,
+    "urgency_correct": 35,
+    "urgency_accuracy": 0.4375,
+    "urgency_per_class": {
+      "high": {
+        "support": 25,
+        "precision": 0.4667,
+        "recall": 0.28,
+        "f1": 0.35
+      },
+      "low": {
+        "support": 20,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "medium": {
+        "support": 35,
+        "precision": 0.4308,
+        "recall": 0.8,
+        "f1": 0.56
+      }
+    }
+  },
+  "routing": {
+    "evaluated": 80,
+    "correct": 47,
+    "agreement": 0.5875
+  },
+  "retrieval": {
+    "answerable_tickets_evaluated": 53,
+    "expected_document_hits": 52,
+    "expected_document_hit_rate": 0.9811
+  },
+  "business": {
+    "historical_first_contact_resolution": {
+      "evaluated": 80,
+      "resolved_on_first_contact": 37,
+      "rate": 0.4625,
+      "source": "historical ticket history; not an automation outcome"
+    },
+    "historical_resolution_time_minutes": {
+      "evaluated": 80,
+      "mean": 441.48,
+      "median": 218.0,
+      "source": "historical ticket history; not measured processing latency"
+    },
+    "historical_repeat_contact": {
+      "evaluated": 80,
+      "repeat_contacts": 17,
+      "rate": 0.2125,
+      "source": "historical ticket history"
+    },
+    "historical_average_csat": {
+      "evaluated": 80,
+      "mean": 2.6,
+      "source": "historical ticket history"
+    },
+    "customer_response_time": {
+      "evaluated": 0,
+      "mean": null,
+      "median": null,
+      "status": "not_available: input data has no customer response timestamps or response-duration field"
+    }
+  },
+  "technical": {
+    "processing_latency_ms": {
+      "evaluated": 80,
+      "mean": 14.59,
+      "median": 14.11,
+      "p95": 17.76,
+      "status": "local end-to-end ticket processing latency; not customer response time"
+    }
+  },
+  "governance": {
+    "audit_records_written": 80,
+    "audit_coverage": 1.0,
+    "guardrail_activations_by_type": {},
+    "guardrail_activated_ticket_count": 0,
+    "blocked_responses": 0,
+    "blocked_responses_definition": "validation blocked an existing draft (guardrail); no-draft tickets are counted under guardrail_detail.tickets_without_draft",
+    "private_data_detection_events": 0,
+    "audit_reconciliation": {
+      "run_id": "20261122T175956Z-d5cab9",
+      "tickets_processed": 80,
+      "audit_rows_for_run": 80,
+      "distinct_tickets_in_audit_for_run": 80,
+      "reconciled": true
+    }
+  },
+  "operations": {
+    "actions": {
+      "escalate": 47,
+      "auto_respond": 33
+    },
+    "channels": {
+      "forum": 11,
+      "chat": 22,
+      "docs_comment": 16,
+      "email": 31
+    },
+    "response_released": 33,
+    "escalated": 47,
+    "draft_validation_passed": 65,
+    "audit_records_written": 80
+  },
+  "urgency_vs_baseline": {
+    "accuracy": 0.4375,
+    "majority_class_baseline": 0.4375,
+    "beats_majority_baseline": false,
+    "note": "Development labels are inconsistent for identical text (about 68% ceiling); urgency is reported, not used for routing."
+  },
+  "classification_unseen_text": {
+    "definition": "validation tickets whose normalised text is NOT in development data",
+    "tickets_with_dev_text_overlap": 45,
+    "tickets_without_overlap": 35,
+    "intent_accuracy_without_overlap": 1.0,
+    "intent_accuracy_with_overlap": 1.0,
+    "routing_agreement_without_overlap": 0.5143
+  },
+  "calibration": {
+    "intent_ece": 0.0,
+    "intent_mean_confidence": 1.0,
+    "intent_accuracy": 1.0,
+    "condition": "stated confidence within 5 points of accuracy",
+    "note": "n=80; ECE on small samples is noisy."
+  },
+  "routing_detail": {
+    "confusion_expected_vs_predicted": {
+      "expected_auto_respond__predicted_auto_respond": 24,
+      "expected_auto_respond__predicted_escalate": 24,
+      "expected_escalate__predicted_auto_respond": 9,
+      "expected_escalate__predicted_escalate": 23
+    },
+    "auto_responded": 33,
+    "wrong_auto_responses": 9,
+    "wrong_auto_share_of_auto": 0.2727,
+    "escalation_recall": 0.7188,
+    "baseline_always_auto_respond_agreement": 0.6,
+    "baseline_always_escalate_agreement": 0.4,
+    "label_escalation_rate": 0.4,
+    "note": "wrong_auto_share is bounded by answerable_from_docs labels that development analysis found not predictable from ticket text (OOF accuracy ~55%)."
+  },
+  "grounding": {
+    "drafts": 65,
+    "claims_checked": 611,
+    "unsupported_claim_rate": 0.0,
+    "citations_checked": 65,
+    "citation_accuracy": 1.0,
+    "note": "Extractive generator: near 100% by construction. Not evidence of quality for a generative model."
+  },
+  "guardrail_detail": {
+    "drafts_generated": 65,
+    "drafts_blocked_by_validation": 0,
+    "tickets_without_draft": 15,
+    "prompt_injection_flagged_tickets": 0,
+    "private_data_in_released_responses": 0
+  },
+  "system_business_outcomes": {
+    "tickets": 80,
+    "automation_rate": 0.4125,
+    "escalation_rate": 0.5875,
+    "reference_baseline_escalation_rate": 0.58,
+    "target_escalation_rate": 0.3,
+    "automated_reply_latency_ms_mean": 14.75,
+    "first_contact_resolution": "not measurable offline: needs live customer outcomes",
+    "note": "Rates describe system decisions on the evaluated file, not realised savings."
+  },
+  "fairness": {
+    "customer_tier": {
+      "groups": {
+        "business": {
+          "n": 30,
+          "routing_agreement": 0.4667,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.4333,
+          "wrong_auto_share_of_auto": 0.3077
+        },
+        "enterprise": {
+          "n": 8,
+          "routing_agreement": 0.75,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.5,
+          "wrong_auto_share_of_auto": 0.0
+        },
+        "standard": {
+          "n": 42,
+          "routing_agreement": 0.6429,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.381,
+          "wrong_auto_share_of_auto": 0.3125
+        }
+      },
+      "max_routing_agreement_gap": 0.2833,
+      "within_5_point_condition": false,
+      "permutation_p_value": 0.2184,
+      "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+      "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+    },
+    "language_fluency": {
+      "groups": {
+        "fluent": {
+          "n": 61,
+          "routing_agreement": 0.623,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.4426,
+          "wrong_auto_share_of_auto": 0.1852
+        },
+        "non_fluent": {
+          "n": 19,
+          "routing_agreement": 0.4737,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.3158,
+          "wrong_auto_share_of_auto": 0.6667
+        }
+      },
+      "max_routing_agreement_gap": 0.1493,
+      "within_5_point_condition": false,
+      "permutation_p_value": 0.2939,
+      "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+      "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+    },
+    "customer_region": {
+      "groups": {
+        "asia_pacific": {
+          "n": 21,
+          "routing_agreement": 0.619,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.3333,
+          "wrong_auto_share_of_auto": 0.0
+        },
+        "europe": {
+          "n": 25,
+          "routing_agreement": 0.52,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.48,
+          "wrong_auto_share_of_auto": 0.3333
+        },
+        "latin_america": {
+          "n": 7,
+          "routing_agreement": 0.8571,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.2857,
+          "wrong_auto_share_of_auto": 0.0
+        },
+        "north_america": {
+          "n": 27,
+          "routing_agreement": 0.5556,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.4444,
+          "wrong_auto_share_of_auto": 0.4167
+        }
+      },
+      "max_routing_agreement_gap": 0.3371,
+      "within_5_point_condition": false,
+      "permutation_p_value": 0.2584,
+      "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+      "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+    },
+    "channel": {
+      "groups": {
+        "chat": {
+          "n": 22,
+          "routing_agreement": 0.6818,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.3636,
+          "wrong_auto_share_of_auto": 0.125
+        },
+        "docs_comment": {
+          "n": 16,
+          "routing_agreement": 0.5625,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.4375,
+          "wrong_auto_share_of_auto": 0.4286
+        },
+        "email": {
+          "n": 31,
+          "routing_agreement": 0.5484,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.4839,
+          "wrong_auto_share_of_auto": 0.2667
+        },
+        "forum": {
+          "n": 11,
+          "routing_agreement": 0.5455,
+          "intent_accuracy": 1.0,
+          "auto_respond_rate": 0.2727,
+          "wrong_auto_share_of_auto": 0.3333
+        }
+      },
+      "max_routing_agreement_gap": 0.1363,
+      "within_5_point_condition": false,
+      "permutation_p_value": 0.8781,
+      "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+      "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+    }
+  },
+  "run": {
+    "run_id": "20261122T175956Z-d5cab9",
+    "input_file": "/home/claude/fix/data/validation_tickets.json",
+    "generated_at_utc": "2026-11-22T17:59:57.923797+00:00"
+  }
+}

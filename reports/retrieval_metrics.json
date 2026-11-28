@@ -1,0 +1,57 @@
+{
+  "corpus_documents": 29,
+  "indexed_passages": 145,
+  "ranking_metrics": {
+    "top_1": {
+      "queries": 357,
+      "hits": 304,
+      "hit_rate": 0.8515,
+      "mean_reciprocal_rank": 0.8515
+    },
+    "top_3": {
+      "queries": 357,
+      "hits": 328,
+      "hit_rate": 0.9188,
+      "mean_reciprocal_rank": 0.8819
+    },
+    "top_5": {
+      "queries": 357,
+      "hits": 340,
+      "hit_rate": 0.9524,
+      "mean_reciprocal_rank": 0.889
+    }
+  },
+  "threshold_analysis": {
+    "0.03": {
+      "returned_queries": 357,
+      "no_result_queries": 0,
+      "queries_with_expected_document": 340
+    },
+    "0.05": {
+      "returned_queries": 357,
+      "no_result_queries": 0,
+      "queries_with_expected_document": 340
+    },
+    "0.08": {
+      "returned_queries": 357,
+      "no_result_queries": 0,
+      "queries_with_expected_document": 337
+    },
+    "0.1": {
+      "returned_queries": 353,
+      "no_result_queries": 4,
+      "queries_with_expected_document": 326
+    },
+    "0.15": {
+      "returned_queries": 316,
+      "no_result_queries": 41,
+      "queries_with_expected_document": 287
+    },
+    "0.2": {
+      "returned_queries": 213,
+      "no_result_queries": 144,
+      "queries_with_expected_document": 199
+    }
+  },
+  "note": "Development data only. Results are retrieval diagnostics, not final validation performance."
+}

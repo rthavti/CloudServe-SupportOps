@@ -1,0 +1,20 @@
+{
+  "derived_from": "development_tickets.json only; see reports/routing_tuning_dev.json",
+  "cost_ratio_wrong_auto_to_needless_escalation": 2.0,
+  "always_escalate_intents": [
+    "compliance_request",
+    "feature_request",
+    "security_incident",
+    "unclear_request"
+  ],
+  "prior_risk_escalate_intents": [
+    "configuration_help",
+    "database_issue",
+    "performance_degradation"
+  ],
+  "intent_confidence_threshold": 0.75,
+  "intent_temperature": 0.2048,
+  "urgency_temperature": 0.8748,
+  "urgency_used_for_routing": false,
+  "urgency_note": "In development data urgency does not determine route (high-urgency tickets: 76 auto vs 70 escalate) and the urgency model is weak; urgency is reported, not used."
+}

@@ -1,0 +1,666 @@
+{
+  "project": "CloudServe Intelligent Support Automation",
+  "generated_at_utc": "2026-11-22T17:59:59.169204+00:00",
+  "run_id": "20261122T175959Z-ebd120",
+  "evaluation_dataset": "/home/claude/fix/data/custom_test/custom_tickets.json",
+  "evaluation_scope": "Labels and history are stripped before the engine sees a ticket and are used only for scoring.",
+  "metrics": {
+    "total_tickets": 2,
+    "successfully_processed": 2,
+    "processing_failures": 0,
+    "ticket_accounting_complete": true,
+    "classification": {
+      "intent_evaluated": 0,
+      "intent_correct": 0,
+      "intent_accuracy": null,
+      "intent_per_class": {},
+      "urgency_evaluated": 0,
+      "urgency_correct": 0,
+      "urgency_accuracy": null,
+      "urgency_per_class": {}
+    },
+    "routing": {
+      "evaluated": 0,
+      "correct": 0,
+      "agreement": null
+    },
+    "retrieval": {
+      "answerable_tickets_evaluated": 0,
+      "expected_document_hits": 0,
+      "expected_document_hit_rate": null
+    },
+    "business": {
+      "historical_first_contact_resolution": {
+        "evaluated": 0,
+        "resolved_on_first_contact": 0,
+        "rate": null,
+        "source": "historical ticket history; not an automation outcome"
+      },
+      "historical_resolution_time_minutes": {
+        "evaluated": 0,
+        "mean": null,
+        "median": null,
+        "source": "historical ticket history; not measured processing latency"
+      },
+      "historical_repeat_contact": {
+        "evaluated": 0,
+        "repeat_contacts": 0,
+        "rate": null,
+        "source": "historical ticket history"
+      },
+      "historical_average_csat": {
+        "evaluated": 0,
+        "mean": null,
+        "source": "historical ticket history"
+      },
+      "customer_response_time": {
+        "evaluated": 0,
+        "mean": null,
+        "median": null,
+        "status": "not_available: input data has no customer response timestamps or response-duration field"
+      }
+    },
+    "technical": {
+      "processing_latency_ms": {
+        "evaluated": 2,
+        "mean": 16.41,
+        "median": 16.41,
+        "p95": 17.57,
+        "status": "local end-to-end ticket processing latency; not customer response time"
+      }
+    },
+    "governance": {
+      "audit_records_written": 2,
+      "audit_coverage": 1.0,
+      "guardrail_activations_by_type": {},
+      "guardrail_activated_ticket_count": 0,
+      "blocked_responses": 0,
+      "blocked_responses_definition": "validation blocked an existing draft (guardrail); no-draft tickets are counted under guardrail_detail.tickets_without_draft",
+      "private_data_detection_events": 0,
+      "audit_reconciliation": {
+        "run_id": "20261122T175959Z-ebd120",
+        "tickets_processed": 2,
+        "audit_rows_for_run": 2,
+        "distinct_tickets_in_audit_for_run": 2,
+        "reconciled": true
+      }
+    },
+    "operations": {
+      "actions": {
+        "escalate": 2
+      },
+      "channels": {
+        "email": 1,
+        "chat": 1
+      },
+      "response_released": 0,
+      "escalated": 2,
+      "draft_validation_passed": 1,
+      "audit_records_written": 2
+    },
+    "urgency_vs_baseline": {
+      "accuracy": null,
+      "majority_class_baseline": null,
+      "beats_majority_baseline": false,
+      "note": "Development labels are inconsistent for identical text (about 68% ceiling); urgency is reported, not used for routing."
+    },
+    "classification_unseen_text": {
+      "definition": "validation tickets whose normalised text is NOT in development data",
+      "tickets_with_dev_text_overlap": 0,
+      "tickets_without_overlap": 0,
+      "intent_accuracy_without_overlap": null,
+      "intent_accuracy_with_overlap": null,
+      "routing_agreement_without_overlap": null
+    },
+    "calibration": {
+      "intent_ece": null,
+      "intent_mean_confidence": null,
+      "intent_accuracy": null,
+      "condition": "stated confidence within 5 points of accuracy",
+      "note": "n=0; ECE on small samples is noisy."
+    },
+    "routing_detail": {
+      "confusion_expected_vs_predicted": {},
+      "auto_responded": 0,
+      "wrong_auto_responses": 0,
+      "wrong_auto_share_of_auto": null,
+      "escalation_recall": null,
+      "baseline_always_auto_respond_agreement": null,
+      "baseline_always_escalate_agreement": null,
+      "label_escalation_rate": null,
+      "note": "wrong_auto_share is bounded by answerable_from_docs labels that development analysis found not predictable from ticket text (OOF accuracy ~55%)."
+    },
+    "grounding": {
+      "drafts": 1,
+      "claims_checked": 11,
+      "unsupported_claim_rate": 0.0,
+      "citations_checked": 1,
+      "citation_accuracy": 1.0,
+      "note": "Extractive generator: near 100% by construction. Not evidence of quality for a generative model."
+    },
+    "guardrail_detail": {
+      "drafts_generated": 1,
+      "drafts_blocked_by_validation": 0,
+      "tickets_without_draft": 1,
+      "prompt_injection_flagged_tickets": 0,
+      "private_data_in_released_responses": 0
+    },
+    "system_business_outcomes": {
+      "tickets": 2,
+      "automation_rate": 0.0,
+      "escalation_rate": 1.0,
+      "reference_baseline_escalation_rate": 0.58,
+      "target_escalation_rate": 0.3,
+      "automated_reply_latency_ms_mean": null,
+      "first_contact_resolution": "not measurable offline: needs live customer outcomes",
+      "note": "Rates describe system decisions on the evaluated file, not realised savings."
+    },
+    "fairness": {
+      "customer_tier": {
+        "groups": {},
+        "max_routing_agreement_gap": null,
+        "within_5_point_condition": false,
+        "permutation_p_value": null,
+        "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+        "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+      },
+      "language_fluency": {
+        "groups": {},
+        "max_routing_agreement_gap": null,
+        "within_5_point_condition": false,
+        "permutation_p_value": null,
+        "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+        "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+      },
+      "customer_region": {
+        "groups": {},
+        "max_routing_agreement_gap": null,
+        "within_5_point_condition": false,
+        "permutation_p_value": null,
+        "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+        "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+      },
+      "channel": {
+        "groups": {},
+        "max_routing_agreement_gap": null,
+        "within_5_point_condition": false,
+        "permutation_p_value": null,
+        "verdict": "no evidence the gap is more than sampling noise (p >= 0.05)",
+        "caveat": "Small groups; a gap above 5 points can still be sampling noise. Re-test on the full hidden set."
+      }
+    },
+    "run": {
+      "run_id": "20261122T175959Z-ebd120",
+      "input_file": "/home/claude/fix/data/custom_test/custom_tickets.json",
+      "generated_at_utc": "2026-11-22T17:59:59.168954+00:00"
+    }
+  },
+  "results": [
+    {
+      "ticket_id": "CUSTOM-001",
+      "channel": "email",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "customer_region": "asia_pacific",
+      "dev_text_overlap": false,
+      "grounding": null,
+      "history": {},
+      "predicted_intent": "unclear_request",
+      "predicted_urgency": "medium",
+      "intent_confidence": 0.9999,
+      "urgency_confidence": 0.5024,
+      "expected_intent": null,
+      "expected_urgency": null,
+      "expected_route": null,
+      "expected_answerable": null,
+      "expected_doc_ids": [],
+      "predicted_action": "escalate",
+      "decision_reason": "Intent 'unclear_request' is escalated by policy (sensitive, non-documented or unclear request). No usable draft was generated.",
+      "retrieved_doc_ids": [
+        "DOC-API-001",
+        "DOC-API-002",
+        "DOC-SEC-001",
+        "DOC-AUTH-004",
+        "DOC-AUTH-001"
+      ],
+      "retrieved_sources": [
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "category": "api",
+          "section": "Symptoms",
+          "text": "- Requests return 429 Too Many Requests\n- Throughput drops sharply at a predictable point\n- Limits appear lower than the documented figure",
+          "score": 0.1505
+        },
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "category": "api",
+          "section": "Resolution",
+          "text": "1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.\n2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.\n3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.\n4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.",
+          "score": 0.1026
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "category": "security",
+          "section": "Common causes",
+          "text": "- Credentials were reused from a service that suffered a breach\n- An API key was committed to a public repository\n- A former team member retained access after leaving",
+          "score": 0.0724
+        },
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "category": "api",
+          "section": "Notes",
+          "text": "Limits are enforced per organisation. Issuing more keys does not increase the available quota.",
+          "score": 0.079
+        },
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "category": "authentication",
+          "section": "Notes",
+          "text": "Keys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production.",
+          "score": 0.0764
+        },
+        {
+          "doc_id": "DOC-AUTH-001",
+          "title": "Resolving invalid credential errors on login",
+          "category": "authentication",
+          "section": "Symptoms",
+          "text": "- The console returns 'Invalid credentials' despite a correct password\n- Login succeeds in one browser but fails in another\n- The CLI reports authentication failure after a working period",
+          "score": 0.0626
+        },
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "category": "authentication",
+          "section": "Resolution",
+          "text": "1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.\n2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.\n3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.\n4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.",
+          "score": 0.0564
+        },
+        {
+          "doc_id": "DOC-AUTH-001",
+          "title": "Resolving invalid credential errors on login",
+          "category": "authentication",
+          "section": "Resolution",
+          "text": "1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.\n2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.\n3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.\n4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.",
+          "score": 0.0512
+        },
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "category": "authentication",
+          "section": "Common causes",
+          "text": "- The key was revoked or reached its configured expiry\n- The key was issued with a scope that excludes the endpoint being called\n- The key belongs to a deleted user and was removed with the account",
+          "score": 0.0499
+        },
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "category": "authentication",
+          "section": "Symptoms",
+          "text": "- A previously working key returns 401 Unauthorized\n- A key works for some endpoints and not others\n- A key needs replacing after accidental exposure",
+          "score": 0.0516
+        }
+      ],
+      "draft": {
+        "status": "escalation_required",
+        "answer": null,
+        "citations": []
+      },
+      "released_response": null,
+      "response_released": false,
+      "escalation_package": {
+        "ticket_id": "CUSTOM-001",
+        "reason": "Intent 'unclear_request' is escalated by policy (sensitive, non-documented or unclear request). No usable draft was generated.",
+        "customer_message": "Our API requests are returning authentication errors. Please help us troubleshoot.",
+        "draft_for_agent_review": null,
+        "retrieved_sources": [
+          {
+            "doc_id": "DOC-API-001",
+            "title": "Understanding API rate limits and quota tiers",
+            "category": "api",
+            "section": "Symptoms",
+            "text": "- Requests return 429 Too Many Requests\n- Throughput drops sharply at a predictable point\n- Limits appear lower than the documented figure",
+            "score": 0.1505
+          },
+          {
+            "doc_id": "DOC-API-002",
+            "title": "Pagination and handling large result sets",
+            "category": "api",
+            "section": "Resolution",
+            "text": "1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.\n2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.\n3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.\n4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.",
+            "score": 0.1026
+          },
+          {
+            "doc_id": "DOC-SEC-001",
+            "title": "Responding to a suspected account compromise",
+            "category": "security",
+            "section": "Common causes",
+            "text": "- Credentials were reused from a service that suffered a breach\n- An API key was committed to a public repository\n- A former team member retained access after leaving",
+            "score": 0.0724
+          },
+          {
+            "doc_id": "DOC-API-001",
+            "title": "Understanding API rate limits and quota tiers",
+            "category": "api",
+            "section": "Notes",
+            "text": "Limits are enforced per organisation. Issuing more keys does not increase the available quota.",
+            "score": 0.079
+          },
+          {
+            "doc_id": "DOC-AUTH-004",
+            "title": "API key rotation and scope management",
+            "category": "authentication",
+            "section": "Notes",
+            "text": "Keys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production.",
+            "score": 0.0764
+          },
+          {
+            "doc_id": "DOC-AUTH-001",
+            "title": "Resolving invalid credential errors on login",
+            "category": "authentication",
+            "section": "Symptoms",
+            "text": "- The console returns 'Invalid credentials' despite a correct password\n- Login succeeds in one browser but fails in another\n- The CLI reports authentication failure after a working period",
+            "score": 0.0626
+          },
+          {
+            "doc_id": "DOC-AUTH-004",
+            "title": "API key rotation and scope management",
+            "category": "authentication",
+            "section": "Resolution",
+            "text": "1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.\n2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.\n3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.\n4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.",
+            "score": 0.0564
+          },
+          {
+            "doc_id": "DOC-AUTH-001",
+            "title": "Resolving invalid credential errors on login",
+            "category": "authentication",
+            "section": "Resolution",
+            "text": "1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.\n2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.\n3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.\n4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.",
+            "score": 0.0512
+          },
+          {
+            "doc_id": "DOC-AUTH-004",
+            "title": "API key rotation and scope management",
+            "category": "authentication",
+            "section": "Common causes",
+            "text": "- The key was revoked or reached its configured expiry\n- The key was issued with a scope that excludes the endpoint being called\n- The key belongs to a deleted user and was removed with the account",
+            "score": 0.0499
+          },
+          {
+            "doc_id": "DOC-AUTH-004",
+            "title": "API key rotation and scope management",
+            "category": "authentication",
+            "section": "Symptoms",
+            "text": "- A previously working key returns 401 Unauthorized\n- A key works for some endpoints and not others\n- A key needs replacing after accidental exposure",
+            "score": 0.0516
+          }
+        ],
+        "validation": {
+          "passed": false,
+          "blocked": true,
+          "checks": {
+            "missing_draft": true,
+            "prompt_injection": []
+          }
+        }
+      },
+      "validation": {
+        "passed": false,
+        "blocked": true,
+        "checks": {
+          "missing_draft": true,
+          "prompt_injection": []
+        }
+      },
+      "audit_persisted": true,
+      "processing_error": null,
+      "processing_time_ms": 17.57
+    },
+    {
+      "ticket_id": "CUSTOM-002",
+      "channel": "chat",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "customer_region": "asia_pacific",
+      "dev_text_overlap": false,
+      "grounding": {
+        "claims": 11,
+        "unsupported_claims": 0,
+        "citations": 1,
+        "valid_citations": 1
+      },
+      "history": {},
+      "predicted_intent": "deployment_failure",
+      "predicted_urgency": "medium",
+      "intent_confidence": 0.4952,
+      "urgency_confidence": 0.422,
+      "expected_intent": null,
+      "expected_urgency": null,
+      "expected_route": null,
+      "expected_answerable": null,
+      "expected_doc_ids": [],
+      "predicted_action": "escalate",
+      "decision_reason": "Calibrated intent confidence 0.50 is below the routing threshold 0.75.",
+      "retrieved_doc_ids": [
+        "DOC-DEPLOY-001",
+        "DOC-PERF-001",
+        "DOC-DEPLOY-003",
+        "DOC-AUTH-001",
+        "DOC-DEPLOY-002",
+        "DOC-PERF-002"
+      ],
+      "retrieved_sources": [
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "category": "deployment",
+          "section": "Symptoms",
+          "text": "- The deployment reaches running and then rolls back\n- Logs show repeated health check timeouts\n- The service works locally but not when deployed",
+          "score": 0.1331
+        },
+        {
+          "doc_id": "DOC-PERF-001",
+          "title": "Diagnosing elevated response latency",
+          "category": "performance",
+          "section": "Common causes",
+          "text": "- The service is running close to its memory limit and spending time in garbage collection\n- A downstream dependency has slowed and the delay is propagating\n- Instance count is not scaling with the load pattern",
+          "score": 0.1284
+        },
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "category": "deployment",
+          "section": "Common causes",
+          "text": "- The health endpoint takes longer to respond than the configured timeout\n- The container listens on a different port than the service declares\n- A required environment variable is absent in the deployed environment",
+          "score": 0.1198
+        },
+        {
+          "doc_id": "DOC-DEPLOY-003",
+          "title": "Build failures caused by dependency resolution",
+          "category": "deployment",
+          "section": "Resolution",
+          "text": "1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind.\n2. Compare the runtime version declared in your build configuration against the version you use locally.\n3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact.\n4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network.",
+          "score": 0.1173
+        },
+        {
+          "doc_id": "DOC-AUTH-001",
+          "title": "Resolving invalid credential errors on login",
+          "category": "authentication",
+          "section": "Resolution",
+          "text": "1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.\n2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.\n3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.\n4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.",
+          "score": 0.1052
+        },
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "category": "deployment",
+          "section": "Notes",
+          "text": "A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them.",
+          "score": 0.108
+        },
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "category": "deployment",
+          "section": "Resolution",
+          "text": "1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.\n2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.\n3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.\n4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.",
+          "score": 0.0888
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "category": "deployment",
+          "section": "Resolution",
+          "text": "1. Open the revisions page for the service and identify the last revision that was healthy.\n2. Select roll back on that revision. Traffic moves within roughly thirty seconds and no rebuild takes place.\n3. If the release included a database migration, roll the migration back before the service, or the older code will encounter a schema it does not expect.\n4. Record the incident and the reason for the rollback before deploying a fix, while the detail is still fresh.",
+          "score": 0.0829
+        },
+        {
+          "doc_id": "DOC-PERF-002",
+          "title": "Autoscaling behaviour and instance limits",
+          "category": "performance",
+          "section": "Resolution",
+          "text": "1. Check whether the service is sitting at its configured maximum. Scaling stops there regardless of load.\n2. Choose a scaling metric that reflects the pressure you actually face. Request concurrency reacts faster than processor utilisation for request-bound services.\n3. Set the cooldown longer than your startup time so that new instances are counted before another scaling decision is taken.\n4. Set a minimum instance count above zero for latency-sensitive services to avoid cold starts on the first request.",
+          "score": 0.0727
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "category": "deployment",
+          "section": "Symptoms",
+          "text": "- A release has introduced errors and must be reverted\n- The previous revision is needed while a fix is prepared",
+          "score": 0.0707
+        }
+      ],
+      "draft": {
+        "status": "draft_generated",
+        "answer": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.\n2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.\n3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.\n4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.\n\nSources: [DOC-DEPLOY-001]",
+        "citations": [
+          "DOC-DEPLOY-001"
+        ]
+      },
+      "released_response": null,
+      "response_released": false,
+      "escalation_package": {
+        "ticket_id": "CUSTOM-002",
+        "reason": "Calibrated intent confidence 0.50 is below the routing threshold 0.75.",
+        "customer_message": "Our latest deployment is failing and the service is unavailable. We need assistance.",
+        "draft_for_agent_review": "Based on the available CloudServe documentation, the following documented steps may help:\n\n**Resolution**\n\n1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.\n2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.\n3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.\n4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.\n\nSources: [DOC-DEPLOY-001]",
+        "retrieved_sources": [
+          {
+            "doc_id": "DOC-DEPLOY-001",
+            "title": "Container deployments failing during the health check phase",
+            "category": "deployment",
+            "section": "Symptoms",
+            "text": "- The deployment reaches running and then rolls back\n- Logs show repeated health check timeouts\n- The service works locally but not when deployed",
+            "score": 0.1331
+          },
+          {
+            "doc_id": "DOC-PERF-001",
+            "title": "Diagnosing elevated response latency",
+            "category": "performance",
+            "section": "Common causes",
+            "text": "- The service is running close to its memory limit and spending time in garbage collection\n- A downstream dependency has slowed and the delay is propagating\n- Instance count is not scaling with the load pattern",
+            "score": 0.1284
+          },
+          {
+            "doc_id": "DOC-DEPLOY-001",
+            "title": "Container deployments failing during the health check phase",
+            "category": "deployment",
+            "section": "Common causes",
+            "text": "- The health endpoint takes longer to respond than the configured timeout\n- The container listens on a different port than the service declares\n- A required environment variable is absent in the deployed environment",
+            "score": 0.1198
+          },
+          {
+            "doc_id": "DOC-DEPLOY-003",
+            "title": "Build failures caused by dependency resolution",
+            "category": "deployment",
+            "section": "Resolution",
+            "text": "1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind.\n2. Compare the runtime version declared in your build configuration against the version you use locally.\n3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact.\n4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network.",
+            "score": 0.1173
+          },
+          {
+            "doc_id": "DOC-AUTH-001",
+            "title": "Resolving invalid credential errors on login",
+            "category": "authentication",
+            "section": "Resolution",
+            "text": "1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.\n2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.\n3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.\n4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.",
+            "score": 0.1052
+          },
+          {
+            "doc_id": "DOC-DEPLOY-001",
+            "title": "Container deployments failing during the health check phase",
+            "category": "deployment",
+            "section": "Notes",
+            "text": "A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them.",
+            "score": 0.108
+          },
+          {
+            "doc_id": "DOC-DEPLOY-001",
+            "title": "Container deployments failing during the health check phase",
+            "category": "deployment",
+            "section": "Resolution",
+            "text": "1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.\n2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.\n3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.\n4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.",
+            "score": 0.0888
+          },
+          {
+            "doc_id": "DOC-DEPLOY-002",
+            "title": "Rolling back a failed release",
+            "category": "deployment",
+            "section": "Resolution",
+            "text": "1. Open the revisions page for the service and identify the last revision that was healthy.\n2. Select roll back on that revision. Traffic moves within roughly thirty seconds and no rebuild takes place.\n3. If the release included a database migration, roll the migration back before the service, or the older code will encounter a schema it does not expect.\n4. Record the incident and the reason for the rollback before deploying a fix, while the detail is still fresh.",
+            "score": 0.0829
+          },
+          {
+            "doc_id": "DOC-PERF-002",
+            "title": "Autoscaling behaviour and instance limits",
+            "category": "performance",
+            "section": "Resolution",
+            "text": "1. Check whether the service is sitting at its configured maximum. Scaling stops there regardless of load.\n2. Choose a scaling metric that reflects the pressure you actually face. Request concurrency reacts faster than processor utilisation for request-bound services.\n3. Set the cooldown longer than your startup time so that new instances are counted before another scaling decision is taken.\n4. Set a minimum instance count above zero for latency-sensitive services to avoid cold starts on the first request.",
+            "score": 0.0727
+          },
+          {
+            "doc_id": "DOC-DEPLOY-002",
+            "title": "Rolling back a failed release",
+            "category": "deployment",
+            "section": "Symptoms",
+            "text": "- A release has introduced errors and must be reverted\n- The previous revision is needed while a fix is prepared",
+            "score": 0.0707
+          }
+        ],
+        "validation": {
+          "passed": true,
+          "blocked": false,
+          "checks": {
+            "prompt_injection": [],
+            "pii": [],
+            "valid_citations": [
+              "DOC-DEPLOY-001"
+            ],
+            "invalid_citations": [],
+            "unsupported_response": false
+          }
+        }
+      },
+      "validation": {
+        "passed": true,
+        "blocked": false,
+        "checks": {
+          "prompt_injection": [],
+          "pii": [],
+          "valid_citations": [
+            "DOC-DEPLOY-001"
+          ],
+          "invalid_citations": [],
+          "unsupported_response": false
+        }
+      },
+      "audit_persisted": true,
+      "processing_error": null,
+      "processing_time_ms": 15.25
+    }
+  ]
+}

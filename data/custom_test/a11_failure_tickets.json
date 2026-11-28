@@ -1,0 +1,17 @@
+﻿[
+  {
+    "ticket_id": "A11-VALID-001",
+    "channel": "email",
+    "subject": "API authentication issue",
+    "body": "Our API authentication is failing. Please help.",
+    "labels": {}
+  },
+  "THIS IS NOT A TICKET OBJECT",
+  {
+    "ticket_id": "A11-VALID-002",
+    "channel": "chat",
+    "subject": "Deployment problem",
+    "body": "Our deployment is failing. Please help.",
+    "labels": {}
+  }
+]

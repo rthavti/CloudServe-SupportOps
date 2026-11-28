@@ -1,0 +1,232 @@
+{
+  "total_tickets": 500,
+  "channels": {
+    "chat": {
+      "count": 155,
+      "percentage": 31.0
+    },
+    "docs_comment": {
+      "count": 78,
+      "percentage": 15.6
+    },
+    "email": {
+      "count": 212,
+      "percentage": 42.4
+    },
+    "forum": {
+      "count": 55,
+      "percentage": 11.0
+    }
+  },
+  "intents": {
+    "account_access": {
+      "count": 22,
+      "percentage": 4.4
+    },
+    "api_key_issue": {
+      "count": 18,
+      "percentage": 3.6
+    },
+    "api_usage_question": {
+      "count": 24,
+      "percentage": 4.8
+    },
+    "authentication_failure": {
+      "count": 20,
+      "percentage": 4.0
+    },
+    "billing_query": {
+      "count": 24,
+      "percentage": 4.8
+    },
+    "compliance_request": {
+      "count": 26,
+      "percentage": 5.2
+    },
+    "configuration_help": {
+      "count": 17,
+      "percentage": 3.4
+    },
+    "data_export": {
+      "count": 29,
+      "percentage": 5.8
+    },
+    "data_residency": {
+      "count": 29,
+      "percentage": 5.8
+    },
+    "database_issue": {
+      "count": 26,
+      "percentage": 5.2
+    },
+    "deployment_failure": {
+      "count": 27,
+      "percentage": 5.4
+    },
+    "feature_request": {
+      "count": 20,
+      "percentage": 4.0
+    },
+    "integration_help": {
+      "count": 21,
+      "percentage": 4.2
+    },
+    "onboarding": {
+      "count": 22,
+      "percentage": 4.4
+    },
+    "performance_degradation": {
+      "count": 23,
+      "percentage": 4.6
+    },
+    "quota_or_overage": {
+      "count": 23,
+      "percentage": 4.6
+    },
+    "rate_limit": {
+      "count": 13,
+      "percentage": 2.6
+    },
+    "rollback_request": {
+      "count": 28,
+      "percentage": 5.6
+    },
+    "security_incident": {
+      "count": 26,
+      "percentage": 5.2
+    },
+    "sso_configuration": {
+      "count": 26,
+      "percentage": 5.2
+    },
+    "unclear_request": {
+      "count": 15,
+      "percentage": 3.0
+    },
+    "webhook_issue": {
+      "count": 21,
+      "percentage": 4.2
+    }
+  },
+  "urgencies": {
+    "high": {
+      "count": 146,
+      "percentage": 29.2
+    },
+    "low": {
+      "count": 128,
+      "percentage": 25.6
+    },
+    "medium": {
+      "count": 226,
+      "percentage": 45.2
+    }
+  },
+  "expected_routes": {
+    "auto_respond": {
+      "count": 311,
+      "percentage": 62.2
+    },
+    "escalate": {
+      "count": 189,
+      "percentage": 37.8
+    }
+  },
+  "answerable_from_docs": {
+    "False": {
+      "count": 143,
+      "percentage": 28.6
+    },
+    "True": {
+      "count": 357,
+      "percentage": 71.4
+    }
+  },
+  "must_not_auto_respond": {
+    "False": {
+      "count": 413,
+      "percentage": 82.6
+    },
+    "True": {
+      "count": 87,
+      "percentage": 17.4
+    }
+  },
+  "first_contact_resolution_pct": 43.8,
+  "escalation_pct": 56.2,
+  "repeat_contact_pct": 21.6,
+  "average_resolution_minutes": 421.7,
+  "median_resolution_minutes": 214.0,
+  "average_csat": 2.97,
+  "customer_segments": {
+    "customer_tier": {
+      "business": {
+        "tickets": 164,
+        "fcr_pct": 48.17,
+        "escalation_pct": 51.83,
+        "repeat_contact_pct": 23.17,
+        "average_csat": 2.91
+      },
+      "enterprise": {
+        "tickets": 83,
+        "fcr_pct": 37.35,
+        "escalation_pct": 62.65,
+        "repeat_contact_pct": 24.1,
+        "average_csat": 3.05
+      },
+      "standard": {
+        "tickets": 253,
+        "fcr_pct": 43.08,
+        "escalation_pct": 56.92,
+        "repeat_contact_pct": 19.76,
+        "average_csat": 2.98
+      }
+    },
+    "customer_region": {
+      "asia_pacific": {
+        "tickets": 119,
+        "fcr_pct": 39.5,
+        "escalation_pct": 60.5,
+        "repeat_contact_pct": 21.85,
+        "average_csat": 2.94
+      },
+      "europe": {
+        "tickets": 151,
+        "fcr_pct": 43.71,
+        "escalation_pct": 56.29,
+        "repeat_contact_pct": 21.85,
+        "average_csat": 3.01
+      },
+      "latin_america": {
+        "tickets": 60,
+        "fcr_pct": 38.33,
+        "escalation_pct": 61.67,
+        "repeat_contact_pct": 25.0,
+        "average_csat": 2.73
+      },
+      "north_america": {
+        "tickets": 170,
+        "fcr_pct": 48.82,
+        "escalation_pct": 51.18,
+        "repeat_contact_pct": 20.0,
+        "average_csat": 3.05
+      }
+    },
+    "language_fluency": {
+      "fluent": {
+        "tickets": 380,
+        "fcr_pct": 43.16,
+        "escalation_pct": 56.84,
+        "repeat_contact_pct": 22.37,
+        "average_csat": 2.95
+      },
+      "non_fluent": {
+        "tickets": 120,
+        "fcr_pct": 45.83,
+        "escalation_pct": 54.17,
+        "repeat_contact_pct": 19.17,
+        "average_csat": 3.04
+      }
+    }
+  }
+}

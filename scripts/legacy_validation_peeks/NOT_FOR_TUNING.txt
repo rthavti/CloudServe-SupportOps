@@ -1,0 +1,5 @@
+These scripts read data/validation_tickets.json while the system was being built
+(see README, "Validation-set use"). They are kept only so that history is not hidden.
+They are NOT part of the pipeline and MUST NOT be used to choose features, models
+or thresholds. Routing and calibration are now derived from development data only
+by scripts/tune_routing_dev.py.
