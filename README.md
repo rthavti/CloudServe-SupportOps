@@ -55,5 +55,5 @@ Full numbers and caveats: `docs/DETAILED_RESULTS.md`.
 ## Attribution
 
 Libraries: numpy, scipy, scikit-learn, joblib (BSD-3-Clause), pytest (MIT). Course data and specification come
-from the programme pack. This project was built with AI assistance (Claude); I directed the work, ran and
-checked it, and take responsibility for the submission. See Appendix I of the report.
+from the programme pack. I used AI assistance (Claude) for the code and the documentation, and reviewed and ran
+the results myself.
